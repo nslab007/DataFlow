@@ -1,8 +1,8 @@
 ﻿namespace DataCollectionService.Services
 {
-    public interface IDataCollectorService
+    public interface IDataCollectorService<T> where T : class
     {
-        Task CollectAsync();
+        Task<T> CollectAsync();
         Task<string> CollectRawAsync();
     }
 }

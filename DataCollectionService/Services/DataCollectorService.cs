@@ -1,32 +1,34 @@
 ﻿using DataCollectionService.Configurations;
 using Microsoft.Extensions.Options;
-
+using System.Text.Json;
 namespace DataCollectionService.Services
 {
-    public class DataCollectorService : IDataCollectorService
+    public abstract class DataCollectorService<T, TOptions>
+        where TOptions : ICollectorOptions
+        where T : class, new()
     {
-        private readonly HttpClient httpClient;
-        private readonly IOptions<AlphaVantageOptions> options;
+        protected readonly HttpClient httpClient;
+        protected readonly IOptions<ICollectorOptions> options;
 
-        public DataCollectorService(HttpClient httpClient, IOptions<AlphaVantageOptions> options)
+        protected DataCollectorService(HttpClient httpClient, IOptions<ICollectorOptions> options)
         {
             this.httpClient = httpClient;
             this.options = options;
         }
 
-        public async Task CollectAsync()
+        public async Task<T> CollectAsync()
         {
-            await Task.CompletedTask;
-        }
+            var response = await httpClient.GetFromJsonAsync<T>(GetUrl());
+            return response;
+        }        
 
         public async Task<string> CollectRawAsync()
-        {
-            var configurations = options.Value;
-            var function = $"?function={configurations.Function}";
-            var tickers = $"&tickers={configurations.Tickers}";
-            var apiKey = $"&apikey={configurations.ApiKey}";
-            var response = await httpClient.GetStringAsync($"{function}{tickers}{apiKey}");
+        {           
+            var response = await httpClient.GetStringAsync(GetUrl());
             return response;
         }
+
+        protected abstract string GetUrl();
+
     }
 }

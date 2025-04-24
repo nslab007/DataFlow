@@ -1,5 +1,5 @@
-﻿using DataCollectionService.Services;
-using Microsoft.AspNetCore.Http;
+﻿using DataCollectionService.Models.Vantage;
+using DataCollectionService.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DataCollectionService.Controllers
@@ -8,9 +8,9 @@ namespace DataCollectionService.Controllers
     [ApiController]
     public class AlphaVantageController : ControllerBase
     {
-        private readonly IDataCollectorService dataCollectorService;
+        private readonly IDataCollectorService<Result> dataCollectorService;
 
-        public AlphaVantageController(IDataCollectorService dataCollectorService)
+        public AlphaVantageController(IDataCollectorService<Result> dataCollectorService)
         {
             this.dataCollectorService = dataCollectorService;
         }
@@ -18,8 +18,8 @@ namespace DataCollectionService.Controllers
         [HttpGet("news-feed")]
         public async Task<IActionResult> GetNewsSentimentAsync()
         {
-            await dataCollectorService.CollectAsync();
-            return Ok();
+            var response = await dataCollectorService.CollectAsync();
+            return Ok(response);
         }
 
         [HttpGet("news-feed/raw")]

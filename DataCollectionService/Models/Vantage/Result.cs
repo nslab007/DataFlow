@@ -1,0 +1,17 @@
+﻿using System.Text.Json.Serialization;
+
+namespace DataCollectionService.Models.Vantage
+{
+    public class Result
+    {
+        public int Items { get; set; }
+        [JsonPropertyName("sentiment_score_definition")]
+        public string SentimentScoreDefinition { get; set; }
+        [JsonPropertyName("relevance_score_definition")]
+        public string RelevanceScoreDefinition { get; set; }
+        [JsonPropertyName("feed")]
+        public List<Feed> Feeds { get; set; } = new List<Feed>();
+    }
+
+
+}

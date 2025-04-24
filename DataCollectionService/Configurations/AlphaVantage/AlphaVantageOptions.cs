@@ -1,6 +1,6 @@
-﻿namespace DataCollectionService.Configurations
+﻿namespace DataCollectionService.Configurations.AlphaVantage
 {
-    public class AlphaVantageOptions
+    public class AlphaVantageOptions : ICollectorOptions
     {
         public const string AlphaVantage = "AlphaVantage";
         public string BaseUrl { get; set; } = string.Empty;
