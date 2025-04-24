@@ -1,4 +1,4 @@
-﻿using DataCollectionService.Converters;
+﻿using DataCollectionService.Converters.AlphaVantage;
 using System.Text.Json.Serialization;
 
 namespace DataCollectionService.Models.Vantage

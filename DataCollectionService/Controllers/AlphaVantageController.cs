@@ -8,9 +8,9 @@ namespace DataCollectionService.Controllers
     [ApiController]
     public class AlphaVantageController : ControllerBase
     {
-        private readonly IDataCollectorService<Result> dataCollectorService;
+        private readonly IDataCollectorService<AlphaVantageNewSentimentResult> dataCollectorService;
 
-        public AlphaVantageController(IDataCollectorService<Result> dataCollectorService)
+        public AlphaVantageController(IDataCollectorService<AlphaVantageNewSentimentResult> dataCollectorService)
         {
             this.dataCollectorService = dataCollectorService;
         }

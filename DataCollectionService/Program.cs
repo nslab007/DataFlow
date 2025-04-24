@@ -10,7 +10,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 AssemblyInitializer.Configure(builder.Services, builder.Configuration);
-
+AssemblyInitializer.ConfigureWorkers(builder.Services);
 
 var app = builder.Build();
 

@@ -2,7 +2,7 @@
 
 namespace DataCollectionService.Models.Vantage
 {
-    public class Result
+    public class AlphaVantageNewSentimentResult
     {
         public int Items { get; set; }
         [JsonPropertyName("sentiment_score_definition")]
@@ -12,6 +12,4 @@ namespace DataCollectionService.Models.Vantage
         [JsonPropertyName("feed")]
         public List<Feed> Feeds { get; set; } = new List<Feed>();
     }
-
-
 }

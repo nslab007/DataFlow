@@ -4,13 +4,13 @@ using System.Text.Json;
 namespace DataCollectionService.Services
 {
     public abstract class DataCollectorService<T, TOptions>
-        where TOptions : ICollectorOptions
+        where TOptions : CollectorOptions
         where T : class, new()
     {
         protected readonly HttpClient httpClient;
-        protected readonly IOptions<ICollectorOptions> options;
+        protected readonly IOptions<TOptions> options;
 
-        protected DataCollectorService(HttpClient httpClient, IOptions<ICollectorOptions> options)
+        protected DataCollectorService(HttpClient httpClient, IOptions<TOptions> options)
         {
             this.httpClient = httpClient;
             this.options = options;

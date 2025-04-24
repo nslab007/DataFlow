@@ -5,7 +5,7 @@ using System.Text.Json;
 
 namespace DataCollectionService.Services.AlphaVantage
 {
-    public class AlphaVantageCollectorService : DataCollectorService<Result, AlphaVantageOptions>, IDataCollectorService<Result>
+    public class AlphaVantageCollectorService : DataCollectorService<AlphaVantageNewSentimentResult, AlphaVantageOptions>, IDataCollectorService<AlphaVantageNewSentimentResult>
     {
         public AlphaVantageCollectorService(HttpClient httpClient, IOptions<AlphaVantageOptions> options) : base(httpClient, options)
         {

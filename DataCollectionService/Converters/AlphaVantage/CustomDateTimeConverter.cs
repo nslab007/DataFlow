@@ -2,7 +2,7 @@
 using System.Text.Json.Serialization;
 using System.Text.Json;
 
-namespace DataCollectionService.Converters
+namespace DataCollectionService.Converters.AlphaVantage
 {
     public class CustomDateTimeConverter : JsonConverter<DateTime>
     {

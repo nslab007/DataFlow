@@ -1,4 +1,5 @@
-﻿using DataCollectionService.Configurations.AlphaVantage;
+﻿using DataCollectionService.Configurations;
+using DataCollectionService.Configurations.AlphaVantage;
 using DataCollectionService.Models.Vantage;
 using DataCollectionService.Services;
 using DataCollectionService.Services.AlphaVantage;
@@ -11,11 +12,17 @@ namespace DataCollectionService
         public static void Configure(this IServiceCollection services, IConfiguration configuration) 
         {
             services.Configure<AlphaVantageOptions>(configuration.GetSection($"DataSources:{AlphaVantageOptions.AlphaVantage}"));
-            services.AddHttpClient<IDataCollectorService<Result>, AlphaVantageCollectorService>((provider, httpClient) =>
+            services.AddHttpClient<IDataCollectorService<AlphaVantageNewSentimentResult>, AlphaVantageCollectorService>((provider, httpClient) =>
             {
                 var options = provider.GetService<IOptions<AlphaVantageOptions>>();
                 httpClient.BaseAddress = new Uri(options.Value.BaseUrl);
             });
+
+        }
+
+        public static void ConfigureWorkers(this IServiceCollection services)
+        {
+            services.AddHostedService<WorkerService<AlphaVantageNewSentimentResult, AlphaVantageOptions>>();
         }
     }
 }
