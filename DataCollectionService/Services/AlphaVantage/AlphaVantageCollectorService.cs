@@ -1,7 +1,6 @@
 ﻿using DataCollectionService.Configurations.AlphaVantage;
 using DataCollectionService.Models.Vantage;
 using Microsoft.Extensions.Options;
-using System.Text.Json;
 
 namespace DataCollectionService.Services.AlphaVantage
 {

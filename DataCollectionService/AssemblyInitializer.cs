@@ -17,7 +17,6 @@ namespace DataCollectionService
                 var options = provider.GetService<IOptions<AlphaVantageOptions>>();
                 httpClient.BaseAddress = new Uri(options.Value.BaseUrl);
             });
-
         }
 
         public static void ConfigureWorkers(this IServiceCollection services)
