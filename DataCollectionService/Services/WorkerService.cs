@@ -18,13 +18,13 @@ namespace DataCollectionService.Services
             this.options = options;
         }
 
-        protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+        protected override async Task ExecuteAsync(CancellationToken cancellationToken)
         {
-            while (!stoppingToken.IsCancellationRequested) 
+            while (!cancellationToken.IsCancellationRequested) 
             { 
-                var data = await collectorService.CollectAsync();
+                var data = await collectorService.CollectAsync(cancellationToken);
                 Debug.WriteLine(data);
-                await Task.Delay(TimeSpan.FromSeconds(options.Value.RefreshRate), stoppingToken);
+                await Task.Delay(TimeSpan.FromSeconds(options.Value.RefreshRate), cancellationToken);
             }
         }
     }

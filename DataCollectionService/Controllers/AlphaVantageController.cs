@@ -16,16 +16,16 @@ namespace DataCollectionService.Controllers
         }
 
         [HttpGet("news-feed")]
-        public async Task<IActionResult> GetNewsSentimentAsync()
+        public async Task<IActionResult> GetNewsSentimentAsync(CancellationToken cancellationToken)
         {
-            var response = await dataCollectorService.CollectAsync();
+            var response = await dataCollectorService.CollectAsync(cancellationToken);
             return Ok(response);
         }
 
         [HttpGet("news-feed/raw")]
-        public async Task<IActionResult> GetNewsSentimentRawAsync()
+        public async Task<IActionResult> GetNewsSentimentRawAsync(CancellationToken cancellationToken)
         {
-            var response = await dataCollectorService.CollectRawAsync();
+            var response = await dataCollectorService.CollectRawAsync(cancellationToken);
             return Ok(response);
         }
     }

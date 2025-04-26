@@ -2,7 +2,7 @@
 {
     public interface IDataCollectorService<T> where T : class
     {
-        Task<T> CollectAsync();
-        Task<string> CollectRawAsync();
+        Task<T> CollectAsync(CancellationToken cancellationToken);
+        Task<string> CollectRawAsync(CancellationToken cancellationToken);
     }
 }
