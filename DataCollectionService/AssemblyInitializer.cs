@@ -17,11 +17,17 @@ namespace DataCollectionService
                 var options = provider.GetService<IOptions<AlphaVantageOptions>>();
                 httpClient.BaseAddress = new Uri(options.Value.BaseUrl);
             });
+            services.ConfigureKafka();
         }
 
         public static void ConfigureWorkers(this IServiceCollection services)
         {
             services.AddHostedService<WorkerService<AlphaVantageNewSentimentResult, AlphaVantageOptions>>();
+        }
+
+        public static void ConfigureKafka(this IServiceCollection services)
+        {
+            services.AddSingleton<IKafkaProducerService, KafkaProducerService>();
         }
     }
 }
