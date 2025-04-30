@@ -1,3 +1,7 @@
+using DataCollectionService.Models.Vantage;
+using DataTransformationService;
+using Kafka.Producer;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -6,6 +10,8 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddDataTransformationService<string>(builder.Configuration); // raw json sentiment result
 
 var app = builder.Build();
 

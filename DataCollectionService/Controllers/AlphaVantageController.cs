@@ -1,5 +1,5 @@
 ﻿using DataCollectionService.Models.Vantage;
-using DataCollectionService.Services;
+using DataCollectionService.Services.Operations.Bases;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DataCollectionService.Controllers

@@ -1,4 +1,8 @@
 using DataCollectionService;
+using DataCollectionService.Configurations.AlphaVantage;
+using DataCollectionService.Models.Vantage;
+using DataCollectionService.Services.Workers;
+using Kafka.Producer;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,8 +13,10 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-AssemblyInitializer.Configure(builder.Services, builder.Configuration);
-AssemblyInitializer.ConfigureWorkers(builder.Services);
+
+builder.Services.AddDataProviderListener(builder.Configuration);
+builder.Services.ConfigureWorkers<WorkerService<AlphaVantageNewSentimentResult, AlphaVantageOptions>>(builder.Configuration);
+
 
 var app = builder.Build();
 
@@ -20,6 +26,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
 
 app.UseHttpsRedirection();
 

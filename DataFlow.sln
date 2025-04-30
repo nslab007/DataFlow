@@ -7,13 +7,13 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Services", "Services", "{B4
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DataCollectionService", "DataCollectionService\DataCollectionService.csproj", "{02853C5F-1DD3-49ED-AE65-609390C4770A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataStorageService", "DataStorageService\DataStorageService.csproj", "{FD608574-0D4A-410E-A892-48AE140027F8}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DataStorageService", "DataStorageService\DataStorageService.csproj", "{FD608574-0D4A-410E-A892-48AE140027F8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataTransformationService", "DataTransformationService\DataTransformationService.csproj", "{7936F498-06EE-4E99-8E02-9D7ED9F72C98}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DataTransformationService", "DataTransformationService\DataTransformationService.csproj", "{7936F498-06EE-4E99-8E02-9D7ED9F72C98}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shared", "Shared", "{0AA37AE8-4E30-4CF3-8A9C-82D681AE6E81}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Models", "Models\Models.csproj", "{60957C64-2B52-456F-A27E-A82C5E3FD054}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Models", "Models\Models.csproj", "{60957C64-2B52-456F-A27E-A82C5E3FD054}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{627D8944-192C-412E-ABA5-870113D95C72}"
 	ProjectSection(SolutionItems) = preProject
@@ -21,6 +21,12 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tools", "Tools", "{D4DBDC27-45D4-478F-B83F-1A3676BF1FE4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kafka.Producer", "Kafka.Producer\Kafka.Producer.csproj", "{F8B5DF4A-0E44-4337-85E8-8BEAD089542E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kafka.Consumer", "Kafka.Consumer\Kafka.Consumer.csproj", "{3194FA6B-7297-4024-B430-0D4C3F44E450}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kafka.Shared", "Kafka.Shared\Kafka.Shared.csproj", "{456FEA58-4019-4754-B6F4-3A2418182DA2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -44,6 +50,18 @@ Global
 		{60957C64-2B52-456F-A27E-A82C5E3FD054}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{60957C64-2B52-456F-A27E-A82C5E3FD054}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{60957C64-2B52-456F-A27E-A82C5E3FD054}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F8B5DF4A-0E44-4337-85E8-8BEAD089542E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F8B5DF4A-0E44-4337-85E8-8BEAD089542E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F8B5DF4A-0E44-4337-85E8-8BEAD089542E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F8B5DF4A-0E44-4337-85E8-8BEAD089542E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3194FA6B-7297-4024-B430-0D4C3F44E450}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3194FA6B-7297-4024-B430-0D4C3F44E450}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3194FA6B-7297-4024-B430-0D4C3F44E450}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3194FA6B-7297-4024-B430-0D4C3F44E450}.Release|Any CPU.Build.0 = Release|Any CPU
+		{456FEA58-4019-4754-B6F4-3A2418182DA2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{456FEA58-4019-4754-B6F4-3A2418182DA2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{456FEA58-4019-4754-B6F4-3A2418182DA2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{456FEA58-4019-4754-B6F4-3A2418182DA2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -53,6 +71,9 @@ Global
 		{FD608574-0D4A-410E-A892-48AE140027F8} = {B4EB3A9F-1334-471D-8B9A-8C39857CCC3C}
 		{7936F498-06EE-4E99-8E02-9D7ED9F72C98} = {B4EB3A9F-1334-471D-8B9A-8C39857CCC3C}
 		{60957C64-2B52-456F-A27E-A82C5E3FD054} = {0AA37AE8-4E30-4CF3-8A9C-82D681AE6E81}
+		{F8B5DF4A-0E44-4337-85E8-8BEAD089542E} = {0AA37AE8-4E30-4CF3-8A9C-82D681AE6E81}
+		{3194FA6B-7297-4024-B430-0D4C3F44E450} = {0AA37AE8-4E30-4CF3-8A9C-82D681AE6E81}
+		{456FEA58-4019-4754-B6F4-3A2418182DA2} = {0AA37AE8-4E30-4CF3-8A9C-82D681AE6E81}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {1FE6A05B-A6B5-4596-B4F1-B81CDB0A63C0}

@@ -1,4 +1,4 @@
-﻿namespace DataCollectionService.Services
+﻿namespace DataCollectionService.Services.Operations.Bases
 {
     public interface IDataCollectorService<T> where T : class
     {

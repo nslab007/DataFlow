@@ -1,19 +1,20 @@
-﻿
-using DataCollectionService.Configurations;
+﻿using DataCollectionService.Configurations;
+using DataCollectionService.Services.Operations.Bases;
+using Kafka.Producer;
 using Microsoft.Extensions.Options;
 using System.Diagnostics;
 
-namespace DataCollectionService.Services
+namespace DataCollectionService.Services.Workers
 {
-    public class WorkerService<T, TOptions> : BackgroundService 
+    public class WorkerService<T, TOptions> : BackgroundService
         where T : class, new()
         where TOptions : CollectorOptions
     {
         protected readonly IDataCollectorService<T> collectorService;
         protected readonly IOptions<TOptions> options;
-        private readonly IKafkaProducerService kafkaProducerService;
+        private readonly IKafkaProducerService<string> kafkaProducerService;
 
-        public WorkerService(IDataCollectorService<T> collectorService, IOptions<TOptions> options, IKafkaProducerService kafkaProducerService)
+        public WorkerService(IDataCollectorService<T> collectorService, IOptions<TOptions> options, IKafkaProducerService<string> kafkaProducerService)
         {
             this.collectorService = collectorService;
             this.options = options;
@@ -22,11 +23,14 @@ namespace DataCollectionService.Services
 
         protected override async Task ExecuteAsync(CancellationToken cancellationToken)
         {
-            while (!cancellationToken.IsCancellationRequested) 
+            while (!cancellationToken.IsCancellationRequested)
             {
-                kafkaProducerService.Send();
                 //var data = await collectorService.CollectAsync(cancellationToken);
-                //Debug.WriteLine(data);
+
+                var data = DateTime.Now.ToString();
+                Console.WriteLine(data);
+                await kafkaProducerService.SendAsync(DateTime.Now.ToString(), cancellationToken);
+
                 await Task.Delay(TimeSpan.FromSeconds(options.Value.RefreshRate), cancellationToken);
             }
         }

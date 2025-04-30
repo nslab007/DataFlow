@@ -1,7 +1,7 @@
 ﻿using DataCollectionService.Configurations;
 using Microsoft.Extensions.Options;
 using System.Text.Json;
-namespace DataCollectionService.Services
+namespace DataCollectionService.Services.Operations.Bases
 {
     public abstract class DataCollectorService<T, TOptions>
         where TOptions : CollectorOptions
@@ -29,10 +29,10 @@ namespace DataCollectionService.Services
                 throw new InvalidOperationException($"Failed to deserialize response to {typeof(T).Name}");
             }
             return data;
-        }        
+        }
 
         public async Task<string> CollectRawAsync(CancellationToken cancellationToken)
-        {           
+        {
             var result = await httpClient.GetAsync(GetUrl(), cancellationToken);
             result.EnsureSuccessStatusCode();
 

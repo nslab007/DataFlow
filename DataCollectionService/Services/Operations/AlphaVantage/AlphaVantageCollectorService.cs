@@ -1,8 +1,9 @@
 ﻿using DataCollectionService.Configurations.AlphaVantage;
 using DataCollectionService.Models.Vantage;
+using DataCollectionService.Services.Operations.Bases;
 using Microsoft.Extensions.Options;
 
-namespace DataCollectionService.Services.AlphaVantage
+namespace DataCollectionService.Services.Operations.AlphaVantage
 {
     public class AlphaVantageCollectorService : DataCollectorService<AlphaVantageNewSentimentResult, AlphaVantageOptions>, IDataCollectorService<AlphaVantageNewSentimentResult>
     {

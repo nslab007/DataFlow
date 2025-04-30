@@ -1,4 +1,4 @@
-version: "3.8"
+ï»¿version: "3.8"
 
 services:
 # Databases
@@ -33,16 +33,16 @@ services:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
       
-      # Cette configuration définit les interfaces et ports sur lesquels le broker Kafka va écouter les connexions entrantes
-      # KAFKA_LISTENERS définit où le serveur Kafka écoute réellement
+      # Cette configuration dÃ©finit les interfaces et ports sur lesquels le broker Kafka va Ã©couter les connexions entrantes
+      # KAFKA_LISTENERS dÃ©finit oÃ¹ le serveur Kafka Ã©coute rÃ©ellement
       KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,INTERNAL://0.0.0.0:29092
       
       # KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,INTERNAL://kafka-broker-1:29092
-      # KAFKA_ADVERTISED_LISTENERS définit quelles adresses sont renvoyées aux clients
-      # Un client Kafka connecté demandera "où puis-je trouver les brokers?", et le broker répondra avec les adresses de 
+      # KAFKA_ADVERTISED_LISTENERS dÃ©finit quelles adresses sont renvoyÃ©es aux clients
+      # Un client Kafka connectÃ© demandera "oÃ¹ puis-je trouver les brokers?", et le broker rÃ©pondra avec les adresses de 
       #     ADVERTISED_LISTENERS, pas celles de LISTENERS.
-      # Cette distinction est nécessaire car l'adresse pour atteindre un conteneur varie selon que vous êtes à 
-      #     l'intérieur ou à l'extérieur du réseau Docker.RetryClaude can make mistakes. Please double-check responses.
+      # Cette distinction est nÃ©cessaire car l'adresse pour atteindre un conteneur varie selon que vous Ãªtes Ã  
+      #     l'intÃ©rieur ou Ã  l'extÃ©rieur du rÃ©seau Docker.RetryClaude can make mistakes. Please double-check responses.
       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,INTERNAL://kafka-broker-1:29092
       
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,INTERNAL:PLAINTEXT
