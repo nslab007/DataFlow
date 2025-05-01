@@ -11,7 +11,7 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.AddDataTransformationService<string>(builder.Configuration); // raw json sentiment result
+builder.Services.AddDataTransformationService(builder.Configuration); // raw json sentiment result
 
 var app = builder.Build();
 

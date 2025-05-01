@@ -1,0 +1,32 @@
+﻿using Confluent.Kafka;
+using System.Text;
+using System.Text.Json;
+
+namespace Kafka.Shared
+{
+    /* 
+     * Kafka producer is not able to handle Classes
+     * with default serializer so we add this one
+     * */
+    public class JsonSerializer<TMessage> : ISerializer<TMessage>
+    {
+        public byte[] Serialize(TMessage data, SerializationContext context)
+        {
+            if (data == null)
+                return null;
+
+            return Encoding.UTF8.GetBytes(System.Text.Json.JsonSerializer.Serialize(data));
+        }
+    }
+
+    public class JsonDeserializer<T> : IDeserializer<T>
+    {
+        public T Deserialize(ReadOnlySpan<byte> data, bool isNull, SerializationContext context)
+        {
+            if (isNull || data == null)
+                return default;
+
+            return JsonSerializer.Deserialize<T>(Encoding.UTF8.GetString(data));
+        }
+    }
+}

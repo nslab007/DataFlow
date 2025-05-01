@@ -11,5 +11,10 @@ namespace DataCollectionService.Models.Vantage
         public string RelevanceScoreDefinition { get; set; }
         [JsonPropertyName("feed")]
         public List<Feed> Feeds { get; set; } = new List<Feed>();
+        public override string ToString()
+        {
+            return $"{nameof(SentimentScoreDefinition)}:{SentimentScoreDefinition}, " +
+                $"{nameof(RelevanceScoreDefinition)}:{RelevanceScoreDefinition}";
+        }
     }
 }

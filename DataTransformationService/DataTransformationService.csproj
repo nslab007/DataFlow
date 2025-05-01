@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Kafka.Consumer\Kafka.Consumer.csproj" />
+    <ProjectReference Include="..\Kafka.Producer\Kafka.Producer.csproj" />
     <ProjectReference Include="..\Models\Models.csproj" />
   </ItemGroup>
 

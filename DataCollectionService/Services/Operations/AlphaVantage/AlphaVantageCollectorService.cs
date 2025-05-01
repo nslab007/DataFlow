@@ -5,7 +5,9 @@ using Microsoft.Extensions.Options;
 
 namespace DataCollectionService.Services.Operations.AlphaVantage
 {
-    public class AlphaVantageCollectorService : DataCollectorService<AlphaVantageNewSentimentResult, AlphaVantageOptions>, IDataCollectorService<AlphaVantageNewSentimentResult>
+    public class AlphaVantageCollectorService : 
+        DataCollectorService<AlphaVantageNewSentimentResult, AlphaVantageOptions>, 
+        IDataCollectorService<AlphaVantageNewSentimentResult>
     {
         public AlphaVantageCollectorService(HttpClient httpClient, IOptions<AlphaVantageOptions> options) : base(httpClient, options)
         {

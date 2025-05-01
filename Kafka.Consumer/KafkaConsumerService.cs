@@ -4,16 +4,18 @@ using Kafka.Consumer.Handler;
 using Kafka.Shared.Settings;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
-using System.Text.Json;
+using Kafka.Shared;
+using Microsoft.Extensions.Configuration;
+using static Confluent.Kafka.ConfigPropertyNames;
 
 namespace Kafka.Consumer
 {
-    public class KafkaConsumerService<T> : BackgroundService
+    public class KafkaConsumerService<TMessage> : BackgroundService
     {
         private KafkaConsumerSettings _kafkaConsumerSettings;
-        private IConsumer<string, T> _consumer;
-        private IEnumerable<IMessageHandler<T>> _handlers;
-        public KafkaConsumerService(IOptions<KafkaConsumerSettings> options, IEnumerable<IMessageHandler<T>> handlers)
+        private IConsumer<string, TMessage> _consumer;
+        private IEnumerable<IMessageHandler<TMessage>> _handlers;
+        public KafkaConsumerService(IOptions<KafkaConsumerSettings> options, IEnumerable<IMessageHandler<TMessage>> handlers)
         {
             _kafkaConsumerSettings = options.Value;
             _handlers = handlers;
@@ -28,24 +30,30 @@ namespace Kafka.Consumer
                 EnableAutoCommit = _kafkaConsumerSettings.EnableAutoCommit
             };
 
-            _consumer = new ConsumerBuilder<string, T>(consumerSettings)
-                            .SetErrorHandler((_, error) =>
-                            {
-                                Console.WriteLine(error.Reason);
-                            })
-                            .Build();
+            var consumerBuilder = new ConsumerBuilder<string, TMessage>(consumerSettings);
+            if (Helpers.IsClassAndNotString<TMessage>())
+            {
+                consumerBuilder = consumerBuilder.SetValueDeserializer(new JsonDeserializer<TMessage>());
+            }
+        
+            _consumer = consumerBuilder
+                .SetErrorHandler((_, error) =>
+                {
+                    Console.WriteLine(error.Reason);
+                })
+                .Build();         
 
             _consumer.Subscribe(_kafkaConsumerSettings.TopicName);
 
-            while(!stoppingToken.IsCancellationRequested)
+            while (!stoppingToken.IsCancellationRequested)
             {
                 try
                 {
                     var consumeResult = _consumer.Consume(stoppingToken);
 
                     foreach (var handler in _handlers)
-                    {                        
-                        await handler.HandleMessageAsync(consumeResult.Message.Value, stoppingToken);                        
+                    {
+                        await handler.HandleMessageAsync(consumeResult.Message.Value, stoppingToken);
                     }
 
                     _consumer.Commit(consumeResult);

@@ -1,4 +1,7 @@
+using DataCollectionService.Models.Vantage;
 using DataStorageService.DataFlowDbContext;
+using DataStorageService.MessageHandlers;
+using Kafka.Producer;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,6 +15,9 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<DataFlowContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("StructuredData")));
+
+builder.Services
+    .AddKafkaConsumer<AlphaVantageNewSentimentResult, AlphaVantageNewsSentimentProcessedMessageHandler>(builder.Configuration);
 
 var app = builder.Build();
 

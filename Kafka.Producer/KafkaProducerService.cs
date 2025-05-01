@@ -1,32 +1,60 @@
 ﻿using Confluent.Kafka;
+using Kafka.Shared;
 using Kafka.Shared.Settings;
 using Microsoft.Extensions.Options;
 
 namespace Kafka.Producer
 {
-    public class KafkaProducerService<T> : IKafkaProducerService<T>
+    public class KafkaProducerService<TMessage> : IKafkaProducerService<TMessage>
     {
-        private IProducer<string, T> producer;
+        private IProducer<string, TMessage> producer;
         private string _topic;
         private string _group;
 
-        public KafkaProducerService(IOptions<KafkaProducerSettings> options)
+        public KafkaProducerService(string bootStrapServers, string topicName, string groupId)
         {
-            var kafkaProducerSettings = options.Value;
             var configuration = new ProducerConfig
             {
-                BootstrapServers = kafkaProducerSettings.BootstrapServers,
-                Acks = Acks.All                
+                BootstrapServers = bootStrapServers,
+                Acks = Acks.All
             };
-            _topic = kafkaProducerSettings.TopicName;
-            _group = kafkaProducerSettings.GroupId;
+            _topic = topicName;
+            _group = groupId;
 
-            producer = new ProducerBuilder<string, T>(configuration).Build();
+            var producerBuilder = new ProducerBuilder<string, TMessage>(configuration);
+            if (Helpers.IsClassAndNotString<TMessage>())
+            {
+                producerBuilder = producerBuilder.SetValueSerializer(new JsonSerializer<TMessage>());
+            }
+
+            producer = producerBuilder.Build();
         }
 
-        public async Task SendAsync(T message, CancellationToken cancellationToken)
+        public KafkaProducerService(IOptions<KafkaProducerSettings> options)
+            : this(options.Value.BootstrapServers, options.Value.TopicName, options.Value.GroupId) { }
+
+        public async Task SendAsync(TMessage message, CancellationToken cancellationToken)
         {
-            await producer.ProduceAsync(_topic, new Message<string, T> { Value = message }, cancellationToken);
+            try
+            {
+                await producer.ProduceAsync(_topic, new Message<string, TMessage> { Value = message }, cancellationToken);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"Error producing message: {e.Message}");
+            }
+        }
+
+        public void Send(TMessage message)
+        {
+            try
+            {
+                producer.Produce(_topic, new Message<string, TMessage> { Value = message });
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"Error producing message: {e.Message}");
+            }
         }
     }
 }
