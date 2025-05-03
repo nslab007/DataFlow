@@ -34,6 +34,9 @@ namespace DataStorageService.Migrations
                     b.Property<int>("Items")
                         .HasColumnType("integer");
 
+                    b.Property<Guid>("MessageId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("RelevanceScoreDefinition")
                         .IsRequired()
                         .HasColumnType("text");
@@ -41,6 +44,9 @@ namespace DataStorageService.Migrations
                     b.Property<string>("SentimentScoreDefinition")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
 
