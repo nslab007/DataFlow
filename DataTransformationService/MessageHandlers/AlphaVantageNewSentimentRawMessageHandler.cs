@@ -1,30 +1,31 @@
 ﻿using DataCollectionService.Models.Vantage;
 using Kafka.Consumer.Handler;
 using Kafka.Producer;
-    using System.Text.Json;
+using Models;
+using System.Text.Json;
 namespace DataTransformationService.MessageHandlers
 {
     public class AlphaVantageNewSentimentRawMessageHandler : IMessageHandler<string>
     {
-        private readonly IKafkaProducerService<AlphaVantageNewSentimentResult> _kafkaProducer;
+        private readonly IKafkaProducerService<RawDataEnveloppe<AlphaVantageNewSentimentResult>> _kafkaProducer;
 
         public AlphaVantageNewSentimentRawMessageHandler(
-            IKafkaProducerService<AlphaVantageNewSentimentResult> kafkaProducer)
+            IKafkaProducerService<RawDataEnveloppe<AlphaVantageNewSentimentResult>> kafkaProducer)
         {
             _kafkaProducer = kafkaProducer;
         }
-        public async  Task HandleMessageAsync(string message, CancellationToken cancellationToken)
+        public async Task HandleMessageAsync(string message, CancellationToken cancellationToken)
         {
-            var data = JsonSerializer.Deserialize<AlphaVantageNewSentimentResult>(message);
+            var data = JsonSerializer.Deserialize<RawDataEnveloppe<AlphaVantageNewSentimentResult>>(message);
             if (data == null)
             {
                 throw new InvalidOperationException(
                     $"Failed to deserialize response to {typeof(AlphaVantageNewSentimentResult).Name}");
             }
 
-            Console.WriteLine($"Received message with {message} items.");
+            Console.WriteLine($"Received message with {data} items.");
             await _kafkaProducer.SendAsync(data, cancellationToken);
-            Console.WriteLine($"Send {message} items.");
+            Console.WriteLine($"Send {data} items.");
         }
     }
 }

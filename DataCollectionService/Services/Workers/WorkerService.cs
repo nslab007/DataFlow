@@ -10,30 +10,30 @@ namespace DataCollectionService.Services.Workers
         where TMessage : class, new()
         where TOptions : CollectorOptions
     {
-        protected readonly IDataCollectorService<AlphaVantageNewSentimentResult> collectorService;
-        protected readonly IOptions<TOptions> options;
-        private readonly IKafkaProducerService<string> kafkaProducerService;
+        protected readonly IDataCollectorService<AlphaVantageNewSentimentResult> _collectorService;
+        protected readonly IOptions<TOptions> _options;
+        private readonly IKafkaProducerService<string> _kafkaProducerService;
 
         public WorkerService(
             IDataCollectorService<AlphaVantageNewSentimentResult> collectorService, 
             IOptions<TOptions> options, 
             IKafkaProducerService<string> kafkaProducerService)
         {
-            this.collectorService = collectorService;
-            this.options = options;
-            this.kafkaProducerService = kafkaProducerService;
+            this._collectorService = collectorService;
+            this._options = options;
+            this._kafkaProducerService = kafkaProducerService;
         }
 
         protected override async Task ExecuteAsync(CancellationToken cancellationToken)
         {
             while (!cancellationToken.IsCancellationRequested)
             {
-                var data = await collectorService.CollectRawAsync(cancellationToken);
+                var data = await _collectorService.CollectRawAsync(cancellationToken);
 
                 Console.WriteLine(data);
-                await kafkaProducerService.SendAsync(data, cancellationToken);
+                await _kafkaProducerService.SendAsync(data, cancellationToken);
 
-                await Task.Delay(TimeSpan.FromSeconds(options.Value.RefreshRate), cancellationToken);
+                await Task.Delay(TimeSpan.FromSeconds(_options.Value.RefreshRate), cancellationToken);
             }
         }
     }

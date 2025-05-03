@@ -1,6 +1,7 @@
 ﻿using DataCollectionService.Configurations;
 using Microsoft.Extensions.Options;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 namespace DataCollectionService.Services.Operations.Bases
 {
     public abstract class DataCollectorService<T, TOptions>
@@ -41,7 +42,18 @@ namespace DataCollectionService.Services.Operations.Bases
             {
                 throw new InvalidOperationException($"Failed to deserialize response to {typeof(T).Name}");
             }
-            return dataStr;
+
+            /* Add enveloppe, timestamp and messageId field in the received json for audit trail */
+            var messageId = Guid.NewGuid().ToString();
+            var enrichedJsonObject = new JsonObject
+            {
+                ["messageId"] = messageId,
+                ["timestamp"] = DateTime.UtcNow.ToString("o"),
+                ["data"] = JsonNode.Parse(dataStr)
+            };
+
+            var enrichedDataStr = enrichedJsonObject.ToJsonString();            
+            return enrichedDataStr;
         }
 
         protected abstract string GetUrl();

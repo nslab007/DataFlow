@@ -15,7 +15,7 @@ namespace Kafka.Shared
             if (data == null)
                 return null;
 
-            return Encoding.UTF8.GetBytes(System.Text.Json.JsonSerializer.Serialize(data));
+            return Encoding.UTF8.GetBytes(JsonSerializer.Serialize(data));
         }
     }
 
@@ -26,7 +26,11 @@ namespace Kafka.Shared
             if (isNull || data == null)
                 return default;
 
-            return JsonSerializer.Deserialize<T>(Encoding.UTF8.GetString(data));
+            var json = Encoding.UTF8.GetString(data);
+            if (string.IsNullOrWhiteSpace(json))
+                return default;
+
+            return JsonSerializer.Deserialize<T>(json);
         }
     }
 }

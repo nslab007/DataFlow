@@ -3,18 +3,16 @@ using Kafka.Producer;
 
 Console.WriteLine("Hello, World!");
 
-
 var producer = new KafkaProducerService<string>("localhost:9092", "news-sentiment-raw", "datacollector-datatransform-group");
-
-
-
-
 
 while (true)
 {
     var message = Console.ReadLine();
-    producer.Send(message);
-    Console.WriteLine($"Sent message: {message}");
+    if (!string.IsNullOrWhiteSpace(message))
+    {
+        producer.Send(message);
+        Console.WriteLine($"Sent message: {message}");
+    }   
 }
 
 

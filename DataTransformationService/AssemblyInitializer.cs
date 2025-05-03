@@ -1,6 +1,7 @@
 ﻿using DataCollectionService.Models.Vantage;
 using DataTransformationService.MessageHandlers;
 using Kafka.Producer;
+using Models;
 
 namespace DataTransformationService
 {
@@ -10,7 +11,7 @@ namespace DataTransformationService
         {
             // Register the data transformation service
             services.AddKafkaConsumer<string, AlphaVantageNewSentimentRawMessageHandler>(configuration);
-            services.AddKafkaProducer<AlphaVantageNewSentimentResult>(configuration);
+            services.AddKafkaProducer<RawDataEnveloppe<AlphaVantageNewSentimentResult>>(configuration);
         }
     }
 }

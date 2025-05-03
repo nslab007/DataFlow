@@ -5,14 +5,15 @@ using Microsoft.Extensions.Options;
 
 namespace Kafka.Producer
 {
-    public class KafkaProducerService<TMessage> : IKafkaProducerService<TMessage>
+    public class KafkaProducerService<TMessage> : IKafkaProducerService<TMessage>, IDisposable
     {
-        private IProducer<string, TMessage> producer;
-        private string _topic;
-        private string _group;
+        private readonly IProducer<string, TMessage> _producer;
+        private readonly string _topic;
+        private readonly string _group;
 
         public KafkaProducerService(string bootStrapServers, string topicName, string groupId)
         {
+            CheckProducerConfigurations(bootStrapServers, topicName, groupId);
             var configuration = new ProducerConfig
             {
                 BootstrapServers = bootStrapServers,
@@ -24,24 +25,28 @@ namespace Kafka.Producer
             var producerBuilder = new ProducerBuilder<string, TMessage>(configuration);
             if (Helpers.IsClassAndNotString<TMessage>())
             {
+                /* For classes, we need to specify specific serializer as Kafka producer isn't able to handle it */
                 producerBuilder = producerBuilder.SetValueSerializer(new JsonSerializer<TMessage>());
             }
 
-            producer = producerBuilder.Build();
-        }
+            _producer = producerBuilder.Build();
+        }        
 
-        public KafkaProducerService(IOptions<KafkaProducerSettings> options)
-            : this(options.Value.BootstrapServers, options.Value.TopicName, options.Value.GroupId) { }
+        public KafkaProducerService(
+            IOptions<KafkaProducerSettings> options) : this(
+                options.Value.BootstrapServers, 
+                options.Value.TopicName, 
+                options.Value.GroupId) { }
 
         public async Task SendAsync(TMessage message, CancellationToken cancellationToken)
         {
             try
             {
-                await producer.ProduceAsync(_topic, new Message<string, TMessage> { Value = message }, cancellationToken);
+                await _producer.ProduceAsync(_topic, new Message<string, TMessage> { Value = message }, cancellationToken);
             }
             catch (Exception e)
             {
-                Console.WriteLine($"Error producing message: {e.Message}");
+                Console.Error.WriteLine($"Error producing message: {e.Message}");
             }
         }
 
@@ -49,12 +54,35 @@ namespace Kafka.Producer
         {
             try
             {
-                producer.Produce(_topic, new Message<string, TMessage> { Value = message });
+                _producer.Produce(_topic, new Message<string, TMessage> { Value = message });
             }
             catch (Exception e)
             {
-                Console.WriteLine($"Error producing message: {e.Message}");
+                Console.Error.WriteLine($"Error producing message: {e.Message}");
             }
+        }
+
+        private static void CheckProducerConfigurations(string bootStrapServers, string topicName, string groupId)
+        {
+            if (string.IsNullOrWhiteSpace(bootStrapServers))
+            {
+                throw new ArgumentException("Bootstrap servers cannot be null or empty.", nameof(bootStrapServers));
+            }
+
+            if (string.IsNullOrWhiteSpace(topicName))
+            {
+                throw new ArgumentException("Topic name cannot be null or empty.", nameof(topicName));
+            }
+
+            if (string.IsNullOrWhiteSpace(groupId))
+            {
+                throw new ArgumentException("Group ID cannot be null or empty.", nameof(groupId));
+            }
+        }
+
+        public void Dispose()
+        {
+            _producer?.Dispose();
         }
     }
 }

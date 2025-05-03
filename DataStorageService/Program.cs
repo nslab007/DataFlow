@@ -3,6 +3,7 @@ using DataStorageService.DataFlowDbContext;
 using DataStorageService.MessageHandlers;
 using Kafka.Producer;
 using Microsoft.EntityFrameworkCore;
+using Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,7 +18,7 @@ builder.Services.AddDbContext<DataFlowContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("StructuredData")));
 
 builder.Services
-    .AddKafkaConsumer<AlphaVantageNewSentimentResult, AlphaVantageNewsSentimentProcessedMessageHandler>(builder.Configuration);
+    .AddKafkaConsumer<RawDataEnveloppe<AlphaVantageNewSentimentResult>, AlphaVantageNewsSentimentProcessedMessageHandler>(builder.Configuration);
 
 var app = builder.Build();
 

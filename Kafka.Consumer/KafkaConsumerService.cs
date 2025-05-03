@@ -5,20 +5,28 @@ using Kafka.Shared.Settings;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using Kafka.Shared;
-using Microsoft.Extensions.Configuration;
-using static Confluent.Kafka.ConfigPropertyNames;
 
 namespace Kafka.Consumer
 {
-    public class KafkaConsumerService<TMessage> : BackgroundService
+    public class KafkaConsumerService<TMessage> : BackgroundService, IDisposable
     {
         private KafkaConsumerSettings _kafkaConsumerSettings;
         private IConsumer<string, TMessage> _consumer;
         private IEnumerable<IMessageHandler<TMessage>> _handlers;
         public KafkaConsumerService(IOptions<KafkaConsumerSettings> options, IEnumerable<IMessageHandler<TMessage>> handlers)
         {
+            if (options == null || options.Value == null)
+            {
+                throw new ArgumentNullException(nameof(options), "KafkaConsumerSettings cannot be null.");
+            }
+
+            if (handlers == null || !handlers.Any())
+            {
+                Console.Error.WriteLine($"No message handlers registered for {typeof(TMessage).Name}.");
+            }
+
             _kafkaConsumerSettings = options.Value;
-            _handlers = handlers;
+            _handlers = handlers ?? new List<IMessageHandler<TMessage>>();
         }
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -64,6 +72,13 @@ namespace Kafka.Consumer
                     Console.WriteLine(e.Message);
                 }
             }
+        }
+
+        public override void Dispose()
+        {
+            _consumer?.Close();
+            _consumer?.Dispose();
+            base.Dispose();
         }
     }
 }

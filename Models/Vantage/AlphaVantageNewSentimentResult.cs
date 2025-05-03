@@ -2,6 +2,7 @@
 
 namespace DataCollectionService.Models.Vantage
 {
+
     public class AlphaVantageNewSentimentResult
     {
         public int Items { get; set; }
