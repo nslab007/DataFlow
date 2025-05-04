@@ -1,6 +1,7 @@
 using DataCollectionService.Models.Vantage;
-using DataStorageService.DataFlowDbContext;
 using DataStorageService.MessageHandlers;
+using DataStorageService.Services;
+using DataStorageService.StorageDbContext;
 using Kafka.Producer;
 using Microsoft.EntityFrameworkCore;
 using Models;
@@ -14,11 +15,16 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.AddDbContext<DataFlowContext>(options =>
+/*
+ Allow the usage of DbContext even in a singleton service
+ */
+builder.Services.AddPooledDbContextFactory<DataFlowDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("StructuredData")));
 
 builder.Services
     .AddKafkaConsumer<RawDataEnveloppe<AlphaVantageNewSentimentResult>, AlphaVantageNewsSentimentProcessedMessageHandler>(builder.Configuration);
+
+builder.Services.AddScoped<INewSentimentPersitenceService, NewSentimentPersitenceService>();
 
 var app = builder.Build();
 

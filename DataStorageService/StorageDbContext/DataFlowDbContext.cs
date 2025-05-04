@@ -1,10 +1,10 @@
 ﻿using DataStorageService.Entities.Vantage;
 using Microsoft.EntityFrameworkCore;
-namespace DataStorageService.DataFlowDbContext
+namespace DataStorageService.StorageDbContext
 {
-    public class DataFlowContext : DbContext
+    public class DataFlowDbContext : DbContext
     {
-        public DataFlowContext(DbContextOptions<DataFlowContext> options) : base(options)
+        public DataFlowDbContext(DbContextOptions<DataFlowDbContext> options) : base(options)
         {
         }
 

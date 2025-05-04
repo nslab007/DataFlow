@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using DataCollectionService.Models.Vantage;
+using Models;
+using System.ComponentModel.DataAnnotations;
 
 namespace DataStorageService.Entities.Vantage
 {
@@ -6,11 +8,11 @@ namespace DataStorageService.Entities.Vantage
     {
         [Key]
         public long Id { get; set; }
-        public Guid MessageId { get; set; }
-        public DateTime Timestamp { get; set; }
+        public Guid MessageId { get; set; } /* Added field : not from AlphaVantage */ 
+        public DateTime Timestamp { get; set; } /* Added field : not from AlphaVantage */
         public int Items { get; set; }
         public string SentimentScoreDefinition { get; set; }
         public string RelevanceScoreDefinition { get; set; }
-        public List<FeedEntity> Feeds { get; set; } = new List<FeedEntity>();
+        public List<FeedEntity> Feeds { get; set; } = new List<FeedEntity>();        
     }
 }

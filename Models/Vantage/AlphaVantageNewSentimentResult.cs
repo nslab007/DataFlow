@@ -1,10 +1,12 @@
 ﻿using System.Text.Json.Serialization;
-
+using Models.Converters;
 namespace DataCollectionService.Models.Vantage
 {
 
     public class AlphaVantageNewSentimentResult
     {
+        [JsonPropertyName("items")]
+        [JsonConverter(typeof(StringToIntConverter))]
         public int Items { get; set; }
         [JsonPropertyName("sentiment_score_definition")]
         public string SentimentScoreDefinition { get; set; }

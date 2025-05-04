@@ -1,39 +1,38 @@
-﻿using DataStorageService.DataFlowDbContext;
-using DataStorageService.Entities.Vantage;
+﻿using DataStorageService.Entities.Vantage;
+using DataStorageService.StorageDbContext;
 using Microsoft.EntityFrameworkCore;
 
 namespace DataStorageService.Services
 {
-    public class NewSentimentPersitenceService
+    public class NewSentimentPersitenceService : INewSentimentPersitenceService
     {
-        private readonly DataFlowContext dataFlowDbContext;
-
-        public NewSentimentPersitenceService(DataFlowContext dataFlowDbContext)
+        private readonly IDbContextFactory<DataFlowDbContext> _dbContextFactory;
+        public NewSentimentPersitenceService(IDbContextFactory<DataFlowDbContext> dbContextFactory)
         {
-            this.dataFlowDbContext = dataFlowDbContext;
+            _dbContextFactory = dbContextFactory;
         }
 
-        public async Task CreateAsync(AlphaVantageNewSentimentResultEntity entity)
+        public async Task CreateAsync(AlphaVantageNewSentimentResultEntity entity, CancellationToken cancellationToken)
         {
-            await dataFlowDbContext.AlphaVantageNewSentimentResults.AddAsync(entity);
-        }
-
-        public async Task SaveAsync(AlphaVantageNewSentimentResultEntity entity)
-        {
-            var existingEntity = await dataFlowDbContext
-                .AlphaVantageNewSentimentResults
-                .FirstOrDefaultAsync(e => e.Id == entity.Id);
-
-            if (existingEntity != null)
+            if (entity == null)
             {
-                dataFlowDbContext.Entry(existingEntity).CurrentValues.SetValues(entity);
-            }
-            else
-            {
-                await dataFlowDbContext.AlphaVantageNewSentimentResults.AddAsync(entity);
+                throw new ArgumentNullException(nameof(entity));
             }
 
-            await dataFlowDbContext.SaveChangesAsync();
+            using var dbContext = _dbContextFactory.CreateDbContext();
+            using var transation = dbContext.Database.BeginTransaction();
+
+            try
+            {
+                var added = await dbContext.AddAsync(entity, cancellationToken);
+                await dbContext.SaveChangesAsync(cancellationToken);
+                await transation.CommitAsync(cancellationToken);
+            }
+            catch (Exception)
+            {
+                await transation.RollbackAsync(cancellationToken);
+                throw;
+            }
         }
     }
 }
