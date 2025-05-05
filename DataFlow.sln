@@ -37,6 +37,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DataRawStorageService", "Da
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataCollectedFilteringService", "DataCollectedFilteringService\DataCollectedFilteringService.csproj", "{9BC955F6-867B-4509-9CA0-C0284EB3EEA9}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FrontalService", "FrontalService\FrontalService.csproj", "{1248E1E2-C13D-4C03-9856-060345B2A23E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -83,6 +85,10 @@ Global
 		{9BC955F6-867B-4509-9CA0-C0284EB3EEA9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9BC955F6-867B-4509-9CA0-C0284EB3EEA9}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9BC955F6-867B-4509-9CA0-C0284EB3EEA9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1248E1E2-C13D-4C03-9856-060345B2A23E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1248E1E2-C13D-4C03-9856-060345B2A23E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1248E1E2-C13D-4C03-9856-060345B2A23E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1248E1E2-C13D-4C03-9856-060345B2A23E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -98,6 +104,7 @@ Global
 		{CD673BBE-6B40-4903-BDDC-E44A852E6D9D} = {F9F6230F-B6B4-4A63-9FD7-07D5C1F1688E}
 		{C8AF0454-2056-4C20-B976-606CBCDC9595} = {B4EB3A9F-1334-471D-8B9A-8C39857CCC3C}
 		{9BC955F6-867B-4509-9CA0-C0284EB3EEA9} = {B4EB3A9F-1334-471D-8B9A-8C39857CCC3C}
+		{1248E1E2-C13D-4C03-9856-060345B2A23E} = {B4EB3A9F-1334-471D-8B9A-8C39857CCC3C}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {1FE6A05B-A6B5-4596-B4F1-B81CDB0A63C0}
