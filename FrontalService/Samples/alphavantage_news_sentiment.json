@@ -1,0 +1,3363 @@
+﻿{
+  "items": "50",
+  "sentiment_score_definition": "x <= -0.35: Bearish; -0.35 < x <= -0.15: Somewhat-Bearish; -0.15 < x < 0.15: Neutral; 0.15 <= x < 0.35: Somewhat_Bullish; x >= 0.35: Bullish",
+  "relevance_score_definition": "0 < x <= 1, with a higher score indicating higher relevance.",
+  "feed": [
+    {
+      "title": "Apple Stock Slides As Tariff Costs Mount, Bond Sale Planned - Apple  ( NASDAQ:AAPL ) ",
+      "url": "https://www.benzinga.com/trading-ideas/movers/25/05/45202889/apple-stock-slides-as-tariff-costs-mount-bond-sale-planned",
+      "time_published": "20250505T180238",
+      "authors": [
+        "Dylan Berman"
+      ],
+      "summary": "Today's manic market swings are creating the perfect setup for Matt's next volatility trade. Get his next trade alert for free, right here. Apple, Inc. AAPL shares are trading lower Monday on continued weakness after CEO Tim Cook said the company anticipates a $900 million tariff-related hit in ...",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/05/Apple-iPhone-16e.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "News",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.158519"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "1.0"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.365926"
+        }
+      ],
+      "overall_sentiment_score": 0.140469,
+      "overall_sentiment_label": "Neutral",
+      "ticker_sentiment": [
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.810303",
+          "ticker_sentiment_score": "0.052448",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "The Standout Magnificent 7 Stock: Microsoft's Quiet Dominance",
+      "url": "https://www.zacks.com/commentary/2462409/the-standout-magnificent-7-stock-microsofts-quiet-dominance",
+      "time_published": "20250505T180000",
+      "authors": [
+        "Ethan Feller"
+      ],
+      "summary": "Though earnings from Magnificent 7 stocks was broadly strong, Microsoft stood out for several reasons ...",
+      "banner_image": "https://staticx-tuner.zacks.com/images/articles/main/3f/989.jpg",
+      "source": "Zacks Commentary",
+      "category_within_source": "n/a",
+      "source_domain": "www.zacks.com",
+      "topics": [
+        {
+          "topic": "Retail & Wholesale",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.266143"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.99986"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.333333"
+        }
+      ],
+      "overall_sentiment_score": 0.281086,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.471615",
+          "ticker_sentiment_score": "0.311952",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "GOOG",
+          "relevance_score": "0.041901",
+          "ticker_sentiment_score": "0.287937",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "META",
+          "relevance_score": "0.125242",
+          "ticker_sentiment_score": "0.025",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "NVDA",
+          "relevance_score": "0.083687",
+          "ticker_sentiment_score": "0.192992",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.207216",
+          "ticker_sentiment_score": "0.177519",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "TSLA",
+          "relevance_score": "0.083687",
+          "ticker_sentiment_score": "0.116716",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AMZN",
+          "relevance_score": "0.207216",
+          "ticker_sentiment_score": "0.19665",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        }
+      ]
+    },
+    {
+      "title": "The Best Company in Big Tech?",
+      "url": "https://www.fool.com/investing/2025/05/05/the-best-company-in-big-tech/",
+      "time_published": "20250505T163500",
+      "authors": [
+        "Motley Fool Staff"
+      ],
+      "summary": "Microsoft just got the market focused on business results again.",
+      "banner_image": "https://g.foolcdn.com/editorial/images/817106/the-best-company-in-big-tech.jpg",
+      "source": "Motley Fool",
+      "category_within_source": "n/a",
+      "source_domain": "www.fool.com",
+      "topics": [
+        {
+          "topic": "Economy - Monetary",
+          "relevance_score": "0.158519"
+        },
+        {
+          "topic": "IPO",
+          "relevance_score": "0.158519"
+        },
+        {
+          "topic": "Retail & Wholesale",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.999999"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.999986"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        }
+      ],
+      "overall_sentiment_score": 0.179296,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.155001",
+          "ticker_sentiment_score": "0.091364",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "NFLX",
+          "relevance_score": "0.007799",
+          "ticker_sentiment_score": "0.09321",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "GOOG",
+          "relevance_score": "0.007799",
+          "ticker_sentiment_score": "0.118928",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "META",
+          "relevance_score": "0.015598",
+          "ticker_sentiment_score": "0.1065",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.04677",
+          "ticker_sentiment_score": "0.098394",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "ESLOF",
+          "relevance_score": "0.007799",
+          "ticker_sentiment_score": "0.029007",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "SFTBF",
+          "relevance_score": "0.007799",
+          "ticker_sentiment_score": "0.016514",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "WBD",
+          "relevance_score": "0.015598",
+          "ticker_sentiment_score": "0.107423",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "ORCL",
+          "relevance_score": "0.007799",
+          "ticker_sentiment_score": "0.016514",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AMZN",
+          "relevance_score": "0.023395",
+          "ticker_sentiment_score": "0.068166",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Here's How to Invest in ETFs With Warren Buffett's Strategies",
+      "url": "https://www.zacks.com/stock/news/2462316/heres-how-to-invest-in-etfs-with-warren-buffetts-strategies",
+      "time_published": "20250505T160000",
+      "authors": [
+        "Zacks Investment Research"
+      ],
+      "summary": "With Warren Buffett stepping down as Berkshire's CEO, let's dig into his investing lessons and the related ETFs.",
+      "banner_image": "https://staticx-tuner.zacks.com/images/articles/main/ee/75277.jpg",
+      "source": "Zacks Commentary",
+      "category_within_source": "n/a",
+      "source_domain": "www.zacks.com",
+      "topics": [
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.999892"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.451494"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.333333"
+        }
+      ],
+      "overall_sentiment_score": 0.339821,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "AXP",
+          "relevance_score": "0.128478",
+          "ticker_sentiment_score": "0.111872",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.191675",
+          "ticker_sentiment_score": "0.293699",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "MORN",
+          "relevance_score": "0.064449",
+          "ticker_sentiment_score": "0.348344",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "KO",
+          "relevance_score": "0.191675",
+          "ticker_sentiment_score": "0.293699",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "BRK-A",
+          "relevance_score": "0.064449",
+          "ticker_sentiment_score": "0.13517",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Berkshire Hathaway Stock Falls Following Buffett's Retirement As CEO - Microsoft  ( NASDAQ:MSFT ) , Apple  ( NASDAQ:AAPL ) ",
+      "url": "https://www.benzinga.com/news/management/25/05/45199066/berkshire-hathaway-stock-falls-following-buffetts-retirement-as-ceo",
+      "time_published": "20250505T154420",
+      "authors": [
+        "Anusuya Lahiri"
+      ],
+      "summary": "Warren Buffett announces his retirement, Greg Abel to become Berkshire Hathaway's CEO in 2026 Berkshire Hathaway stock dips after Q1 earnings drop, including a sharp decline in insurance profits Today's manic market swings are creating the perfect setup for Matt's next volatility trade.",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/05/Warren-Buffett-Shutterstock_2.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "News",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.962106"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.310843"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.5"
+        }
+      ],
+      "overall_sentiment_score": 0.177486,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.221819",
+          "ticker_sentiment_score": "0.271257",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "SSTK",
+          "relevance_score": "0.112008",
+          "ticker_sentiment_score": "0.369475",
+          "ticker_sentiment_label": "Bullish"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.327366",
+          "ticker_sentiment_score": "0.169099",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "BRK-A",
+          "relevance_score": "0.221819",
+          "ticker_sentiment_score": "-0.058674",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "FOREX:USD",
+          "relevance_score": "0.112008",
+          "ticker_sentiment_score": "-0.075646",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Exploring The Competitive Space: Apple Versus Industry Peers In Technology Hardware, Storage & Peripherals - Apple  ( NASDAQ:AAPL ) ",
+      "url": "https://www.benzinga.com/insights/news/25/05/45197520/exploring-the-competitive-space-apple-versus-industry-peers-in-technology-hardware-storage-amp-peri",
+      "time_published": "20250505T150030",
+      "authors": [
+        "Benzinga Insights"
+      ],
+      "summary": "Amidst today's fast-paced and highly competitive business environment, it is crucial for investors and industry enthusiasts to conduct comprehensive company evaluations.",
+      "banner_image": "https://www.benzinga.com/next-assets/images/schema-image-default.png",
+      "source": "Benzinga",
+      "category_within_source": "Trading",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.95493"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "1.0"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.723405"
+        }
+      ],
+      "overall_sentiment_score": 0.268808,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.480678",
+          "ticker_sentiment_score": "0.293726",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "PLSQF",
+          "relevance_score": "0.057079",
+          "ticker_sentiment_score": "0.143189",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Book More Profits, Buffett's Company Reports Worst Earnings Drop Since 2020, OPEC+ Surprise",
+      "url": "https://www.benzinga.com/markets/equities/25/05/45197282/book-more-profits-buffetts-company-reports-worst-earnings-drop-since-2020-opec-surprise",
+      "time_published": "20250505T145039",
+      "authors": [
+        "The Arora Report"
+      ],
+      "summary": "To gain an edge, this is what you need to know today. Consider taking more partial profits on tactical positions that were started near the April lows. Please click here for an enlarged chart of Warren Buffett's company Berkshire Hathaway Inc Class B BRK",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/05/2025-05-05-08h24-00.png?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "Trading",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Economy - Monetary",
+          "relevance_score": "0.158519"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.999819"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.158519"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.333333"
+        }
+      ],
+      "overall_sentiment_score": 0.199461,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.103554",
+          "ticker_sentiment_score": "-0.121412",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "GOOG",
+          "relevance_score": "0.103554",
+          "ticker_sentiment_score": "-0.121412",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "META",
+          "relevance_score": "0.103554",
+          "ticker_sentiment_score": "-0.121412",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "NVDA",
+          "relevance_score": "0.103554",
+          "ticker_sentiment_score": "-0.121412",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.103554",
+          "ticker_sentiment_score": "-0.121412",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "TSLA",
+          "relevance_score": "0.103554",
+          "ticker_sentiment_score": "-0.121412",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "BRK-A",
+          "relevance_score": "0.051886",
+          "ticker_sentiment_score": "-0.024052",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "PLSQF",
+          "relevance_score": "0.051886",
+          "ticker_sentiment_score": "0.143001",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "IVZ",
+          "relevance_score": "0.051886",
+          "ticker_sentiment_score": "0.08715",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "CRYPTO:BTC",
+          "relevance_score": "0.154785",
+          "ticker_sentiment_score": "-0.403465",
+          "ticker_sentiment_label": "Bearish"
+        }
+      ]
+    },
+    {
+      "title": "How To Trade SPY And Top Tech Stocks Ahead Of PMI Data",
+      "url": "https://www.benzinga.com/markets/equities/25/05/45193964/how-to-trade-spy-and-top-tech-stocks-ahead-of-pmi-data",
+      "time_published": "20250505T133734",
+      "authors": [
+        "RIPS"
+      ],
+      "summary": "Good Morning Traders! In today's Market Clubhouse Morning Memo, we will discuss SPY, QQQ, AAPL, MSFT, NVDA, GOOGL, META, and TSLA. Our proprietary formula, exclusive to Market Clubhouse, dictates these price levels. This dynamic equation takes into account price, volume, and options flow.",
+      "banner_image": "https://www.benzinga.com/next-assets/images/schema-image-default.png",
+      "source": "Benzinga",
+      "category_within_source": "Trading",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Economy - Monetary",
+          "relevance_score": "0.451494"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.692272"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        }
+      ],
+      "overall_sentiment_score": 0.201409,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.110717",
+          "ticker_sentiment_score": "0.078949",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "GOOG",
+          "relevance_score": "0.027763",
+          "ticker_sentiment_score": "0.073549",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "NVDA",
+          "relevance_score": "0.083155",
+          "ticker_sentiment_score": "0.094608",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.055492",
+          "ticker_sentiment_score": "0.224022",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "TSLA",
+          "relevance_score": "0.083155",
+          "ticker_sentiment_score": "0.101816",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "PLSQF",
+          "relevance_score": "0.027763",
+          "ticker_sentiment_score": "0.136944",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "SPGI",
+          "relevance_score": "0.027763",
+          "ticker_sentiment_score": "-0.028508",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "3 Stocks Warren Buffett First Bought 24 Years Ago  ( Hint: Apple's Not One Of Them ) ' - Coca-Cola  ( NYSE:KO ) , Moodys  ( NYSE:MCO ) , American Express  ( NYSE:AXP ) ",
+      "url": "https://www.benzinga.com/trading-ideas/long-ideas/25/05/45193861/3-stocks-warren-buffett-first-bought-24-years-ago-hint-apples-not-one-of-them",
+      "time_published": "20250505T133128",
+      "authors": [
+        "Surbhi Jain"
+      ],
+      "summary": "Buffett still holds AmEx, Coca-Cola, and Moody's - 24 years after first investing in them in 2001. Apple may be Berkshire's biggest bet, but Buffett's longest-held stocks go way further back. Feel unsure about the market's next move?",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/05/Warren-Buffett_0.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "Trading",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.796627"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.333333"
+        }
+      ],
+      "overall_sentiment_score": 0.302317,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MCO",
+          "relevance_score": "0.273807",
+          "ticker_sentiment_score": "0.156665",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "AXP",
+          "relevance_score": "0.184598",
+          "ticker_sentiment_score": "0.186435",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.516316",
+          "ticker_sentiment_score": "0.135721",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "KO",
+          "relevance_score": "0.273807",
+          "ticker_sentiment_score": "0.318217",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "BRK-A",
+          "relevance_score": "0.184598",
+          "ticker_sentiment_score": "0.17771",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        }
+      ]
+    },
+    {
+      "title": "Company News for May 5, 2025",
+      "url": "https://www.zacks.com/stock/news/2461911/company-news-for-may-5-2025",
+      "time_published": "20250505T132000",
+      "authors": [
+        "Zacks Equity Research"
+      ],
+      "summary": "Companies in The News Are: META, ...",
+      "banner_image": "https://staticx-tuner.zacks.com/images/articles/main/ff/691.jpg",
+      "source": "Zacks Commentary",
+      "category_within_source": "n/a",
+      "source_domain": "www.zacks.com",
+      "topics": [
+        {
+          "topic": "Technology",
+          "relevance_score": "1.0"
+        }
+      ],
+      "overall_sentiment_score": 0.420431,
+      "overall_sentiment_label": "Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "META",
+          "relevance_score": "0.690822",
+          "ticker_sentiment_score": "0.743245",
+          "ticker_sentiment_label": "Bullish"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.690822",
+          "ticker_sentiment_score": "0.588316",
+          "ticker_sentiment_label": "Bullish"
+        },
+        {
+          "ticker": "TTWO",
+          "relevance_score": "0.690822",
+          "ticker_sentiment_score": "0.226175",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        }
+      ]
+    },
+    {
+      "title": "Investors Heavily Search Apple Inc.  ( AAPL ) : Here is What You Need to Know",
+      "url": "https://www.zacks.com/stock/news/2461809/investors-heavily-search-apple-inc-aapl-here-is-what-you-need-to-know",
+      "time_published": "20250505T130011",
+      "authors": [
+        "Zacks Equity Research"
+      ],
+      "summary": "Recently, Zacks.com users have been paying close attention to Apple (AAPL). This makes it worthwhile to examine what the stock has in store.",
+      "banner_image": "https://staticx-tuner.zacks.com/images/default_article_images/default256.jpg",
+      "source": "Zacks Commentary",
+      "category_within_source": "n/a",
+      "source_domain": "www.zacks.com",
+      "topics": [
+        {
+          "topic": "Earnings",
+          "relevance_score": "1.0"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "1.0"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.54554"
+        }
+      ],
+      "overall_sentiment_score": 0.213108,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.483888",
+          "ticker_sentiment_score": "0.116183",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Will $10,000 Invested in Nvidia Stock Turn Into $1 Million a Decade From Now?",
+      "url": "https://www.fool.com/investing/2025/05/05/will-10000-invested-in-nvidia-stock-turn-into-1-mi/",
+      "time_published": "20250505T123000",
+      "authors": [
+        "Keithen Drury"
+      ],
+      "summary": "Turning $10,000 into $1 million is every investor's dream. That's a 100-times return on your investment, and it could be the very thing investors need to meet all their retirement goals. However, this kind of return in that timeframe is extremely rare.",
+      "banner_image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fg.foolcdn.com%2Feditorial%2Fimages%2F816570%2Fperson-in-a-white-shirt-wondering-about-a-question.jpg&op=resize&w=700",
+      "source": "Motley Fool",
+      "category_within_source": "n/a",
+      "source_domain": "www.fool.com",
+      "topics": [
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.980922"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.682689"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        }
+      ],
+      "overall_sentiment_score": 0.241444,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.126784",
+          "ticker_sentiment_score": "-0.107957",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "NVDA",
+          "relevance_score": "0.849046",
+          "ticker_sentiment_score": "0.439348",
+          "ticker_sentiment_label": "Bullish"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.126784",
+          "ticker_sentiment_score": "0.033112",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Microsoft, Meta Platforms, Amazon and Apple are part of Zacks Earnings Preview",
+      "url": "https://www.zacks.com/stock/news/2461841/microsoft-meta-platforms-amazon-and-apple-are-part-of-zacks-earnings-preview",
+      "time_published": "20250505T121000",
+      "authors": [
+        "Zacks Equity Research"
+      ],
+      "summary": "Microsoft, Meta Platforms, Amazon and Apple are highlights of the Zacks Earnings Preview article.",
+      "banner_image": "https://staticx-tuner.zacks.com/images/articles/main/af/1379.jpg",
+      "source": "Zacks Commentary",
+      "category_within_source": "n/a",
+      "source_domain": "www.zacks.com",
+      "topics": [
+        {
+          "topic": "Retail & Wholesale",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.684621"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "1.0"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.333333"
+        }
+      ],
+      "overall_sentiment_score": 0.088263,
+      "overall_sentiment_label": "Neutral",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.135921",
+          "ticker_sentiment_score": "0.056881",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "GOOG",
+          "relevance_score": "0.034136",
+          "ticker_sentiment_score": "-0.021476",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "META",
+          "relevance_score": "0.102158",
+          "ticker_sentiment_score": "0.094916",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.202648",
+          "ticker_sentiment_score": "0.093244",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "TSLA",
+          "relevance_score": "0.034136",
+          "ticker_sentiment_score": "0.16514",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "DASH",
+          "relevance_score": "0.034136",
+          "ticker_sentiment_score": "0.0",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "UBER",
+          "relevance_score": "0.034136",
+          "ticker_sentiment_score": "0.0",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AMZN",
+          "relevance_score": "0.235496",
+          "ticker_sentiment_score": "0.150158",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        }
+      ]
+    },
+    {
+      "title": "Arm Holdings Stock Before Q4 Earnings: To Buy or Not to Buy?",
+      "url": "https://www.zacks.com/stock/news/2461707/arm-holdings-stock-before-q4-earnings-to-buy-or-not-to-buy",
+      "time_published": "20250505T115700",
+      "authors": [
+        "Shuvra Shankar Dey"
+      ],
+      "summary": "We expect ARM's continued top-line strength in the fourth quarter of fiscal 2025, driven by Royalty and License revenues.",
+      "banner_image": "https://staticx-tuner.zacks.com/images/articles/main/b1/85663.jpg",
+      "source": "Zacks Commentary",
+      "category_within_source": "n/a",
+      "source_domain": "www.zacks.com",
+      "topics": [
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.161647"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.995869"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        }
+      ],
+      "overall_sentiment_score": 0.304994,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "SSNLF",
+          "relevance_score": "0.204072",
+          "ticker_sentiment_score": "0.274719",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.269776",
+          "ticker_sentiment_score": "0.337721",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "ARM",
+          "relevance_score": "0.657011",
+          "ticker_sentiment_score": "0.493973",
+          "ticker_sentiment_label": "Bullish"
+        },
+        {
+          "ticker": "QCOM",
+          "relevance_score": "0.269776",
+          "ticker_sentiment_score": "0.337721",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        }
+      ]
+    },
+    {
+      "title": "Steve Jobs Warned The Difference Between Good And Great Software Engineers Is '50‑To‑1,' Admitted Firing Non-Performers Was 'Very Painful' Yet Necessary - Apple  ( NASDAQ:AAPL ) ",
+      "url": "https://www.benzinga.com/news/management/25/05/45190886/steve-jobs-warned-the-difference-between-good-and-great-software-engineers-is-50to1-admitted-firi",
+      "time_published": "20250505T113220",
+      "authors": [
+        "Shomik Sen Bhattacharjee"
+      ],
+      "summary": "Two years before he returned to rescue Apple Inc. AAPL, Steve Jobs argued that hiring \"only A players\" is the single biggest lever in tech.",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/05/Steve-Jobs.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "News",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.161647"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.5"
+        }
+      ],
+      "overall_sentiment_score": 0.18868,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "PYPL",
+          "relevance_score": "0.103331",
+          "ticker_sentiment_score": "0.142956",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.396574",
+          "ticker_sentiment_score": "0.083398",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "TSLA",
+          "relevance_score": "0.103331",
+          "ticker_sentiment_score": "0.142956",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Warren Buffett And Charlie Munger's Timeless Wisdom Draws Bill Ackman's Praise: 'This Is A Great Book'",
+      "url": "https://www.benzinga.com/markets/25/05/45190271/warren-buffett-and-charlie-mungers-timeless-wisdom-draws-bill-ackmans-praise-this-is-a-great-book-key-les",
+      "time_published": "20250505T105924",
+      "authors": [
+        "Kaustubh Bagalkote"
+      ],
+      "summary": "Billionaire investor Bill Ackman has endorsed \"Buffett & Munger Unscripted,\" a compilation of decades of investment wisdom, calling it \"a great book\" on social media on Sunday.",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/05/Warren-Buffett-Shutterstock_1.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "News",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.365926"
+        }
+      ],
+      "overall_sentiment_score": 0.392004,
+      "overall_sentiment_label": "Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.092569",
+          "ticker_sentiment_score": "0.343702",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.092569",
+          "ticker_sentiment_score": "0.343702",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "BRK-A",
+          "relevance_score": "0.092569",
+          "ticker_sentiment_score": "0.195728",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "PLSQF",
+          "relevance_score": "0.092569",
+          "ticker_sentiment_score": "0.152561",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "PSHZF",
+          "relevance_score": "0.092569",
+          "ticker_sentiment_score": "0.195728",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        }
+      ]
+    },
+    {
+      "title": "Should Vanguard S&P 500 ETF  ( VOO )  Be on Your Investing Radar?",
+      "url": "https://www.zacks.com/stock/news/2461645/should-vanguard-sp-500-etf-voo-be-on-your-investing-radar",
+      "time_published": "20250505T102006",
+      "authors": [
+        "Zacks Equity Research"
+      ],
+      "summary": "Style Box ETF report for ...",
+      "banner_image": "https://staticx-tuner.zacks.com/images/default_article_images/default238.jpg",
+      "source": "Zacks Commentary",
+      "category_within_source": "n/a",
+      "source_domain": "www.zacks.com",
+      "topics": [
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "1.0"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.5"
+        }
+      ],
+      "overall_sentiment_score": 0.15734,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.138066",
+          "ticker_sentiment_score": "0.072464",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "NVDA",
+          "relevance_score": "0.138066",
+          "ticker_sentiment_score": "0.072464",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.138066",
+          "ticker_sentiment_score": "0.072464",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Should iShares Core S&P 500 ETF  ( IVV )  Be on Your Investing Radar?",
+      "url": "https://www.zacks.com/stock/news/2461643/should-ishares-core-sp-500-etf-ivv-be-on-your-investing-radar",
+      "time_published": "20250505T102006",
+      "authors": [
+        "Zacks Equity Research"
+      ],
+      "summary": "Style Box ETF report for ...",
+      "banner_image": "https://staticx-tuner.zacks.com/images/default_article_images/default158.jpg",
+      "source": "Zacks Commentary",
+      "category_within_source": "n/a",
+      "source_domain": "www.zacks.com",
+      "topics": [
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "1.0"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.5"
+        }
+      ],
+      "overall_sentiment_score": 0.127004,
+      "overall_sentiment_label": "Neutral",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.136499",
+          "ticker_sentiment_score": "0.072027",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "NVDA",
+          "relevance_score": "0.136499",
+          "ticker_sentiment_score": "0.072027",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.136499",
+          "ticker_sentiment_score": "0.072027",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Is Franklin U.S. Equity Index ETF  ( USPX )  a Strong ETF Right Now?",
+      "url": "https://www.zacks.com/stock/news/2461651/is-franklin-us-equity-index-etf-uspx-a-strong-etf-right-now",
+      "time_published": "20250505T102006",
+      "authors": [
+        "Zacks Equity Research"
+      ],
+      "summary": "Smart Beta ETF report for ...",
+      "banner_image": "https://staticx-tuner.zacks.com/images/default_article_images/default57.jpg",
+      "source": "Zacks Commentary",
+      "category_within_source": "n/a",
+      "source_domain": "www.zacks.com",
+      "topics": [
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "1.0"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.333333"
+        }
+      ],
+      "overall_sentiment_score": 0.212902,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.113866",
+          "ticker_sentiment_score": "0.060813",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "NVDA",
+          "relevance_score": "0.113866",
+          "ticker_sentiment_score": "0.060813",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.113866",
+          "ticker_sentiment_score": "0.060813",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "MORN",
+          "relevance_score": "0.057079",
+          "ticker_sentiment_score": "0.066938",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Is FlexShares Quality Dividend ETF  ( QDF )  a Strong ETF Right Now?",
+      "url": "https://www.zacks.com/stock/news/2461657/is-flexshares-quality-dividend-etf-qdf-a-strong-etf-right-now",
+      "time_published": "20250505T102005",
+      "authors": [
+        "Zacks Equity Research"
+      ],
+      "summary": "Smart Beta ETF report for ...",
+      "banner_image": "https://staticx-tuner.zacks.com/images/default_article_images/default244.jpg",
+      "source": "Zacks Commentary",
+      "category_within_source": "n/a",
+      "source_domain": "www.zacks.com",
+      "topics": [
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "1.0"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.333333"
+        }
+      ],
+      "overall_sentiment_score": 0.203993,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.108466",
+          "ticker_sentiment_score": "0.042336",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "NVDA",
+          "relevance_score": "0.108466",
+          "ticker_sentiment_score": "0.042336",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.108466",
+          "ticker_sentiment_score": "0.042336",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "NTRS",
+          "relevance_score": "0.162073",
+          "ticker_sentiment_score": "0.118478",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "S&P Rally May Be Topping Out, Dan Niles Warns, Amid Demand Pull-In, Economic Uncertainty, And 'Sell The News' Risk - Apple  ( NASDAQ:AAPL ) , Amazon.com  ( NASDAQ:AMZN ) ",
+      "url": "https://www.benzinga.com/markets/equities/25/05/45189765/sp-rally-may-be-topping-out-dan-niles-warns-amid-demand-pull-in-economic-uncertainty-and-sell-th",
+      "time_published": "20250505T101813",
+      "authors": [
+        "Tanya Rawat"
+      ],
+      "summary": "Fund manager Dan Niles suggests the recent stock market rally may be running out of steam as pull-forward demand artificially boosted first-quarter results and economic uncertainties mount.",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/05/Market--Stock--Trading--Stocks--Markets-.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "Markets",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.962106"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.576289"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.5"
+        }
+      ],
+      "overall_sentiment_score": 0.095558,
+      "overall_sentiment_label": "Neutral",
+      "ticker_sentiment": [
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.169676",
+          "ticker_sentiment_score": "-0.025537",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "BRK-A",
+          "relevance_score": "0.085324",
+          "ticker_sentiment_score": "0.117082",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "PLSQF",
+          "relevance_score": "0.085324",
+          "ticker_sentiment_score": "0.149622",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Here's How Investing $50 Per Week Can Create $50,000 in Annual Dividends",
+      "url": "https://www.fool.com/investing/2025/05/05/heres-how-investing-50-per-week-can-create-50000-i/",
+      "time_published": "20250505T090000",
+      "authors": [
+        "David Jagielski"
+      ],
+      "summary": "Finding money to invest in the stock market can be challenging, especially amid inflation and tariffs. But if you can find $50 to put away into the stock market every week, you might be able to collect dividend income of $50,000 or more in the future.",
+      "banner_image": "https://media.ycharts.com/charts/c2f99604bdab77c7caaf2d2c87acf371.png",
+      "source": "Motley Fool",
+      "category_within_source": "n/a",
+      "source_domain": "www.fool.com",
+      "topics": [
+        {
+          "topic": "Economy - Monetary",
+          "relevance_score": "0.158519"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "1.0"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.333333"
+        }
+      ],
+      "overall_sentiment_score": 0.219206,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.080728",
+          "ticker_sentiment_score": "0.358921",
+          "ticker_sentiment_label": "Bullish"
+        },
+        {
+          "ticker": "NVDA",
+          "relevance_score": "0.080728",
+          "ticker_sentiment_score": "0.358921",
+          "ticker_sentiment_label": "Bullish"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.080728",
+          "ticker_sentiment_score": "0.358921",
+          "ticker_sentiment_label": "Bullish"
+        },
+        {
+          "ticker": "IVZ",
+          "relevance_score": "0.080728",
+          "ticker_sentiment_score": "0.358921",
+          "ticker_sentiment_label": "Bullish"
+        }
+      ]
+    },
+    {
+      "title": "Forget 'Sell in May': 5 Factors Why Wall Street ETFs Could Rally Ahead",
+      "url": "https://www.zacks.com/stock/news/2461627/forget-sell-in-may-5-factors-why-wall-street-etfs-could-rally-ahead",
+      "time_published": "20250505T085100",
+      "authors": [
+        "Sanghamitra Saha"
+      ],
+      "summary": "Wall Street kicks off May on a strong note due to strong jobs data and trade optimism. Tech leads the charge.",
+      "banner_image": "https://staticx-tuner.zacks.com/images/articles/main/24/28006.jpg",
+      "source": "Zacks Commentary",
+      "category_within_source": "n/a",
+      "source_domain": "www.zacks.com",
+      "topics": [
+        {
+          "topic": "Retail & Wholesale",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.999974"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.714479"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.333333"
+        }
+      ],
+      "overall_sentiment_score": 0.270824,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.124325",
+          "ticker_sentiment_score": "0.199683",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "META",
+          "relevance_score": "0.09341",
+          "ticker_sentiment_score": "0.06025",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.062352",
+          "ticker_sentiment_score": "-0.105848",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "LPLA",
+          "relevance_score": "0.0312",
+          "ticker_sentiment_score": "0.07563",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AMZN",
+          "relevance_score": "0.062352",
+          "ticker_sentiment_score": "-0.105848",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "'You've Got To Check Emotions At The Door:' Warren Buffett Offers Timeless Investing Wisdom Amid Market Turmoil - Apple  ( NASDAQ:AAPL ) , Amazon.com  ( NASDAQ:AMZN ) ",
+      "url": "https://www.benzinga.com/news/management/25/05/45188605/youve-got-to-check-emotions-at-the-door-warren-buffett-offers-timeless-investing-wisdom-amid-mark",
+      "time_published": "20250505T084804",
+      "authors": [
+        "Tanya Rawat"
+      ],
+      "summary": "Warren Buffett made headlines at Berkshire Hathaway Inc.'s BRK BRK 60th annual shareholders meeting with plans to step down as CEO and insights on market volatility, as the conglomerate's value reached a record $1.16 trillion despite broader market declines.",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/05/Wall-Street_0.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "Markets",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.316726"
+        }
+      ],
+      "overall_sentiment_score": 0.217966,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.188193",
+          "ticker_sentiment_score": "0.018381",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "GOOG",
+          "relevance_score": "0.188193",
+          "ticker_sentiment_score": "0.018381",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.279015",
+          "ticker_sentiment_score": "0.140031",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "BAC",
+          "relevance_score": "0.188193",
+          "ticker_sentiment_score": "0.214027",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "BRK-A",
+          "relevance_score": "0.188193",
+          "ticker_sentiment_score": "0.165862",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "PLSQF",
+          "relevance_score": "0.094762",
+          "ticker_sentiment_score": "0.153541",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        }
+      ]
+    },
+    {
+      "title": "iPhone Users Invited To Claim Share Of Apple's $95 Million Privacy Lawsuit Settlement: How To Know If You're On The List - Alphabet  ( NASDAQ:GOOG ) , Apple  ( NASDAQ:AAPL ) ",
+      "url": "https://www.benzinga.com/25/05/45188438/think-siri-spied-on-you-iphone-users-are-being-invited-to-claim-share-of-apples-95-million-privacy-lawsuit-settle",
+      "time_published": "20250505T081857",
+      "authors": [
+        "Ananya Gairola"
+      ],
+      "summary": "Apple Inc. AAPL users who believe Siri may have secretly recorded private conversations now have a chance to get compensated-if they act quickly.",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/05/New-York--Usa---October-23--2018-Icon-Of.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "Markets",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.538269"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "1.0"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.316726"
+        }
+      ],
+      "overall_sentiment_score": 0.169515,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "GOOG",
+          "relevance_score": "0.153961",
+          "ticker_sentiment_score": "0.099152",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.50325",
+          "ticker_sentiment_score": "0.206823",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "PLSQF",
+          "relevance_score": "0.077343",
+          "ticker_sentiment_score": "0.146949",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Apple To Split iPhone Launches Starting 2026, Foldable Model May Debut With iPhone 18 Pro: Report - Apple  ( NASDAQ:AAPL ) ",
+      "url": "https://www.benzinga.com/media/25/05/45187563/apple-plans-major-iphone-launch-overhaul-with-biannual-release-schedule-starting-2026-report",
+      "time_published": "20250505T050604",
+      "authors": [
+        "Ananya Gairola"
+      ],
+      "summary": "Apple Inc. AAPL is reportedly planning a significant shift in its iPhone release strategy, beginning with the iPhone 18 series in 2026. What Happened: According to three unnamed supply chain sources under the new approach, Apple would release its high-end models, such as the iPhone 18 Pro and ...",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/05/Bangkok-Thailand-Sep-21-2024-Apple-Launc.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "General",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.538269"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "1.0"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.365926"
+        }
+      ],
+      "overall_sentiment_score": 0.124747,
+      "overall_sentiment_label": "Neutral",
+      "ticker_sentiment": [
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.759756",
+          "ticker_sentiment_score": "0.125328",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "PLSQF",
+          "relevance_score": "0.085022",
+          "ticker_sentiment_score": "0.14951",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Warren Buffett Says He Is 'Embarrassed,' But 'Tim Cook Has Made Berkshire A Lot More Money Than I've Ever Made' - Apple  ( NASDAQ:AAPL ) ",
+      "url": "https://www.benzinga.com/25/05/45187521/buffett-tips-his-hat-to-tim-cooks-leadership-at-apple-he-has-made-berkshire-a-lot-more-money-than-ive-ever-made",
+      "time_published": "20250505T045137",
+      "authors": [
+        "Vishaal Sanjay"
+      ],
+      "summary": "In what was likely the final Berkshire Hathaway Inc. BRKBRK annual shareholders meeting with Warren Buffett at the helm, the legendary investor made a rare public acknowledgment, praising an executive in attendance who has played a significant role in shaping Berkshire's financial performance in ...",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/05/Warren-Buffett-Is-A-Billionaire-Investor.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "Markets",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.266143"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.451494"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.5"
+        }
+      ],
+      "overall_sentiment_score": 0.364853,
+      "overall_sentiment_label": "Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.425746",
+          "ticker_sentiment_score": "0.363633",
+          "ticker_sentiment_label": "Bullish"
+        },
+        {
+          "ticker": "BRK-A",
+          "relevance_score": "0.089462",
+          "ticker_sentiment_score": "0.250888",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "PLSQF",
+          "relevance_score": "0.089462",
+          "ticker_sentiment_score": "0.151244",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        }
+      ]
+    },
+    {
+      "title": "Warren Buffett And His Successor Greg Abel Say Berkshire Hathaway Could Hold This $20B Bet For '50 Years Or Forever' - Apple  ( NASDAQ:AAPL ) , American Express  ( NYSE:AXP ) ",
+      "url": "https://www.benzinga.com/news/earnings/25/05/45187313/warren-buffett-and-his-successor-greg-abel-say-berkshire-hathaway-could-hold-this-20b-bet-for-50-ye",
+      "time_published": "20250505T034715",
+      "authors": [
+        "Vishaal Sanjay"
+      ],
+      "summary": "What began quietly years ago has grown into a defining long-term play for Berkshire Hathaway Inc. BRK BRK, as the company signals no intention of slowing down or reassessing its $20 billion bet on Japanese trading companies, amid a changing macro climate.",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/04/Tokyo--Japan-With-The-Tower-At-Dusk-From.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "Markets",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Economy - Monetary",
+          "relevance_score": "0.158519"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.658903"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.310843"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.333333"
+        }
+      ],
+      "overall_sentiment_score": 0.191837,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.139669",
+          "ticker_sentiment_score": "0.239555",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "KO",
+          "relevance_score": "0.139669",
+          "ticker_sentiment_score": "0.239555",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "MARUF",
+          "relevance_score": "0.070105",
+          "ticker_sentiment_score": "0.245785",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "MITSF",
+          "relevance_score": "0.070105",
+          "ticker_sentiment_score": "0.245785",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "SSUMF",
+          "relevance_score": "0.070105",
+          "ticker_sentiment_score": "0.245785",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "BRK-A",
+          "relevance_score": "0.070105",
+          "ticker_sentiment_score": "-0.041464",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "PLSQF",
+          "relevance_score": "0.070105",
+          "ticker_sentiment_score": "0.145082",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AXP",
+          "relevance_score": "0.139669",
+          "ticker_sentiment_score": "0.239555",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "MSBHF",
+          "relevance_score": "0.139669",
+          "ticker_sentiment_score": "0.2981",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "FOREX:JPY",
+          "relevance_score": "0.070105",
+          "ticker_sentiment_score": "0.019293",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "'Curtain Call For The Captain:' Tim Cook, Bill Gates, Mark Cuban And Other Top Business Leaders React As Warren Buffett Bows Out - Apple  ( NASDAQ:AAPL ) , JPMorgan Chase  ( NYSE:JPM ) ",
+      "url": "https://www.benzinga.com/25/05/45187070/warren-buffett-retires-after-decades-of-dominancefrom-tim-cook-to-mark-cuban-worlds-top-business-leaders-react-to",
+      "time_published": "20250505T020403",
+      "authors": [
+        "Ananya Gairola"
+      ],
+      "summary": "On Saturday, the 'Oracle of Omaha's departure as Berkshire Hathaway's BRK BRK CEO has triggered an outpouring of admiration from Silicon Valley to Wall Street.",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/04/Jigsaw-Puzzle-Is-Based-On-The-Book-The-A.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "General",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.796627"
+        }
+      ],
+      "overall_sentiment_score": 0.387772,
+      "overall_sentiment_label": "Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.15347",
+          "ticker_sentiment_score": "0.374281",
+          "ticker_sentiment_label": "Bullish"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.15347",
+          "ticker_sentiment_score": "0.294377",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "BRK-A",
+          "relevance_score": "0.077094",
+          "ticker_sentiment_score": "0.106322",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "PLSQF",
+          "relevance_score": "0.077094",
+          "ticker_sentiment_score": "0.146876",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Do Strong Earnings Results and a Dividend Hike Make Alphabet a Growth Stock to Buy Right Now?",
+      "url": "https://www.fool.com/investing/2025/05/04/buy-alphabet-stock-strong-earnings-dividend-hike/",
+      "time_published": "20250504T191000",
+      "authors": [
+        "Daniel Foelber"
+      ],
+      "summary": "Alphabet ( NASDAQ: GOOG ) ( NASDAQ: GOOGL ) reported excellent first-quarter 2025 earnings. It also raised its dividend by 5%, marking the first raise since Alphabet initiated its dividend last year.And yet, Alphabet is still down big year to date -- underperforming the Nasdaq Composite ( ...",
+      "banner_image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fg.foolcdn.com%2Feditorial%2Fimages%2F816782%2Fperson-smiling-while-sitting-at-a-table-and-typing-on-a-laptop-computer.jpg&op=resize&w=700",
+      "source": "Motley Fool",
+      "category_within_source": "n/a",
+      "source_domain": "www.fool.com",
+      "topics": [
+        {
+          "topic": "Life Sciences",
+          "relevance_score": "0.25"
+        },
+        {
+          "topic": "Retail & Wholesale",
+          "relevance_score": "0.25"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.459462"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.25"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.999955"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.25"
+        }
+      ],
+      "overall_sentiment_score": 0.180532,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.088309",
+          "ticker_sentiment_score": "0.055763",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "GOOG",
+          "relevance_score": "0.494227",
+          "ticker_sentiment_score": "0.148633",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "META",
+          "relevance_score": "0.132125",
+          "ticker_sentiment_score": "-0.031263",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "NVDA",
+          "relevance_score": "0.044222",
+          "ticker_sentiment_score": "0.037831",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.088309",
+          "ticker_sentiment_score": "0.129094",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "TSLA",
+          "relevance_score": "0.044222",
+          "ticker_sentiment_score": "0.037831",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "PG",
+          "relevance_score": "0.044222",
+          "ticker_sentiment_score": "0.117559",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AMZN",
+          "relevance_score": "0.088309",
+          "ticker_sentiment_score": "0.055763",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Want to Invest Like Warren Buffett? Here's What You're Probably Missing - Apple  ( NASDAQ:AAPL ) , Coca-Cola  ( NYSE:KO ) ",
+      "url": "https://www.benzinga.com/markets/25/05/45185954/want-to-invest-like-warren-buffett-heres-what-youre-probably-missing",
+      "time_published": "20250504T181922",
+      "authors": [
+        "Bibhu Pattnaik"
+      ],
+      "summary": "Buffett's investment acumen propels Berkshire Hathaway's stocks to near-record levels, defying the S&P 500's downward trend. Berkshire Hathaway's strategy triumphs as Buffett climbs to the sixth spot among the world's wealthiest.",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/04/Warren-Buffett.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "Markets",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.999999"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.333333"
+        }
+      ],
+      "overall_sentiment_score": 0.470884,
+      "overall_sentiment_label": "Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.260189",
+          "ticker_sentiment_score": "0.640045",
+          "ticker_sentiment_label": "Bullish"
+        },
+        {
+          "ticker": "KO",
+          "relevance_score": "0.260189",
+          "ticker_sentiment_score": "0.47838",
+          "ticker_sentiment_label": "Bullish"
+        },
+        {
+          "ticker": "BRK-A",
+          "relevance_score": "0.342093",
+          "ticker_sentiment_score": "0.383086",
+          "ticker_sentiment_label": "Bullish"
+        },
+        {
+          "ticker": "PLSQF",
+          "relevance_score": "0.088147",
+          "ticker_sentiment_score": "0.150711",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "VRSN",
+          "relevance_score": "0.260189",
+          "ticker_sentiment_score": "0.47838",
+          "ticker_sentiment_label": "Bullish"
+        }
+      ]
+    },
+    {
+      "title": "Want to Invest Like Warren Buffett? Here's What You're Probably Missing - Apple  ( NASDAQ:AAPL ) , Coca-Cola  ( NYSE:KO ) ",
+      "url": "https://www.benzinga.com/markets/25/05/45185955/want-to-invest-like-warren-buffett-heres-what-youre-probably-missing",
+      "time_published": "20250504T181915",
+      "authors": [
+        "Bibhu Pattnaik"
+      ],
+      "summary": "Buffett's investment acumen propels Berkshire Hathaway's stocks to near-record levels, defying the S&P 500's downward trend. Berkshire Hathaway's strategy triumphs as Buffett climbs to the sixth spot among the world's wealthiest. Today's manic market swings are creating the perfect setup for ...",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/04/Warren-Buffett_0.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "Markets",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.999997"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.333333"
+        }
+      ],
+      "overall_sentiment_score": 0.482789,
+      "overall_sentiment_label": "Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.261117",
+          "ticker_sentiment_score": "0.64128",
+          "ticker_sentiment_label": "Bullish"
+        },
+        {
+          "ticker": "KO",
+          "relevance_score": "0.261117",
+          "ticker_sentiment_score": "0.47952",
+          "ticker_sentiment_label": "Bullish"
+        },
+        {
+          "ticker": "BRK-A",
+          "relevance_score": "0.343279",
+          "ticker_sentiment_score": "0.383979",
+          "ticker_sentiment_label": "Bullish"
+        },
+        {
+          "ticker": "PLSQF",
+          "relevance_score": "0.088472",
+          "ticker_sentiment_score": "0.150842",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "VRSN",
+          "relevance_score": "0.261117",
+          "ticker_sentiment_score": "0.47952",
+          "ticker_sentiment_label": "Bullish"
+        }
+      ]
+    },
+    {
+      "title": "Consumer Tech News  ( Apr 28-May 2 ) : Trump May Ease Auto Part Tariffs, House Republicans Tabled $250 Charge On EV & More - Apple  ( NASDAQ:AAPL ) , Amazon.com  ( NASDAQ:AMZN ) ",
+      "url": "https://www.benzinga.com/news/large-cap/25/05/45185843/consumer-tech-news-apr-28-may-2-trump-may-ease-auto-part-tariffs-house-republicans-tabled-250-char",
+      "time_published": "20250504T171519",
+      "authors": [
+        "Lekha Gupta"
+      ],
+      "summary": "Meta Platforms and Apple both reported first-quarter revenue and earnings that beat analyst estimates. President Trump is expected to sign the \"Take It Down Act\" and ease some duties on foreign auto parts. Today's manic market swings are creating the perfect setup for Matt's next volatility ...",
+      "banner_image": "https://www.benzinga.com/next-assets/images/schema-image-default.png",
+      "source": "Benzinga",
+      "category_within_source": "News",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.538269"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.891286"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        }
+      ],
+      "overall_sentiment_score": 0.161518,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "BABA",
+          "relevance_score": "0.069697",
+          "ticker_sentiment_score": "0.305434",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "META",
+          "relevance_score": "0.104379",
+          "ticker_sentiment_score": "0.01818",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "NVDA",
+          "relevance_score": "0.069697",
+          "ticker_sentiment_score": "0.288204",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.306113",
+          "ticker_sentiment_score": "0.043215",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "BYDDF",
+          "relevance_score": "0.069697",
+          "ticker_sentiment_score": "0.084326",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "SPOT",
+          "relevance_score": "0.069697",
+          "ticker_sentiment_score": "0.0",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "F",
+          "relevance_score": "0.069697",
+          "ticker_sentiment_score": "-0.087342",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "GM",
+          "relevance_score": "0.069697",
+          "ticker_sentiment_score": "-0.147738",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "TCTZF",
+          "relevance_score": "0.034882",
+          "ticker_sentiment_score": "0.030237",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "EADSF",
+          "relevance_score": "0.069697",
+          "ticker_sentiment_score": "0.256811",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "TSLA",
+          "relevance_score": "0.138863",
+          "ticker_sentiment_score": "0.106818",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "SPR",
+          "relevance_score": "0.069697",
+          "ticker_sentiment_score": "0.256811",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "TM",
+          "relevance_score": "0.069697",
+          "ticker_sentiment_score": "-0.167901",
+          "ticker_sentiment_label": "Somewhat-Bearish"
+        },
+        {
+          "ticker": "BA",
+          "relevance_score": "0.069697",
+          "ticker_sentiment_score": "0.256811",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        }
+      ]
+    },
+    {
+      "title": "Apple Braces For $900 Million Tariff Impact, Tim Cook Discusses Potential iPhone Manufacturing Shift To US With Lutnick And More: This Week In Appleverse - Apple  ( NASDAQ:AAPL ) ",
+      "url": "https://www.benzinga.com/markets/25/05/45185355/apple-braces-for-900-million-tariff-impact-tim-cook-discusses-potential-iphone-manufacturing-shift-to-us-",
+      "time_published": "20250504T132859",
+      "authors": [
+        "Benzinga Neuro"
+      ],
+      "summary": "The week was a whirlwind for Apple Inc. AAPL, with a series of news stories that painted a mixed picture for the tech giant. From tariff impacts to potential manufacturing shifts, easing App Store rules, and AI-enabled iPhone sales, the company made headlines on multiple fronts.",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/04/Hongkong---November--2019-The-Apple-Logo.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "General",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.158519"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "1.0"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.214378"
+        }
+      ],
+      "overall_sentiment_score": 0.092752,
+      "overall_sentiment_label": "Neutral",
+      "ticker_sentiment": [
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.719159",
+          "ticker_sentiment_score": "-0.015465",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "TCTZF",
+          "relevance_score": "0.078099",
+          "ticker_sentiment_score": "0.042067",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "PLSQF",
+          "relevance_score": "0.078099",
+          "ticker_sentiment_score": "0.147176",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "3 Semiconductor Stocks That Could Help Make You a Fortune",
+      "url": "https://www.fool.com/investing/2025/05/04/3-semiconductor-stocks-that-could-help-make-you-a/",
+      "time_published": "20250504T090500",
+      "authors": [
+        "Leo Sun"
+      ],
+      "summary": "TSMC, ASML, and Arm still look like a great long-term plays in the growing market.",
+      "banner_image": "https://g.foolcdn.com/editorial/images/816679/an-illustration-of-a-semiconductor.jpg",
+      "source": "Motley Fool",
+      "category_within_source": "n/a",
+      "source_domain": "www.fool.com",
+      "topics": [
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.108179"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.997902"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        }
+      ],
+      "overall_sentiment_score": 0.206308,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "SSNLF",
+          "relevance_score": "0.089629",
+          "ticker_sentiment_score": "0.066176",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "NVDA",
+          "relevance_score": "0.044885",
+          "ticker_sentiment_score": "0.075552",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.089629",
+          "ticker_sentiment_score": "0.096724",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "ARM",
+          "relevance_score": "0.089629",
+          "ticker_sentiment_score": "0.155807",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "QCOM",
+          "relevance_score": "0.089629",
+          "ticker_sentiment_score": "0.096724",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "INTC",
+          "relevance_score": "0.13409",
+          "ticker_sentiment_score": "0.05631",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Bulls And Bears: Lilly, Microsoft, Starbucks - And Markets Fully Recover Tariff Chaos Losses - Apple  ( NASDAQ:AAPL ) , AbbVie  ( NYSE:ABBV ) ",
+      "url": "https://www.benzinga.com/25/05/45183625/benzinga-bulls-and-bears-lilly-microsoft-starbucks-and-markets-fully-recover-tariff-chaos-losses",
+      "time_published": "20250503T120233",
+      "authors": [
+        "Benzinga Senior Editor"
+      ],
+      "summary": "Benzinga examined the prospects for many investors' favorite stocks over the last week - here's a look at some of our top stories. U.S. markets rebounded this week, fully recovering losses incurred since President Donald Trump's April 2 tariff escalation.",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/03/Bulls-and-Bears-1.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "Markets",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Life Sciences",
+          "relevance_score": "0.166667"
+        },
+        {
+          "topic": "Energy & Transportation",
+          "relevance_score": "0.166667"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.166667"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.166667"
+        },
+        {
+          "topic": "Retail & Wholesale",
+          "relevance_score": "0.166667"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.365926"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.166667"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.999999"
+        }
+      ],
+      "overall_sentiment_score": 0.218117,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.277433",
+          "ticker_sentiment_score": "0.100121",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.1871",
+          "ticker_sentiment_score": "-0.094511",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "BAC",
+          "relevance_score": "0.047185",
+          "ticker_sentiment_score": "-0.062533",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "SBUX",
+          "relevance_score": "0.1871",
+          "ticker_sentiment_score": "0.265501",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "NCLH",
+          "relevance_score": "0.140896",
+          "ticker_sentiment_score": "0.037699",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "PLSQF",
+          "relevance_score": "0.047185",
+          "ticker_sentiment_score": "0.142796",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "LLY",
+          "relevance_score": "0.140896",
+          "ticker_sentiment_score": "0.119064",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "PLUG",
+          "relevance_score": "0.140896",
+          "ticker_sentiment_score": "0.278173",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "GS",
+          "relevance_score": "0.140896",
+          "ticker_sentiment_score": "-0.064089",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AMZN",
+          "relevance_score": "0.094204",
+          "ticker_sentiment_score": "0.158224",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        }
+      ]
+    },
+    {
+      "title": "Warren Buffett's Favorite 'Single Best Measure' For Equities Flashes Buying Signal As US Stocks Rebound - Apple  ( NASDAQ:AAPL ) , Amazon.com  ( NASDAQ:AMZN ) ",
+      "url": "https://www.benzinga.com/markets/equities/25/05/45183623/warren-buffetts-favorite-single-best-measure-for-equities-flashes-buying-signal-as-us-stocks-reb",
+      "time_published": "20250503T120230",
+      "authors": [
+        "Ananya Gairola"
+      ],
+      "summary": "A valuation metric, which Berkshire Hathaway chair Warren Buffett once called the \"single best measure of where valuations stand,\" is now signaling that U.S. equities could be trading at relatively attractive levels.",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/03/Warren-Buffett-Is-A-Billionaire-Investor.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "Markets",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.977154"
+        }
+      ],
+      "overall_sentiment_score": 0.184094,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.21686",
+          "ticker_sentiment_score": "0.059711",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "META",
+          "relevance_score": "0.145583",
+          "ticker_sentiment_score": "0.044998",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.145583",
+          "ticker_sentiment_score": "0.044998",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "IVZ",
+          "relevance_score": "0.073098",
+          "ticker_sentiment_score": "0.237499",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "BRK-A",
+          "relevance_score": "0.073098",
+          "ticker_sentiment_score": "0.198918",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "PLSQF",
+          "relevance_score": "0.073098",
+          "ticker_sentiment_score": "0.145787",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "FOREX:JPY",
+          "relevance_score": "0.073098",
+          "ticker_sentiment_score": "0.044321",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "These 3 Vanguard ETFs Have Plunged Over 10% in 2025 but Remain Magnificent Picks for Long-Term Investors",
+      "url": "https://www.fool.com/investing/2025/05/03/these-vanguard-etfs-have-plunged-over-10-in-2025-b/",
+      "time_published": "20250503T095100",
+      "authors": [
+        "Keith Speights"
+      ],
+      "summary": "Stock market volatility can be disconcerting, especially for newer investors. However, volatility is the short-term price you pay to reap gains over the long run.One way to reduce volatility to some extent is to invest in exchange-traded funds ( ETFs ) that own a broad basket of stocks.",
+      "banner_image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fg.foolcdn.com%2Feditorial%2Fimages%2F816652%2Fetf-board-and-person.jpg&op=resize&w=700",
+      "source": "Motley Fool",
+      "category_within_source": "n/a",
+      "source_domain": "www.fool.com",
+      "topics": [
+        {
+          "topic": "Retail & Wholesale",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.999997"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.310843"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.333333"
+        }
+      ],
+      "overall_sentiment_score": 0.136926,
+      "overall_sentiment_label": "Neutral",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.116348",
+          "ticker_sentiment_score": "0.138719",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "META",
+          "relevance_score": "0.05833",
+          "ticker_sentiment_score": "0.132048",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "NVDA",
+          "relevance_score": "0.116348",
+          "ticker_sentiment_score": "0.138719",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.116348",
+          "ticker_sentiment_score": "0.138719",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AMZN",
+          "relevance_score": "0.116348",
+          "ticker_sentiment_score": "0.138719",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Apple's Tariff Impact: 10 Things Investors Should Know",
+      "url": "https://www.fool.com/investing/2025/05/03/apples-tariff-impact-things-investors-should-know/",
+      "time_published": "20250503T084700",
+      "authors": [
+        "Keith Speights"
+      ],
+      "summary": "Apple ( NASDAQ: AAPL ) held its fiscal 2025 second-quarter earnings call after the market closed on Thursday. In the company's quarterly calls last year, artificial intelligence ( AI ) was the primary focal point. But not this time.",
+      "banner_image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fg.foolcdn.com%2Feditorial%2Fimages%2F816957%2Ftariffs-money.jpg&op=resize&w=700",
+      "source": "Motley Fool",
+      "category_within_source": "n/a",
+      "source_domain": "www.fool.com",
+      "topics": [
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.96136"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "1.0"
+        }
+      ],
+      "overall_sentiment_score": 0.032899,
+      "overall_sentiment_label": "Neutral",
+      "ticker_sentiment": [
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.657566",
+          "ticker_sentiment_score": "0.062256",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Earnings Remain Resilient, but Outlook Softens",
+      "url": "https://www.zacks.com/commentary/2461578/earnings-remain-resilient-but-outlook-softens",
+      "time_published": "20250502T220900",
+      "authors": [
+        "Sheraz Mian"
+      ],
+      "summary": "Q1 earnings overall reflect resiliency, but estimates for full-year 2025 have come under increasing pressure in recent weeks.",
+      "banner_image": "https://staticx-tuner.zacks.com/images/articles/main/50/73256.jpg",
+      "source": "Zacks Commentary",
+      "category_within_source": "n/a",
+      "source_domain": "www.zacks.com",
+      "topics": [
+        {
+          "topic": "Retail & Wholesale",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.158519"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.333333"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "1.0"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.333333"
+        }
+      ],
+      "overall_sentiment_score": 0.085551,
+      "overall_sentiment_label": "Neutral",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.122269",
+          "ticker_sentiment_score": "0.048386",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "GOOG",
+          "relevance_score": "0.03068",
+          "ticker_sentiment_score": "-0.021229",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "META",
+          "relevance_score": "0.061315",
+          "ticker_sentiment_score": "0.135031",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.182506",
+          "ticker_sentiment_score": "0.082663",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "TSLA",
+          "relevance_score": "0.03068",
+          "ticker_sentiment_score": "0.163031",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "DASH",
+          "relevance_score": "0.03068",
+          "ticker_sentiment_score": "0.0",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "UBER",
+          "relevance_score": "0.03068",
+          "ticker_sentiment_score": "0.0",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AMZN",
+          "relevance_score": "0.212248",
+          "ticker_sentiment_score": "0.13092",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Warren Buffett Is Getting Richer In 2025 - And It's Not Because Of Apple: How One Chinese Holding Is Helping - BYD  ( OTC:BYDDY ) ",
+      "url": "https://www.benzinga.com/news/management/25/05/45176283/warren-buffett-is-getting-richer-in-2025-and-its-not-because-of-apple-how-one-chinese-holding-is-",
+      "time_published": "20250502T184951",
+      "authors": [
+        "Chris Katje"
+      ],
+      "summary": "Warren Buffett is the top gaining billionaire in 2025. One Chinese stock is among the top gainers in the Berkshire Hathaway portfolio in 2025. Today's manic market swings are creating the perfect setup for Matt's next volatility trade. Get his next trade alert for free, right here.",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/02/Warren-Buffett-Is-A-Billionaire-Investor.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "Trading",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.998356"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.25"
+        },
+        {
+          "topic": "Energy & Transportation",
+          "relevance_score": "0.25"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.25"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.25"
+        }
+      ],
+      "overall_sentiment_score": 0.415932,
+      "overall_sentiment_label": "Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.30928",
+          "ticker_sentiment_score": "0.022755",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "TSLA",
+          "relevance_score": "0.063425",
+          "ticker_sentiment_score": "0.122089",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "BAC",
+          "relevance_score": "0.12645",
+          "ticker_sentiment_score": "0.0",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "CVX",
+          "relevance_score": "0.12645",
+          "ticker_sentiment_score": "0.0",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "KO",
+          "relevance_score": "0.12645",
+          "ticker_sentiment_score": "0.0",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "BRK-A",
+          "relevance_score": "0.618606",
+          "ticker_sentiment_score": "0.583679",
+          "ticker_sentiment_label": "Bullish"
+        },
+        {
+          "ticker": "AXP",
+          "relevance_score": "0.12645",
+          "ticker_sentiment_score": "0.0",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "BYDDY",
+          "relevance_score": "0.12645",
+          "ticker_sentiment_score": "0.075159",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Nasdaq Surges Over 300 Points; Apple Shares Fall After Q2 Results - Apple  ( NASDAQ:AAPL ) , Adaptive Biotechnologies  ( NASDAQ:ADPT ) ",
+      "url": "https://www.benzinga.com/25/05/45175874/nasdaq-surges-over-300-points-apple-shares-fall-after-q2-results",
+      "time_published": "20250502T183305",
+      "authors": [
+        "Avi Kapoor"
+      ],
+      "summary": "U.S. stocks traded higher toward the end of trading, with the Nasdaq Composite surging more than 300 points on Friday. The Dow traded up 1.43% to 41,337.37 while the NASDAQ climbed 1.76% to 18,023.33. The S&P 500 also rose, gaining, 1.61% to 5,694.47. Communication services shares jumped by 2.7% ...",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/02/Nasdaq-Inscription-Next-To-Us-Dollars--T.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "Trading",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Life Sciences",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "IPO",
+          "relevance_score": "0.310843"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.962106"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.95493"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        }
+      ],
+      "overall_sentiment_score": 0.240187,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "PLRZ",
+          "relevance_score": "0.132004",
+          "ticker_sentiment_score": "0.247227",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.132004",
+          "ticker_sentiment_score": "-0.045073",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "CABO",
+          "relevance_score": "0.132004",
+          "ticker_sentiment_score": "-0.012292",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "PLSQF",
+          "relevance_score": "0.06623",
+          "ticker_sentiment_score": "0.144315",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "FRGT",
+          "relevance_score": "0.06623",
+          "ticker_sentiment_score": "0.2288",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "ADPT",
+          "relevance_score": "0.132004",
+          "ticker_sentiment_score": "0.219662",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "DPRO",
+          "relevance_score": "0.132004",
+          "ticker_sentiment_score": "-0.083849",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Apple Stock Faces 'Tariff-Related Headwinds': 4 Analysts Break Down Q2 Results, What's Next - Apple  ( NASDAQ:AAPL ) ",
+      "url": "https://www.benzinga.com/analyst-ratings/analyst-color/25/05/45175831/apple-stock-faces-tariff-related-headwinds-4-analysts-break-down-q2-results-whats-n",
+      "time_published": "20250502T183112",
+      "authors": [
+        "Chris Katje"
+      ],
+      "summary": "Analysts lower their price target estimates on Apple after Q2 results. Tariffs remain a top level concern for Apple going forward. Today's manic market swings are creating the perfect setup for Matt's next volatility trade. Get his next trade alert for free, right here.",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/02/Pune--India---February-19--2024--Apple-i_6.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "Trading",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.459462"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.999346"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.5"
+        }
+      ],
+      "overall_sentiment_score": 0.114548,
+      "overall_sentiment_label": "Neutral",
+      "ticker_sentiment": [
+        {
+          "ticker": "META",
+          "relevance_score": "0.050679",
+          "ticker_sentiment_score": "0.106005",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.837979",
+          "ticker_sentiment_score": "-0.049988",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "BAC",
+          "relevance_score": "0.101154",
+          "ticker_sentiment_score": "-0.076453",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "GS",
+          "relevance_score": "0.101154",
+          "ticker_sentiment_score": "0.026155",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "This Apple Analyst Is No Longer Bullish; Here Are Top 5 Downgrades For Friday - Apple  ( NASDAQ:AAPL ) , Airbnb  ( NASDAQ:ABNB ) ",
+      "url": "https://www.benzinga.com/25/05/45174776/this-apple-analyst-is-no-longer-bullish-here-are-top-5-downgrades-for-friday",
+      "time_published": "20250502T175014",
+      "authors": [
+        "Avi Kapoor"
+      ],
+      "summary": "Top Wall Street analysts changed their outlook on these top names. For a complete view of all analyst rating changes, including upgrades, downgrades and initiations, please see our analyst ratings page. Rosenblatt analyst Barton Crockett downgraded the rating for Apple Inc.",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/02/Apple-iPhone.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "Markets",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Life Sciences",
+          "relevance_score": "0.25"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.503496"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.25"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.25"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.25"
+        }
+      ],
+      "overall_sentiment_score": 0.236246,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.436009",
+          "ticker_sentiment_score": "0.163491",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "BNS",
+          "relevance_score": "0.114682",
+          "ticker_sentiment_score": "0.156019",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "BSQKZ",
+          "relevance_score": "0.114682",
+          "ticker_sentiment_score": "-0.024076",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "BDX",
+          "relevance_score": "0.334762",
+          "ticker_sentiment_score": "-0.105852",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "PLSQF",
+          "relevance_score": "0.114682",
+          "ticker_sentiment_score": "0.164121",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "TRI",
+          "relevance_score": "0.334762",
+          "ticker_sentiment_score": "0.319608",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "ABNB",
+          "relevance_score": "0.334762",
+          "ticker_sentiment_score": "0.205228",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        }
+      ]
+    },
+    {
+      "title": "Can S&P 500 ETFs Continue Their Winning Streak?",
+      "url": "https://www.zacks.com/stock/news/2461439/can-sp-500-etfs-continue-their-winning-streak",
+      "time_published": "20250502T160000",
+      "authors": [
+        "Zacks Investment Research"
+      ],
+      "summary": "Let's find out what's in store for S&P 500 ETFs after the eighth consecutive winning sessions.",
+      "banner_image": "https://staticx-tuner.zacks.com/images/articles/main/a1/354.jpg",
+      "source": "Zacks Commentary",
+      "category_within_source": "n/a",
+      "source_domain": "www.zacks.com",
+      "topics": [
+        {
+          "topic": "Economy - Fiscal",
+          "relevance_score": "0.310843"
+        },
+        {
+          "topic": "Retail & Wholesale",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.451494"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.838487"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        }
+      ],
+      "overall_sentiment_score": 0.115075,
+      "overall_sentiment_label": "Neutral",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.165788",
+          "ticker_sentiment_score": "0.343397",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "META",
+          "relevance_score": "0.165788",
+          "ticker_sentiment_score": "0.343397",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.272788",
+          "ticker_sentiment_score": "-0.01835",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AMZN",
+          "relevance_score": "0.165788",
+          "ticker_sentiment_score": "-0.041726",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "Why Shares of Apple Are Sinking Today",
+      "url": "https://www.fool.com/investing/2025/05/02/why-shares-of-apple-are-sinking-today/",
+      "time_published": "20250502T155756",
+      "authors": [
+        "Bram Berkowitz"
+      ],
+      "summary": "Shares of the consumer tech giant Apple ( NASDAQ: AAPL ) traded about 4% lower today as of 11:14 a.m. ET, after the company reported earnings yesterday. Most stocks were trading higher today, due to positive developments regarding trade negotiations between the U.S. and China.",
+      "banner_image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fg.foolcdn.com%2Feditorial%2Fimages%2F816963%2Fperson-concerned-6.jpg&op=resize&w=700",
+      "source": "Motley Fool",
+      "category_within_source": "n/a",
+      "source_domain": "www.fool.com",
+      "topics": [
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.990786"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "1.0"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.87644"
+        }
+      ],
+      "overall_sentiment_score": 0.086165,
+      "overall_sentiment_label": "Neutral",
+      "ticker_sentiment": [
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.877669",
+          "ticker_sentiment_score": "0.198058",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        }
+      ]
+    },
+    {
+      "title": "Good Jobs Report And New China Stance Bring Aggressive Stock Buying, But Apple And Amazon Disappoint - SPDR S&P 500  ( ARCA:SPY ) ",
+      "url": "https://www.benzinga.com/markets/equities/25/05/45171641/good-jobs-report-and-new-china-stance-bring-aggressive-stock-buying-but-apple-and-amazon-disappo",
+      "time_published": "20250502T153741",
+      "authors": [
+        "The Arora Report"
+      ],
+      "summary": "To gain an edge, this is what you need to know today. Please click here for an enlarged chart of SPDR S&P 500 ETF Trust SPY which represents the benchmark stock market index S&P 500 ( SPX ) . Retail investors are aggressively buying stocks.",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/02/2025-05-02-08h56-45.png?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "Trading",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "Technology",
+          "relevance_score": "0.25"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.25"
+        },
+        {
+          "topic": "Economy - Monetary",
+          "relevance_score": "0.158519"
+        },
+        {
+          "topic": "Retail & Wholesale",
+          "relevance_score": "0.25"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.999998"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.25"
+        },
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.158519"
+        }
+      ],
+      "overall_sentiment_score": 0.231361,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.123104",
+          "ticker_sentiment_score": "0.079638",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "GOOG",
+          "relevance_score": "0.082251",
+          "ticker_sentiment_score": "0.120515",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "NVDA",
+          "relevance_score": "0.082251",
+          "ticker_sentiment_score": "0.120515",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.243295",
+          "ticker_sentiment_score": "-0.064107",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "TSLA",
+          "relevance_score": "0.082251",
+          "ticker_sentiment_score": "0.120515",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "PLSQF",
+          "relevance_score": "0.041181",
+          "ticker_sentiment_score": "0.141853",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "IVZ",
+          "relevance_score": "0.041181",
+          "ticker_sentiment_score": "0.235454",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "AMZN",
+          "relevance_score": "0.282234",
+          "ticker_sentiment_score": "0.142319",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    },
+    {
+      "title": "EXCLUSIVE: April's 20 Most-Searched Tickers On Pro - Where Do Tesla, Apple, Palantir, Nvidia Stocks Rank? - SPDR S&P 500  ( ARCA:SPY ) ",
+      "url": "https://www.benzinga.com/trading-ideas/25/05/45171636/exclusive-aprils-20-most-searched-tickers-on-benzinga-pro-where-do-tesla-apple-palantir-nvidia-stoc",
+      "time_published": "20250502T153706",
+      "authors": [
+        "Chris Katje"
+      ],
+      "summary": "A look at the top 20 most-searched tickers on Benzinga Pro in the month of April. Newcomers in April included a recent IPO and a SPAC merger that was recently completed. Learn the top momentum trading strategies for today's whipsaw market, live with Chris Capre on Sunday, May 4 at 1 PM ET. ...",
+      "banner_image": "https://cdn.benzinga.com/files/images/story/2025/05/02/Stock-Market-Graph-Trading-Analysis-Inve.jpeg?width=1200&height=800&fit=crop",
+      "source": "Benzinga",
+      "category_within_source": "Trading",
+      "source_domain": "www.benzinga.com",
+      "topics": [
+        {
+          "topic": "IPO",
+          "relevance_score": "0.310843"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.990999"
+        },
+        {
+          "topic": "Manufacturing",
+          "relevance_score": "0.25"
+        },
+        {
+          "topic": "Real Estate & Construction",
+          "relevance_score": "0.25"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.25"
+        },
+        {
+          "topic": "Finance",
+          "relevance_score": "0.25"
+        }
+      ],
+      "overall_sentiment_score": 0.266973,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "AREB",
+          "relevance_score": "0.051663",
+          "ticker_sentiment_score": "0.072562",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "META",
+          "relevance_score": "0.051663",
+          "ticker_sentiment_score": "0.125476",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "NVDA",
+          "relevance_score": "0.051663",
+          "ticker_sentiment_score": "0.201549",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.051663",
+          "ticker_sentiment_score": "0.159488",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "JNVR",
+          "relevance_score": "0.051663",
+          "ticker_sentiment_score": "0.169499",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "TSLA",
+          "relevance_score": "0.051663",
+          "ticker_sentiment_score": "0.201549",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "SMCI",
+          "relevance_score": "0.103109",
+          "ticker_sentiment_score": "-0.047313",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AMD",
+          "relevance_score": "0.051663",
+          "ticker_sentiment_score": "0.109487",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "ICCT",
+          "relevance_score": "0.051663",
+          "ticker_sentiment_score": "0.072562",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "BULL",
+          "relevance_score": "0.103109",
+          "ticker_sentiment_score": "-0.044444",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "IVZ",
+          "relevance_score": "0.051663",
+          "ticker_sentiment_score": "0.201549",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        }
+      ]
+    },
+    {
+      "title": "4 Stocks That Turned $1,000 Into $1 Million",
+      "url": "https://www.fool.com/investing/2025/05/02/4-stocks-that-turned-1000-into-1-million/",
+      "time_published": "20250502T153700",
+      "authors": [
+        "Anders Bylund"
+      ],
+      "summary": "Can small investments really make you a millionaire? Anything is possible if the holding period is long enough. These four household names pulled it off in distinctly different ways.",
+      "banner_image": "https://media.ycharts.com/charts/2d46a12678a2dbcc8e1c8896b48246d1.png",
+      "source": "Motley Fool",
+      "category_within_source": "n/a",
+      "source_domain": "www.fool.com",
+      "topics": [
+        {
+          "topic": "Retail & Wholesale",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "0.5"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.999897"
+        }
+      ],
+      "overall_sentiment_score": 0.260751,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "ticker_sentiment": [
+        {
+          "ticker": "MSFT",
+          "relevance_score": "0.229691",
+          "ticker_sentiment_score": "0.270181",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "NFLX",
+          "relevance_score": "0.173333",
+          "ticker_sentiment_score": "0.158701",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.173333",
+          "ticker_sentiment_score": "0.199294",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "WMT",
+          "relevance_score": "0.229691",
+          "ticker_sentiment_score": "0.187753",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        }
+      ]
+    },
+    {
+      "title": "Atlassian Q3 Earnings Surpass Expectations, Revenues Rise Y/Y",
+      "url": "https://www.zacks.com/stock/news/2461422/atlassian-q3-earnings-surpass-expectations-revenues-rise-yy",
+      "time_published": "20250502T144700",
+      "authors": [
+        "Zacks Investment Research"
+      ],
+      "summary": "TEAM's third-quarter fiscal 2025 results reflect the benefits of momentum in AI-adoption, Atlassian Government Cloud and Isolated Cloud.",
+      "banner_image": "https://staticx-tuner.zacks.com/images/articles/main/43/1261.jpg",
+      "source": "Zacks Commentary",
+      "category_within_source": "n/a",
+      "source_domain": "www.zacks.com",
+      "topics": [
+        {
+          "topic": "Earnings",
+          "relevance_score": "0.999696"
+        },
+        {
+          "topic": "Technology",
+          "relevance_score": "1.0"
+        },
+        {
+          "topic": "Financial Markets",
+          "relevance_score": "0.360215"
+        }
+      ],
+      "overall_sentiment_score": 0.073767,
+      "overall_sentiment_label": "Neutral",
+      "ticker_sentiment": [
+        {
+          "ticker": "AAPL",
+          "relevance_score": "0.128135",
+          "ticker_sentiment_score": "0.0",
+          "ticker_sentiment_label": "Neutral"
+        },
+        {
+          "ticker": "AFRM",
+          "relevance_score": "0.252987",
+          "ticker_sentiment_score": "0.163901",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "PAYC",
+          "relevance_score": "0.252987",
+          "ticker_sentiment_score": "0.180265",
+          "ticker_sentiment_label": "Somewhat-Bullish"
+        },
+        {
+          "ticker": "SMCI",
+          "relevance_score": "0.252987",
+          "ticker_sentiment_score": "0.040436",
+          "ticker_sentiment_label": "Neutral"
+        }
+      ]
+    }
+  ]
+}
