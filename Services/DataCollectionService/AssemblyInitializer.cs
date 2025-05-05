@@ -1,9 +1,7 @@
-﻿using DataCollectionService.Configurations;
-using DataCollectionService.Configurations.AlphaVantage;
+﻿using DataCollectionService.Configurations.AlphaVantage;
 using DataCollectionService.Models.Vantage;
 using DataCollectionService.Services.Operations.AlphaVantage;
 using DataCollectionService.Services.Operations.Bases;
-using DataCollectionService.Services.Workers;
 using Kafka.Producer;
 using Microsoft.Extensions.Options;
 

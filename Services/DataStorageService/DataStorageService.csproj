@@ -16,9 +16,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Kafka.Consumer\Kafka.Consumer.csproj" />
-    <ProjectReference Include="..\Kafka.Shared\Kafka.Shared.csproj" />
-    <ProjectReference Include="..\Models\Models.csproj" />
+    <ProjectReference Include="..\..\Shared\Kafka.Consumer\Kafka.Consumer.csproj" />
+    <ProjectReference Include="..\..\Shared\Kafka.Shared\Kafka.Shared.csproj" />
+    <ProjectReference Include="..\..\Shared\Models\Models.csproj" />
   </ItemGroup>
 
 </Project>
