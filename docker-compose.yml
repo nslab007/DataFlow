@@ -32,6 +32,8 @@ services:
       - db-postgres
     networks:
       - mynetwork
+    volumes:
+      - pg_admin_data:/var/lib/pgadmin/data
       
 
 # MONGODB
@@ -126,7 +128,8 @@ services:
 
 volumes:
   postgres_data:
-  mongo_data:               
+  mongo_data:           
+  pg_admin_data:
 
 networks:
   mynetwork:
