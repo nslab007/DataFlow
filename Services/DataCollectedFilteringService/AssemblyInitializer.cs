@@ -3,13 +3,12 @@ using DataCollectedFilteringService.MessageHandlers;
 using DataCollectedFilteringService.Mongo.Settings;
 using DataCollectedFilteringService.Mongo.Initializer;
 using DataCollectedFilteringService.Mongo;
-using System.Collections;
 using DataCollectedFilteringService.HashGeneration;
 namespace DataCollectedFilteringService
 {
     public static class AssemblyInitializer
     {
-        public static void AddDataRawFilteringService(IServiceCollection services, IConfiguration configuration)
+        public static void AddDataRawFilteringService(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddKafkaConsumer<string, AlphaVantageNewSentimentRawMessageHandler>(configuration);
             services.AddKafkaProducer<string>(configuration);

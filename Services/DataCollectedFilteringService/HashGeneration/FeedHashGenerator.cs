@@ -9,7 +9,7 @@ namespace DataCollectedFilteringService.HashGeneration
         {
             var combined = $"{title}_{publishDateString}";
 
-            byte[] combinedBytes = System.Text.Encoding.UTF8.GetBytes(combined);
+            byte[] combinedBytes = Encoding.UTF8.GetBytes(combined);
             using var sha256 = SHA256.Create();
             byte[] byteHash = sha256.ComputeHash(combinedBytes);
 
