@@ -46,14 +46,19 @@ namespace DataCollectedFilteringService.MessageHandlers
                         PublishDateString = feed.TimePublished.ToLongDateString(),
                         Title = feed.Title,
                     }, cancellationToken);
-                }
-
-                Console.WriteLine($"Received message with {data} items.");
-                //await _kafkaProducer.SendAsync(message, cancellationToken);
-                Console.WriteLine($"Send {data} items.");
+                }                
             }
 
             data.Data.Feeds = filteredFeeds;
+
+            Console.WriteLine($"Received message with {data} items.");
+            if (data.Data.Feeds.Count == 0)
+            {
+                Console.WriteLine("No new feeds to process.");
+                return;
+            }
+            //await _kafkaProducer.SendAsync(message, cancellationToken);
+            Console.WriteLine($"Send {data} items.");
         }
     }
 }
