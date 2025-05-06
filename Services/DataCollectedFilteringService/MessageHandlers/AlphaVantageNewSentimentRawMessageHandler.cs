@@ -31,12 +31,15 @@ namespace DataCollectedFilteringService.MessageHandlers
                     $"Failed to deserialize response to {typeof(AlphaVantageNewSentimentResult).Name}");
             }
 
+
+            var filteredFeeds = new List<Feed>();
             foreach (var feed in data.Data.Feeds)
             {
                 var hash = feedHashGenerator.GenerateHash(feed.Title, feed.TimePublished.ToLongDateString());
                 var existingKey = await deduplicationService.GetAsync(hash, cancellationToken);
-                if (existingKey != null)
+                if (existingKey == null)
                 {
+                    filteredFeeds.Add(feed);
                     await deduplicationService.CreateAsync(new Mongo.Models.AlphaVantageDeduplicationBson
                     {
                         Hash = hash,
@@ -45,11 +48,12 @@ namespace DataCollectedFilteringService.MessageHandlers
                     }, cancellationToken);
                 }
 
-
                 Console.WriteLine($"Received message with {data} items.");
-                await _kafkaProducer.SendAsync(message, cancellationToken);
+                //await _kafkaProducer.SendAsync(message, cancellationToken);
                 Console.WriteLine($"Send {data} items.");
             }
+
+            data.Data.Feeds = filteredFeeds;
         }
     }
 }
