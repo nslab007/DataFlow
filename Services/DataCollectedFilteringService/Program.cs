@@ -1,3 +1,6 @@
+using DataCollectedFilteringService;
+using DataCollectedFilteringService.Mongo.Initializer;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -16,6 +19,9 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+/* Initialize the MongoDb collection for duplication handling */ 
+app.InitializeDeduplicationMongoDbCollection();
+
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
@@ -23,3 +29,4 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+

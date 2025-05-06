@@ -3,7 +3,7 @@ using Kafka.Consumer.Handler;
 using Kafka.Producer;
 using Models;
 using System.Text.Json;
-namespace DataTransformationService.MessageHandlers
+namespace KafkaMessageHandlers.MessageHandlers
 {
     public class AlphaVantageNewSentimentRawMessageHandler : IMessageHandler<string>
     {
