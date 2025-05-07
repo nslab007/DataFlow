@@ -35,7 +35,8 @@ namespace Kafka.Consumer
             {
                 BootstrapServers = _kafkaConsumerSettings.BootstrapServers,
                 GroupId = _kafkaConsumerSettings.GroupId,
-                EnableAutoCommit = _kafkaConsumerSettings.EnableAutoCommit
+                EnableAutoCommit = _kafkaConsumerSettings.EnableAutoCommit,
+                AutoOffsetReset = _kafkaConsumerSettings.AutoOffsetReset
             };
 
             var consumerBuilder = new ConsumerBuilder<string, TMessage>(consumerSettings);

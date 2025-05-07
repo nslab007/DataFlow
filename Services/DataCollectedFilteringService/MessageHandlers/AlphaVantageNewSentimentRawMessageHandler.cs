@@ -30,7 +30,7 @@ namespace DataCollectedFilteringService.MessageHandlers
                 throw new InvalidOperationException(
                     $"Failed to deserialize response to {typeof(AlphaVantageNewSentimentResult).Name}");
             }
-
+            Console.WriteLine($"[DATA FILTERING] Received message.");
 
             var filteredFeeds = new List<Feed>();
             foreach (var feed in data.Data.Feeds)
@@ -50,15 +50,14 @@ namespace DataCollectedFilteringService.MessageHandlers
             }
 
             data.Data.Feeds = filteredFeeds;
-
-            Console.WriteLine($"Received message with {data} items.");
             if (data.Data.Feeds.Count == 0)
             {
-                Console.WriteLine("No new feeds to process.");
+                Console.WriteLine("[DATA FILTERING] >>>>> No new feeds to process. Theres only duplicates.");
                 return;
             }
+            Console.WriteLine($"[DATA FILTERING] >>>>> There is {filteredFeeds.Count} new items.");
+
             //await _kafkaProducer.SendAsync(message, cancellationToken);
-            Console.WriteLine($"Send {data} items.");
         }
     }
 }
