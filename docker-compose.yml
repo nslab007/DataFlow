@@ -33,7 +33,7 @@ services:
     networks:
       - mynetwork
     volumes:
-      - pg_admin_data:/var/lib/pgadmin/data
+      - pg_admin_data:/var/lib/pgadmin
       
 
 # MONGODB
@@ -44,7 +44,7 @@ services:
     ports:
       - "27017:27017"
     volumes:
-      - mongo_data:/var/lib/mongodb/data
+      - mongo_data:/data/db
 
     environment:
       MONGO_INITDB_ROOT_USERNAME: sa
@@ -70,6 +70,9 @@ services:
     image: confluentinc/cp-zookeeper:latest
     environment:
       ZOOKEEPER_CLIENT_PORT: 2181
+    volumes:
+    - zookeeper_data:/var/lib/zookeeper/data
+    - zookeeper_log:/var/lib/zookeeper/log
 
 
 # Kafka
@@ -96,6 +99,10 @@ services:
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,INTERNAL:PLAINTEXT
       KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    volumes:        
+        - kafka_data:/var/lib/kafka/data
+
+
 
 
   # kafka-broker-2:
@@ -128,8 +135,11 @@ services:
 
 volumes:
   postgres_data:
-  mongo_data:           
+  mongo_data:
   pg_admin_data:
+  kafka_data:
+  zookeeper_data:
+  zookeeper_log:
 
 networks:
   mynetwork:
