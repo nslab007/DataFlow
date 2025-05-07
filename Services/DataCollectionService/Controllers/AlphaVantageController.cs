@@ -28,5 +28,12 @@ namespace DataCollectionService.Controllers
             var response = await dataCollectorService.CollectRawAsync(cancellationToken);
             return Ok(response);
         }
+
+        [HttpGet("news-feed/trigger-publish")]
+        public async Task<IActionResult> TriggerNewsSentimentRawAsync(CancellationToken cancellationToken)
+        {
+            await dataCollectorService.CollectAndPublishAsync(cancellationToken);
+            return Ok();
+        }
     }
 }

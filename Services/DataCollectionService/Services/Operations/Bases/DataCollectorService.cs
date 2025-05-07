@@ -1,4 +1,5 @@
 ﻿using DataCollectionService.Configurations;
+using Kafka.Producer;
 using Microsoft.Extensions.Options;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -10,11 +11,18 @@ namespace DataCollectionService.Services.Operations.Bases
     {
         protected readonly HttpClient httpClient;
         protected readonly IOptions<TOptions> options;
+        private readonly IKafkaProducerService<string> kafkaProducerService;
 
-        protected DataCollectorService(HttpClient httpClient, IOptions<TOptions> options)
+        protected abstract string GetUrl();
+
+        protected DataCollectorService(
+            HttpClient httpClient,
+            IOptions<TOptions> options,
+            IKafkaProducerService<string> kafkaProducerService)
         {
             this.httpClient = httpClient;
             this.options = options;
+            this.kafkaProducerService = kafkaProducerService;
         }
 
         public async Task<T> CollectAsync(CancellationToken cancellationToken)
@@ -56,7 +64,10 @@ namespace DataCollectionService.Services.Operations.Bases
             return enrichedDataStr;
         }
 
-        protected abstract string GetUrl();
-
+        public async Task CollectAndPublishAsync(CancellationToken cancellationToken)
+        {
+            var data = await CollectRawAsync(cancellationToken);
+            await kafkaProducerService.SendAsync(data, cancellationToken);
+        }
     }
 }
