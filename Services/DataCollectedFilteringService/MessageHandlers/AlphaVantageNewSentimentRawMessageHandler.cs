@@ -1,5 +1,6 @@
 ﻿using DataCollectedFilteringService.HashGeneration;
-using DataCollectedFilteringService.Mongo;
+using DataCollectedFilteringService.Models.Mongo;
+using DataCollectedFilteringService.Repositories;
 using DataCollectionService.Models.Vantage;
 using Kafka.Consumer.Handler;
 using Kafka.Producer;
@@ -10,12 +11,12 @@ namespace DataCollectedFilteringService.MessageHandlers
     public class AlphaVantageNewSentimentRawMessageHandler : IMessageHandler<string>
     {
         private readonly IKafkaProducerService<string> _kafkaProducer;
-        private readonly IAlphaVantageFeedDeduplicationService deduplicationService;
+        private readonly IAlphaVantageFeedDeduplicationRepository deduplicationService;
         private readonly IFeedHashGenerator feedHashGenerator;
 
         public AlphaVantageNewSentimentRawMessageHandler(
             IKafkaProducerService<string> kafkaProducer,
-            IAlphaVantageFeedDeduplicationService deduplicationService,
+            IAlphaVantageFeedDeduplicationRepository deduplicationService,
             IFeedHashGenerator feedHashGenerator)
         {
             _kafkaProducer = kafkaProducer;
@@ -40,7 +41,7 @@ namespace DataCollectedFilteringService.MessageHandlers
                 if (existingKey == null)
                 {
                     filteredFeeds.Add(feed);
-                    await deduplicationService.CreateAsync(new Mongo.Models.AlphaVantageDeduplicationBson
+                    await deduplicationService.CreateAsync(new AlphaVantageDeduplicationBson
                     {
                         Hash = hash,
                         PublishDateString = feed.TimePublished.ToLongDateString(),
@@ -56,8 +57,9 @@ namespace DataCollectedFilteringService.MessageHandlers
                 return;
             }
             Console.WriteLine($"[DATA FILTERING] >>>>> There is {filteredFeeds.Count} new items.");
-
-            //await _kafkaProducer.SendAsync(message, cancellationToken);
+                        
+            var filteredDataStr = JsonSerializer.Serialize(data);
+            await _kafkaProducer.SendAsync(filteredDataStr, cancellationToken);
         }
     }
 }

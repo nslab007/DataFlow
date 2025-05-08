@@ -2,7 +2,6 @@
 using Models.Converters;
 namespace DataCollectionService.Models.Vantage
 {
-
     public class AlphaVantageNewSentimentResult
     {
         [JsonPropertyName("items")]

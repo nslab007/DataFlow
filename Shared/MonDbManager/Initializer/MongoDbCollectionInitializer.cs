@@ -1,15 +1,14 @@
-﻿using DataCollectedFilteringService.Mongo.Models;
-using DataCollectedFilteringService.Mongo.Settings;
-using Microsoft.Extensions.Options;
+﻿using Microsoft.Extensions.Options;
+using MonDbManager.Settings;
 using MongoDB.Driver;
 
 namespace DataCollectedFilteringService.Mongo.Initializer
 {
-    public class AlphaVantageMongoDbDeduplicationCollectionInitializer
+    public class MongoDbCollectionInitializer<TCollectionName>         
     {
-        private readonly IOptions<MongoDbDeduplicationDatabaseSettings> options;
+        private readonly IOptions<MongoDbDatabaseSettings> options;
 
-        public AlphaVantageMongoDbDeduplicationCollectionInitializer(IOptions<MongoDbDeduplicationDatabaseSettings> options)
+        public MongoDbCollectionInitializer(IOptions<MongoDbDatabaseSettings> options)
         {
             this.options = options;
         }
@@ -18,7 +17,7 @@ namespace DataCollectedFilteringService.Mongo.Initializer
         {
             var mongoClient = new MongoClient(options.Value.ConnectionString);
             var database = mongoClient.GetDatabase(options.Value.DatabaseName);
-            var collection = database.GetCollection<AlphaVantageDeduplicationBson>(options.Value.CollectionName);
+            var collection = database.GetCollection<TCollectionName>(options.Value.CollectionName);
             if (collection == null)
             {
                 database.CreateCollection(options.Value.CollectionName);

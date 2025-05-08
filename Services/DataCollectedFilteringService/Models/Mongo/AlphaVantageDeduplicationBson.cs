@@ -1,6 +1,6 @@
 ﻿using MongoDB.Bson.Serialization.Attributes;
 
-namespace DataCollectedFilteringService.Mongo.Models
+namespace DataCollectedFilteringService.Models.Mongo
 {
     public class AlphaVantageDeduplicationBson
     {

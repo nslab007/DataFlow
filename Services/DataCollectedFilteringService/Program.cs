@@ -1,4 +1,6 @@
 using DataCollectedFilteringService;
+using DataCollectedFilteringService.Models.Mongo;
+using MonDbManager;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,7 +23,7 @@ if (app.Environment.IsDevelopment())
 }
 
 /* Initialize the MongoDb collection for duplication handling */ 
-app.InitializeDeduplicationMongoDbCollection();
+app.ConfigureAppInitializeSpecificMongoDbCollection<AlphaVantageDeduplicationBson>();
 
 app.UseHttpsRedirection();
 
