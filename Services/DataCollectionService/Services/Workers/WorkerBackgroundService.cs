@@ -6,7 +6,7 @@ using Microsoft.Extensions.Options;
 
 namespace DataCollectionService.Services.Workers
 {
-    public class WorkerService<TMessage, TOptions> : BackgroundService
+    public class WorkerBackgroundService<TMessage, TOptions> : BackgroundService
         where TMessage : class, new()
         where TOptions : CollectorOptions
     {
@@ -14,7 +14,7 @@ namespace DataCollectionService.Services.Workers
         protected readonly IOptions<TOptions> _options;
         private readonly IKafkaProducerService<string> _kafkaProducerService;
 
-        public WorkerService(
+        public WorkerBackgroundService(
             IDataCollectorService<AlphaVantageNewSentimentResult> collectorService, 
             IOptions<TOptions> options, 
             IKafkaProducerService<string> kafkaProducerService)
@@ -28,12 +28,20 @@ namespace DataCollectionService.Services.Workers
         {
             while (!cancellationToken.IsCancellationRequested)
             {
-                var data = await _collectorService.CollectRawAsync(cancellationToken);
-
-                Console.WriteLine(data);
-                await _kafkaProducerService.SendAsync(data, cancellationToken);
-
-                await Task.Delay(TimeSpan.FromSeconds(_options.Value.RefreshRate), cancellationToken);
+                try
+                {
+                    var data = await _collectorService.CollectRawAsync(cancellationToken);
+                    Console.WriteLine(data);
+                    await _kafkaProducerService.SendAsync(data, cancellationToken);
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine($"[DATA COLLECTOR - WORKER] : ERROR : {e.Message}");
+                }
+                finally 
+                {
+                    await Task.Delay(TimeSpan.FromSeconds(_options.Value.RefreshRate), cancellationToken);
+                }
             }
         }
     }

@@ -20,7 +20,19 @@ namespace DataRawStorageService.MessageHandlers.AlphaVantage
             }
 
             var bson = new NewSentimentResultBson();
-            
+            foreach (var feed in data.Data.Feeds)
+            {
+                var feedBson = new FeedBson
+                {
+                    Title = feed.Title,
+                    TimePublished = feed.TimePublished,
+                    Sentiment = feed.Sentiment,
+                    SentimentScore = feed.SentimentScore,
+                    Source = feed.Source,
+                    Url = feed.Url,
+                };
+                bson.Feeds.Add(feedBson);
+            }
 
             Console.WriteLine($"Received message with {data} items.");
         }

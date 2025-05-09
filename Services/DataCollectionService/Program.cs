@@ -15,7 +15,7 @@ builder.Services.AddSwaggerGen();
 
 
 builder.Services.AddDataProviderListener(builder.Configuration);
-builder.Services.ConfigureWorkers<WorkerService<AlphaVantageNewSentimentResult, AlphaVantageOptions>>(builder.Configuration);
+builder.Services.ConfigureWorkers<WorkerBackgroundService<AlphaVantageNewSentimentResult, AlphaVantageOptions>>(builder.Configuration);
 
 
 var app = builder.Build();

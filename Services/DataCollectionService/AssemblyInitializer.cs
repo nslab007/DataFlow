@@ -2,6 +2,7 @@
 using DataCollectionService.Models.Vantage;
 using DataCollectionService.Services.Operations.AlphaVantage;
 using DataCollectionService.Services.Operations.Bases;
+using DataCollectionService.Services.Workers.FakeWorker;
 using Kafka.Producer;
 using Microsoft.Extensions.Options;
 
@@ -17,12 +18,22 @@ namespace DataCollectionService
                 var options = provider.GetService<IOptions<AlphaVantageOptions>>();
                 httpClient.BaseAddress = new Uri(options.Value.BaseUrl);
             });
+            services.AddKafkaProducer<string>(configuration); // raw json
         }
 
         public static void ConfigureWorkers<T>(this IServiceCollection services, IConfiguration configuration) where T : BackgroundService
         {
-            services.AddKafkaProducer<string>(configuration); // raw json
-            services.AddHostedService<T>();
+            const string UseFakeData = "UseFakeData";
+            var useFakeData = configuration.GetValue<bool>(UseFakeData);
+            if (!useFakeData)
+            {
+                services.AddHostedService<T>();
+            }
+            else
+            {
+                services.AddHostedService<FakeWorkerService>();
+            }
+
         }
     }
 }
