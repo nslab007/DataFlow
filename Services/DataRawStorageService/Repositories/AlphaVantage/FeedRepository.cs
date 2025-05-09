@@ -1,5 +1,4 @@
 ﻿using DataCollectionService.Models.Vantage;
-using DataRawStorageService.Models.Mongo.AlphaVantage;
 using Microsoft.Extensions.Options;
 using MonDbManager.Settings;
 using MongoDB.Driver;

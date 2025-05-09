@@ -1,4 +1,5 @@
-﻿using DataRawStorageService.MessageHandlers.AlphaVantage;
+﻿using DataCollectionService.Models.Vantage;
+using DataRawStorageService.MessageHandlers.AlphaVantage;
 using DataRawStorageService.Models.Mongo.AlphaVantage;
 using DataRawStorageService.Repositories.AlphaVantage;
 using Kafka.Producer;
@@ -12,8 +13,9 @@ namespace DataRawStorageService
         {
             services.AddKafkaConsumer<string, NewSentimentFilteredRawMessageHandler>(configuration);
             services.AddMongoDbDatabase<NewSentimentResultBson>(configuration);
+            services.AddMongoDbDatabase<FeedBson>(configuration);
 
-            services.AddSingleton<ISentimentResultRepository, NewsSentimentResultRepository>();
+            services.AddSingleton<INewsSentimentResultRepository, NewsSentimentResultRepository>();
             services.AddSingleton<IFeedRepository, FeedRepository>();
         }
     }

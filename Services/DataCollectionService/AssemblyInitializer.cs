@@ -24,6 +24,9 @@ namespace DataCollectionService
         public static void ConfigureWorkers<T>(this IServiceCollection services, IConfiguration configuration) where T : BackgroundService
         {
             const string UseFakeData = "UseFakeData";
+            /*
+                If you don't want to use real API call, just use fake data provider 
+            */
             var useFakeData = configuration.GetValue<bool>(UseFakeData);
             if (!useFakeData)
             {
@@ -33,7 +36,6 @@ namespace DataCollectionService
             {
                 services.AddHostedService<FakeWorkerService>();
             }
-
         }
     }
 }

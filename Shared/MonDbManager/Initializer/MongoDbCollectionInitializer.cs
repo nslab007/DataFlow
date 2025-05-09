@@ -13,14 +13,15 @@ namespace DataCollectedFilteringService.Mongo.Initializer
             this.options = options;
         }
 
-        public void InitializeMongoDbDeduplicationCollection()
+        public void InitializeMongoDbCollections()
         {
+            var collectionName = typeof(TCollectionName).Name;
             var mongoClient = new MongoClient(options.Value.ConnectionString);
             var database = mongoClient.GetDatabase(options.Value.DatabaseName);
-            var collection = database.GetCollection<TCollectionName>(options.Value.CollectionName);
+            var collection = database.GetCollection<TCollectionName>(collectionName);
             if (collection == null)
             {
-                database.CreateCollection(options.Value.CollectionName);
+                database.CreateCollection(collectionName);
             }
         }
     }

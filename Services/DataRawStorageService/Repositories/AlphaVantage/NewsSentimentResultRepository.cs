@@ -1,7 +1,6 @@
 ﻿using DataRawStorageService.Models.Mongo.AlphaVantage;
 using Microsoft.Extensions.Options;
 using MonDbManager.Settings;
-using MongoDB.Bson;
 using MongoDB.Driver;
 using MongoDbManager.Repository;
 
@@ -9,7 +8,7 @@ namespace DataRawStorageService.Repositories.AlphaVantage
 {
     public class NewsSentimentResultRepository :
         EntityRepository<NewSentimentResultBson>,
-        ISentimentResultRepository
+        INewsSentimentResultRepository
     {
         public NewsSentimentResultRepository(
             IOptions<MongoDbDatabaseSettings> mongoOptions)

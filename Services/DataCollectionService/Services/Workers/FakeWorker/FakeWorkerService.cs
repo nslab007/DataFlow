@@ -3,6 +3,7 @@ using DataCollectionService.Configurations.AlphaVantage;
 using DataCollectionService.Models.Vantage;
 using Kafka.Producer;
 using Microsoft.Extensions.Options;
+using Models;
 using Sample.Data;
 using System.Text.Json;
 namespace DataCollectionService.Services.Workers.FakeWorker
@@ -53,12 +54,21 @@ namespace DataCollectionService.Services.Workers.FakeWorker
                 throw new InvalidOperationException("No feeds found in the fake data.");
             }
 
+            var changingField = $"{DateTime.Now.ToLongDateString()}-{DateTime.Now.ToLongTimeString()}-";
+
             var updatedFeed = fakeDataObj.Feeds.First();
             fakeDataObj.Feeds.RemoveAt(1);
-            updatedFeed.Title = DateTime.Now.ToLongDateString() + updatedFeed.Title;
-            updatedFeed.Summary = DateTime.Now.ToLongDateString() + updatedFeed.Summary;
+            updatedFeed.Title = changingField + updatedFeed.Title;
+            updatedFeed.Summary = changingField + updatedFeed.Summary;
 
-            return JsonSerializer.Serialize(fakeDataObj, jsonSerializerOptions);
+            var envelopped = new RawDataEnveloppe<AlphaVantageNewSentimentResult>()
+            {
+                MessageId = Guid.NewGuid(),
+                Timestamp = DateTime.Now,
+                Data = fakeDataObj
+            };
+
+            return JsonSerializer.Serialize(envelopped, jsonSerializerOptions);
         }
     }
 }

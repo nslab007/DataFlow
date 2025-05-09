@@ -36,7 +36,7 @@ namespace MonDbManager
         {
             using var scope = app.ApplicationServices.CreateScope();
             var initializer = scope.ServiceProvider.GetRequiredService<MongoDbCollectionInitializer<TCollectionToBeInitialized>>();
-            initializer.InitializeMongoDbDeduplicationCollection();
+            initializer.InitializeMongoDbCollections();
         }
     }
 }

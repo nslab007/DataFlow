@@ -7,7 +7,9 @@ namespace DataCollectionService.Models.Vantage
     {
         [BsonId]
         public ObjectId Id { get; set; } = ObjectId.GenerateNewId();
-        [BsonElement("title")]
+        [BsonElement("news_sentiment_messageid")]
+        /* With specifying the GuidSerializer, Mongo won't know wich serializer to use */
+        [BsonRepresentation(BsonType.String)] // or BsonType.Binary for a binary format 
         //TODO: Add index here =>
         public Guid NewsSentimentResultMessageId { get; set; }
 

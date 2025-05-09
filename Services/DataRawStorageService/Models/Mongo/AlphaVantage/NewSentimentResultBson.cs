@@ -6,6 +6,8 @@ namespace DataRawStorageService.Models.Mongo.AlphaVantage
     public class NewSentimentResultBson
     {
         [BsonId]
+        /* With specifying the GuidSerializer, Mongo won't know wich serializer to use */
+        [BsonRepresentation(BsonType.String)] // or BsonType.Binary for a binary format 
         public Guid MessageId { get; set; }
         [BsonElement("timestamp")]
         public DateTime Timestamp { get; set; }

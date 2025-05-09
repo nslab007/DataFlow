@@ -1,3 +1,4 @@
+using DataCollectionService.Models.Vantage;
 using DataRawStorageService;
 using DataRawStorageService.Models.Mongo.AlphaVantage;
 using MonDbManager;
@@ -27,6 +28,7 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.ConfigureAppInitializeSpecificMongoDbCollection<NewSentimentResultBson>();
+app.ConfigureAppInitializeSpecificMongoDbCollection<FeedBson>();
 
 app.MapControllers();
 
