@@ -18,12 +18,12 @@ namespace DataStorageService.MessageHandlers
         }
         public async Task HandleMessageAsync(RawDataEnveloppe<AlphaVantageNewSentimentResult> message, CancellationToken cancellationToken)
         {
-            Console.WriteLine(message);
-
+            Console.WriteLine($"[DATA STORAGE] Received message Id={message.MessageId}, Timestamp={message.Timestamp}");
             var entity = new AlphaVantageNewSentimentResultEntity
             {
                 MessageId = message.MessageId,
-                Timestamp = message.Timestamp,
+                /* Specify datatime Kind to be UTC */ 
+                Timestamp = DateTime.SpecifyKind(message.Timestamp, DateTimeKind.Utc),
                 Items = message.Data.Items,
                 SentimentScoreDefinition = message.Data.SentimentScoreDefinition,
                 RelevanceScoreDefinition = message.Data.RelevanceScoreDefinition,

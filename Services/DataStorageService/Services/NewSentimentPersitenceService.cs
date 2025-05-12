@@ -28,10 +28,10 @@ namespace DataStorageService.Services
                 await dbContext.SaveChangesAsync(cancellationToken);
                 await transation.CommitAsync(cancellationToken);
             }
-            catch (Exception)
+            catch (Exception e)
             {
+                Console.WriteLine($"[DATA STORAGE] : ERROR : {e.Message}");
                 await transation.RollbackAsync(cancellationToken);
-                throw;
             }
         }
     }

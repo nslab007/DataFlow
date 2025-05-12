@@ -9,18 +9,16 @@ namespace Kafka.Producer
     {
         private readonly IProducer<string, TMessage> _producer;
         private readonly string _topic;
-        private readonly string _group;
 
-        public KafkaProducerService(string bootStrapServers, string topicName, string groupId)
+        public KafkaProducerService(string bootStrapServers, string topicName)
         {
-            CheckProducerConfigurations(bootStrapServers, topicName, groupId);
+            CheckProducerConfigurations(bootStrapServers, topicName);
             var configuration = new ProducerConfig
             {
                 BootstrapServers = bootStrapServers,
                 Acks = Acks.All
             };
             _topic = topicName;
-            _group = groupId;
 
             var producerBuilder = new ProducerBuilder<string, TMessage>(configuration);
             if (Helpers.IsClassAndNotString<TMessage>())
@@ -35,8 +33,7 @@ namespace Kafka.Producer
         public KafkaProducerService(
             IOptions<KafkaProducerSettings> options) : this(
                 options.Value.BootstrapServers, 
-                options.Value.TopicName, 
-                options.Value.GroupId) { }
+                options.Value.TopicName) { }
 
         public async Task SendAsync(TMessage message, CancellationToken cancellationToken)
         {
@@ -62,7 +59,7 @@ namespace Kafka.Producer
             }
         }
 
-        private static void CheckProducerConfigurations(string bootStrapServers, string topicName, string groupId)
+        private static void CheckProducerConfigurations(string bootStrapServers, string topicName)
         {
             if (string.IsNullOrWhiteSpace(bootStrapServers))
             {
@@ -72,11 +69,6 @@ namespace Kafka.Producer
             if (string.IsNullOrWhiteSpace(topicName))
             {
                 throw new ArgumentException("Topic name cannot be null or empty.", nameof(topicName));
-            }
-
-            if (string.IsNullOrWhiteSpace(groupId))
-            {
-                throw new ArgumentException("Group ID cannot be null or empty.", nameof(groupId));
             }
         }
 

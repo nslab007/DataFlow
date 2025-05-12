@@ -23,9 +23,9 @@ namespace DataTransformationService.MessageHandlers
                     $"Failed to deserialize response to {typeof(AlphaVantageNewSentimentResult).Name}");
             }
 
-            Console.WriteLine($"[DATA TRANSFORMER] Received message with {data} items.");
+            Console.WriteLine($"[DATA TRANSFORMER] Received message Id={data.MessageId}, Timestamp={data.Timestamp}");
             await _kafkaProducer.SendAsync(data, cancellationToken);
-            Console.WriteLine($"[DATA TRANSFORMER] Send {data} items.");
+            Console.WriteLine($"[DATA TRANSFORMER] Sent message Id={data.MessageId}, Timestamp={data.Timestamp}");
         }
     }
 }

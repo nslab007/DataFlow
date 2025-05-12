@@ -20,6 +20,8 @@ namespace DataRawStorageService.MessageHandlers.AlphaVantage
         }
         public async Task HandleMessageAsync(string message, CancellationToken cancellationToken)
         {
+            Console.WriteLine($"[DATA RAW STORE] Received message.");
+
             var data = JsonSerializer.Deserialize<RawDataEnveloppe<AlphaVantageNewSentimentResult>>(message) ?? 
                 throw new InvalidOperationException(
                     $"Failed to deserialize response to {typeof(AlphaVantageNewSentimentResult).Name}");
@@ -27,6 +29,8 @@ namespace DataRawStorageService.MessageHandlers.AlphaVantage
             {
                 throw new InvalidOperationException("The received feed is null.");
             }
+
+            Console.WriteLine($"[DATA RAW STORE] Received message Id={data.MessageId}, Timestamp={data.Timestamp}");
 
             var bsonNewSentimentEnveloppe = new NewSentimentResultBson()
             {
@@ -57,9 +61,17 @@ namespace DataRawStorageService.MessageHandlers.AlphaVantage
                 bsonFeeds.Add(feedBson);
             }
 
-            await newsSentimentResultRepository.CreateAsync(bsonNewSentimentEnveloppe, cancellationToken);
+            var existingKey = await newsSentimentResultRepository.GetByMessageIdAsync(data.MessageId, cancellationToken);
+            if (existingKey != null)
+            {
+                Console.WriteLine($"[DATA RAW STORE] >>>>> Message Id={data.MessageId} already exists. Skipping storage.");
+            }
+            else
+            {
+                await newsSentimentResultRepository.CreateAsync(bsonNewSentimentEnveloppe, cancellationToken);
+            }
             await feedRepository.CreateManyAsync(bsonFeeds, cancellationToken);
-            Console.WriteLine($"Received message with {data} items.");
+            Console.WriteLine($"[DATA RAW STORE] Stored message Id={data.MessageId}, Timestamp={data.Timestamp}");
         }
     }
 }
