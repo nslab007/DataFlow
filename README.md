@@ -2,6 +2,10 @@
 
 DataFlow is a microservices-based data ingestion and transformation platform.
 
+## ⚙️ Configuration
+
+See `DataFlow.drawio` for architecture details.
+
 ## 🧩 Services
 
 - `DataCollectionService` - Collects the data
@@ -16,9 +20,9 @@ DataFlow is a microservices-based data ingestion and transformation platform.
 
 ## ⚙️ Configuration
 
-Voir `appsettings.json` pour les URLs et paramètres Kafka.
+See `appsettings.json` for configurations.
 
-## 🚀 Lancer avec Docker
+## 🚀 Run The project
 
 ```bash
 docker-compose up
