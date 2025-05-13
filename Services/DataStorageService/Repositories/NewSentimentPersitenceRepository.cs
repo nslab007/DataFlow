@@ -34,5 +34,34 @@ namespace DataStorageService.Services
                 await transation.RollbackAsync(cancellationToken);
             }
         }
+
+        public async Task<FeedEntity?> GetByIdAsync(long feedId, CancellationToken cancellationToken)
+        {
+            using var dbContext = _dbContextFactory.CreateDbContext();
+            var feed = await dbContext.Feeds.FirstOrDefaultAsync(x => x.Id == feedId, cancellationToken);
+            return feed;
+        }
+
+        public async Task<List<FeedEntity>?> GetAllAsync(CancellationToken cancellationToken)
+        {
+            using var dbContext = _dbContextFactory.CreateDbContext();
+            var feeds = await dbContext.Feeds.ToListAsync(cancellationToken);
+            return feeds;
+        }
+
+        public async Task<List<FeedEntity>?> GetLatestAsync(int count, CancellationToken cancellationToken)
+        {
+            if (count <= 0)
+            {
+                Console.WriteLine($"[DATA STORAGE] : Get latest count is invalid, set it = 20.");
+            }
+            using var dbContext = _dbContextFactory.CreateDbContext();
+            var feeds = await dbContext
+                .Feeds
+                .OrderBy(x => x.Id)
+                .Take(count)
+                .ToListAsync(cancellationToken);
+            return feeds;
+        }
     }
 }
