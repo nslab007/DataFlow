@@ -4,10 +4,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DataStorageService.Services
 {
-    public class NewSentimentPersitenceService : INewSentimentPersitenceService
+    public class NewSentimentPersitenceRepository : INewSentimentPersitenceRepository
     {
         private readonly IDbContextFactory<DataFlowDbContext> _dbContextFactory;
-        public NewSentimentPersitenceService(IDbContextFactory<DataFlowDbContext> dbContextFactory)
+        public NewSentimentPersitenceRepository(IDbContextFactory<DataFlowDbContext> dbContextFactory)
         {
             _dbContextFactory = dbContextFactory;
         }

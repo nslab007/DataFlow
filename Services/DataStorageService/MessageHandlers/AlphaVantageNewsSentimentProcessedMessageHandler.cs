@@ -1,10 +1,8 @@
 ﻿using DataCollectionService.Models.Vantage;
 using DataStorageService.Entities.Vantage;
 using DataStorageService.Services;
-using DataStorageService.StorageDbContext;
 using Kafka.Consumer.Handler;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
+using Kafka.Producer;
 using Models;
 
 namespace DataStorageService.MessageHandlers
@@ -12,12 +10,23 @@ namespace DataStorageService.MessageHandlers
     public class AlphaVantageNewsSentimentProcessedMessageHandler : IMessageHandler<RawDataEnveloppe<AlphaVantageNewSentimentResult>>
     {
         private readonly IServiceScopeFactory _serviceScopeFactory;
-        public AlphaVantageNewsSentimentProcessedMessageHandler(IServiceScopeFactory serviceScopeFactory)
+        private readonly IKafkaProducerService<List<Feed>> _kafkaProducerService;
+
+        public AlphaVantageNewsSentimentProcessedMessageHandler(
+            IServiceScopeFactory serviceScopeFactory,
+            IKafkaProducerService<List<Feed>> kafkaProducerService)
         {
             _serviceScopeFactory = serviceScopeFactory;
+            _kafkaProducerService = kafkaProducerService;
         }
         public async Task HandleMessageAsync(RawDataEnveloppe<AlphaVantageNewSentimentResult> message, CancellationToken cancellationToken)
         {
+            if ((message?.Data?.Feeds?.Count ?? 0) == 0)
+            {
+                Console.WriteLine($"[DATA STORAGE] Received null or empty feeds.");
+                return;
+            }
+
             Console.WriteLine($"[DATA STORAGE] Received message Id={message.MessageId}, Timestamp={message.Timestamp}");
             var entity = new AlphaVantageNewSentimentResultEntity
             {
@@ -44,9 +53,13 @@ namespace DataStorageService.MessageHandlers
             };
 
             using var scope = _serviceScopeFactory.CreateScope();
-            var persistanceService = scope.ServiceProvider.GetRequiredService<INewSentimentPersitenceService> ();
+            var persistenceRepository = scope.ServiceProvider.GetRequiredService<INewSentimentPersitenceRepository> ();
 
-            await persistanceService.CreateAsync(entity, cancellationToken);
+            await persistenceRepository.CreateAsync(entity, cancellationToken);
+            Console.WriteLine($"[DATA STORAGE] stored {message.Data.Feeds.Count}");
+
+            await _kafkaProducerService.SendAsync(message.Data.Feeds, cancellationToken);
+            Console.WriteLine($"[DATA STORAGE] sent {message.Data.Feeds.Count}");
         }
     }
 }

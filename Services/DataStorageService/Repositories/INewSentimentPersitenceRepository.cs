@@ -2,7 +2,7 @@
 
 namespace DataStorageService.Services
 {
-    public interface INewSentimentPersitenceService
+    public interface INewSentimentPersitenceRepository
     {
         Task CreateAsync(AlphaVantageNewSentimentResultEntity entity, CancellationToken cancellationToken);
     }
