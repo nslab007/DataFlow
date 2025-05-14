@@ -17,14 +17,22 @@ namespace FrontalService.Controllers
         [HttpGet("/{feedId}")]
         public async Task<ActionResult<NewsSentimentFeedResource>> GetAsync(long feedId, CancellationToken cancellationToken)
         {
+            if (feedId <= 0)
+            {
+                return BadRequest("Invalid feed ID.");
+            }
             var feed = await _communicationService.GetAsync(feedId, cancellationToken);
             return Ok(feed);
         }
 
-        [HttpGet("/latest/{count}")]
-        public async Task<ActionResult<List<NewsSentimentFeedResource>>> GetLastestAsync(int count, CancellationToken cancellationToken)
+        [HttpGet("/latest/{count:int?}")]
+        public async Task<ActionResult<List<NewsSentimentFeedResource>>> GetLastestAsync(int count = 0, CancellationToken cancellationToken)
         {
             var feeds = await _communicationService.GetLastestAsync(count, cancellationToken);
+            if (feeds == null || feeds.Count == 0)
+            {
+                return NotFound("No feeds found.");
+            }
             return Ok(feeds);
         }
 
@@ -32,6 +40,10 @@ namespace FrontalService.Controllers
         public async Task<ActionResult<List<NewsSentimentFeedResource>>> GetAllAsync(CancellationToken cancellationToken)
         {
             var feeds = await _communicationService.GetAllAsync(cancellationToken);
+            if (feeds == null || feeds.Count == 0)
+            {
+                return NotFound("No feeds found.");
+            }
             return Ok(feeds);
         }
     }
