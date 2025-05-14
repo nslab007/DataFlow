@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Shared\Kafka.Producer\Kafka.Producer.csproj" />
+    <ProjectReference Include="..\Shared\Models\Models.csproj" />
   </ItemGroup>
 
 </Project>
