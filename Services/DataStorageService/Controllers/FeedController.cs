@@ -21,7 +21,7 @@ namespace DataStorageService.Controllers
         }
 
         [HttpGet("/{feedId}")]
-        public async Task<IActionResult> GetAsync(long feedId, CancellationToken cancellationToken)
+        public async Task<ActionResult<NewsSentimentFeedResource>> GetAsync(long feedId, CancellationToken cancellationToken)
         {
             var feed = await _newSentimentPersitenceRepository.GetByIdAsync(feedId, cancellationToken);
             if (feed == null)
@@ -33,7 +33,7 @@ namespace DataStorageService.Controllers
         }
 
         [HttpGet("/latest/{count}")]
-        public async Task<IActionResult> GetLastestAsync(int count, CancellationToken cancellationToken)
+        public async Task<ActionResult<List<NewsSentimentFeedResource>>> GetLastestAsync(int count, CancellationToken cancellationToken)
         {
             var feeds = await _newSentimentPersitenceRepository.GetLatestAsync(count, cancellationToken);
             if (feeds == null || feeds.Count == 0)
@@ -45,7 +45,7 @@ namespace DataStorageService.Controllers
         }
 
         [HttpGet("/all")]
-        public async Task<IActionResult> GetAllAsync(CancellationToken cancellationToken)
+        public async Task<ActionResult<List<NewsSentimentFeedResource>>> GetAllAsync(CancellationToken cancellationToken)
         {
             var feeds = await _newSentimentPersitenceRepository.GetAllAsync(cancellationToken);
             var feedResources = feeds?.Select(x => _entityResourceMapper.MapToResource(x)).ToList();

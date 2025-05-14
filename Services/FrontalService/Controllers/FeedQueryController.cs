@@ -1,5 +1,6 @@
 ﻿using FrontalService.Communication;
 using Microsoft.AspNetCore.Mvc;
+using Models.Resources.AlphaVantage;
 
 namespace FrontalService.Controllers
 {
@@ -14,21 +15,21 @@ namespace FrontalService.Controllers
         }
 
         [HttpGet("/{feedId}")]
-        public async Task<IActionResult> GetAsync(long feedId, CancellationToken cancellationToken)
+        public async Task<ActionResult<NewsSentimentFeedResource>> GetAsync(long feedId, CancellationToken cancellationToken)
         {
             var feed = await _communicationService.GetAsync(feedId, cancellationToken);
             return Ok(feed);
         }
 
         [HttpGet("/latest/{count}")]
-        public async Task<IActionResult> GetLastestAsync(int count, CancellationToken cancellationToken)
+        public async Task<ActionResult<List<NewsSentimentFeedResource>>> GetLastestAsync(int count, CancellationToken cancellationToken)
         {
             var feeds = await _communicationService.GetLastestAsync(count, cancellationToken);
             return Ok(feeds);
         }
 
         [HttpGet("/all")]
-        public async Task<IActionResult> GetAllAsync(CancellationToken cancellationToken)
+        public async Task<ActionResult<List<NewsSentimentFeedResource>>> GetAllAsync(CancellationToken cancellationToken)
         {
             var feeds = await _communicationService.GetAllAsync(cancellationToken);
             return Ok(feeds);
