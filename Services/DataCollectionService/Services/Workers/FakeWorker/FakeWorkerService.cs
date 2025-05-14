@@ -1,9 +1,7 @@
-﻿using DataCollectionService.Configurations;
-using DataCollectionService.Configurations.AlphaVantage;
-using DataCollectionService.Models.Vantage;
+﻿using DataCollectionService.Configurations.AlphaVantage;
+using DataCollectionService.Services.Operations.Bases;
 using Kafka.Producer;
 using Microsoft.Extensions.Options;
-using Models;
 using Sample.Data;
 using System.Text.Json;
 namespace DataCollectionService.Services.Workers.FakeWorker
@@ -12,10 +10,16 @@ namespace DataCollectionService.Services.Workers.FakeWorker
     {
         private readonly IOptions<AlphaVantageOptions> options;
         private readonly IKafkaProducerService<string> kafkaProducerService;
-        public FakeWorkerService(IOptions<AlphaVantageOptions> options, IKafkaProducerService<string> kafkaProducerService)
+        private readonly IDataCollectorService<string> dataCollectorService;
+
+        public FakeWorkerService(
+            IOptions<AlphaVantageOptions> options,
+            IKafkaProducerService<string> kafkaProducerService,
+            IDataCollectorService<string> dataCollectorService)
         {
             this.options = options;
             this.kafkaProducerService = kafkaProducerService;
+            this.dataCollectorService = dataCollectorService;
         }
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
@@ -24,14 +28,13 @@ namespace DataCollectionService.Services.Workers.FakeWorker
                 PropertyNameCaseInsensitive = true
             };
 
-            var fakeData = JsonResourceLoader.LoadSampleJson();
-            
+            var fakeData = JsonResourceLoader.LoadSampleJson();            
 
             while (!stoppingToken.IsCancellationRequested)
             {
                 try
                 {
-                    var alteredData = AddNewFreshFeed(fakeData, serializerOptions);
+                    var alteredData = dataCollectorService.AlterFakeData(fakeData, serializerOptions);
                     await kafkaProducerService.SendAsync(alteredData, stoppingToken);
                     Console.WriteLine($"[DATA COLLECTOR (__FAKE__) - WORKER] just sent a new message.");
                 }
@@ -44,31 +47,6 @@ namespace DataCollectionService.Services.Workers.FakeWorker
                     await Task.Delay(TimeSpan.FromSeconds(options.Value.RefreshRate), stoppingToken);
                 }
             }
-        }
-
-        private static string AddNewFreshFeed(string fakeData, JsonSerializerOptions jsonSerializerOptions)
-        {
-            var fakeDataObj = JsonSerializer.Deserialize<AlphaVantageNewSentimentResult>(fakeData, jsonSerializerOptions);
-            if (fakeDataObj?.Feeds?.FirstOrDefault() == null)
-            {
-                throw new InvalidOperationException("No feeds found in the fake data.");
-            }
-
-            var changingField = $"{DateTime.Now.ToLongDateString()}-{DateTime.Now.ToLongTimeString()}-";
-
-            var updatedFeed = fakeDataObj.Feeds.First();
-            fakeDataObj.Feeds.RemoveAt(1);
-            updatedFeed.Title = changingField + updatedFeed.Title;
-            updatedFeed.Summary = changingField + updatedFeed.Summary;
-
-            var envelopped = new RawDataEnveloppe<AlphaVantageNewSentimentResult>()
-            {
-                MessageId = Guid.NewGuid(),
-                Timestamp = DateTime.Now,
-                Data = fakeDataObj
-            };
-
-            return JsonSerializer.Serialize(envelopped, jsonSerializerOptions);
-        }
+        }       
     }
 }

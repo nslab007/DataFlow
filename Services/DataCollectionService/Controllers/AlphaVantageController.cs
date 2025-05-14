@@ -1,6 +1,8 @@
 ﻿using DataCollectionService.Models.Vantage;
 using DataCollectionService.Services.Operations.Bases;
 using Microsoft.AspNetCore.Mvc;
+using Sample.Data;
+using System.Text.Json;
 
 namespace DataCollectionService.Controllers
 {
@@ -33,6 +35,13 @@ namespace DataCollectionService.Controllers
         public async Task<IActionResult> TriggerNewsSentimentRawAsync(CancellationToken cancellationToken)
         {
             await dataCollectorService.CollectAndPublishAsync(cancellationToken);
+            return Ok();
+        }
+
+        [HttpGet("news-feed/trigger-publish-fake")]
+        public async Task<IActionResult> TriggerNewsSentimentRawFakeAsync(CancellationToken cancellationToken)
+        {
+            await dataCollectorService.CollectAndPublishFakeDataAsync(cancellationToken);
             return Ok();
         }
     }

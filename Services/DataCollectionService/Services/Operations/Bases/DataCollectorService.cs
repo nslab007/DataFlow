@@ -1,6 +1,9 @@
 ﻿using DataCollectionService.Configurations;
+using DataCollectionService.Models.Vantage;
 using Kafka.Producer;
 using Microsoft.Extensions.Options;
+using Models;
+using Sample.Data;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 namespace DataCollectionService.Services.Operations.Bases
@@ -68,6 +71,41 @@ namespace DataCollectionService.Services.Operations.Bases
         {
             var data = await CollectRawAsync(cancellationToken);
             await kafkaProducerService.SendAsync(data, cancellationToken);
+        }
+
+        public async Task CollectAndPublishFakeDataAsync(CancellationToken cancellationToken)
+        {
+            var fakeData = JsonResourceLoader.LoadSampleJson();
+            var dataStr = AlterFakeData(fakeData, new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            });
+            await kafkaProducerService.SendAsync(dataStr, cancellationToken);
+        }
+
+        public string AlterFakeData(string fakeData, JsonSerializerOptions jsonSerializerOptions)
+        {
+            var fakeDataObj = JsonSerializer.Deserialize<AlphaVantageNewSentimentResult>(fakeData, jsonSerializerOptions);
+            if (fakeDataObj?.Feeds?.FirstOrDefault() == null)
+            {
+                throw new InvalidOperationException("No feeds found in the fake data.");
+            }
+
+            var changingField = $"{DateTime.Now.ToLongDateString()}-{DateTime.Now.ToLongTimeString()}-";
+
+            var updatedFeed = fakeDataObj.Feeds.First();
+            fakeDataObj.Feeds.RemoveAt(1);
+            updatedFeed.Title = changingField + updatedFeed.Title;
+            updatedFeed.Summary = changingField + updatedFeed.Summary;
+
+            var envelopped = new RawDataEnveloppe<AlphaVantageNewSentimentResult>()
+            {
+                MessageId = Guid.NewGuid(),
+                Timestamp = DateTime.Now,
+                Data = fakeDataObj
+            };
+
+            return JsonSerializer.Serialize(envelopped, jsonSerializerOptions);
         }
     }
 }
