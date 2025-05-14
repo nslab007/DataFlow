@@ -26,9 +26,13 @@ namespace FrontalService.Controllers
         }
 
         [HttpGet("/latest/{count:int?}")]
-        public async Task<ActionResult<List<NewsSentimentFeedResource>>> GetLastestAsync(int count = 0, CancellationToken cancellationToken)
+        public async Task<ActionResult<List<NewsSentimentFeedResource>>> GetLastestAsync(int? count, CancellationToken cancellationToken)
         {
-            var feeds = await _communicationService.GetLastestAsync(count, cancellationToken);
+            if (count == null || count <= 0)
+            {
+                count = 50;
+            }
+            var feeds = await _communicationService.GetLastestAsync(count.Value, cancellationToken);
             if (feeds == null || feeds.Count == 0)
             {
                 return NotFound("No feeds found.");
