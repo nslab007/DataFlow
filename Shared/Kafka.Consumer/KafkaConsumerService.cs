@@ -44,16 +44,20 @@ namespace Kafka.Consumer
             {
                 consumerBuilder = consumerBuilder.SetValueDeserializer(new JsonDeserializer<TMessage>());
             }
-        
+
             _consumer = consumerBuilder
                 .SetErrorHandler((_, error) =>
                 {
                     Console.WriteLine(error.Reason);
                 })
-                .Build();         
+                .Build();
 
             _consumer.Subscribe(_kafkaConsumerSettings.TopicName);
+            await Task.Run(() => ConsumeMessagesAsync(stoppingToken), stoppingToken);
+        }
 
+        private async Task ConsumeMessagesAsync(CancellationToken stoppingToken)
+        {
             while (!stoppingToken.IsCancellationRequested)
             {
                 try
