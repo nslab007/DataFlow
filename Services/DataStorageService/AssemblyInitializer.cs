@@ -1,9 +1,12 @@
 ﻿using DataCollectionService.Models.Vantage;
+using DataStorageService.Entities.Vantage;
+using DataStorageService.Mappers;
+using DataStorageService.Mappers.AlphaVantage;
 using DataStorageService.MessageHandlers;
 using DataStorageService.Services;
 using Kafka.Producer;
 using Models;
-
+using Models.Resources.AlphaVantage;
 namespace DataStorageService
 {
     public static class AssemblyInitializer
@@ -16,6 +19,7 @@ namespace DataStorageService
             services.AddKafkaProducer<List<Feed>>(configuration);
 
             services.AddScoped<INewSentimentPersitenceRepository, NewSentimentPersitenceRepository>();
+            services.AddScoped<IEntityResourceMapper<FeedEntity, NewsSentimentFeedResource>, NewsSentimentFeedEntityResourceMapper>();
         }
     }
 }

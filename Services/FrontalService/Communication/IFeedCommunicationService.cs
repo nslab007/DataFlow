@@ -1,11 +1,11 @@
-﻿using DataCollectionService.Models.Vantage;
+﻿using Models.Resources.AlphaVantage;
 
 namespace FrontalService.Communication
 {
     public interface IFeedCommunicationService
     {
-        Task<List<Feed>> GetAllAsync(CancellationToken cancellationToken);
-        Task<Feed?> GetAsync(long feedId, CancellationToken cancellationToken);
-        Task<List<Feed>> GetLastestAsync(int count, CancellationToken cancellationToken);
+        Task<List<NewsSentimentFeedResource>> GetAllAsync(CancellationToken cancellationToken);
+        Task<NewsSentimentFeedResource?> GetAsync(long feedId, CancellationToken cancellationToken);
+        Task<List<NewsSentimentFeedResource>> GetLastestAsync(int count, CancellationToken cancellationToken);
     }
 }
