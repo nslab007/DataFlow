@@ -73,6 +73,11 @@ services:
     volumes:
     - zookeeper_data:/var/lib/zookeeper/data
     - zookeeper_log:/var/lib/zookeeper/log
+    healthcheck:
+      test: echo srvr | nc localhost 2181 || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 
 # Kafka
@@ -101,6 +106,14 @@ services:
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
     volumes:        
         - kafka_data:/var/lib/kafka/data
+    depends_on:
+        zookeeper:
+            condition: service_healthy
+    healthcheck:
+      test: kafka-topics --bootstrap-server localhost:9092 --list || exit 1
+      interval: 30s
+      timeout: 10s
+      retries: 5
 
 
 
@@ -129,7 +142,9 @@ services:
       # if you want to add a second broker, uncomment the lines below
       # - KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka-broker-1:9092,kafka-broker-2:9093
     depends_on:
-      - kafka-broker-1
+       kafka-broker-1:
+            condition: service_healthy
+        
       
       
 
