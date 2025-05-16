@@ -37,7 +37,12 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+// Cors will fail if this is used while working over http
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
+
 // Add CORS middleware
 if (app.Environment.IsDevelopment())
 {

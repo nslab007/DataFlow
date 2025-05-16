@@ -18,9 +18,15 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+
 }
 
-app.UseHttpsRedirection();
+// Cors will fail if this is used while working over http
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
+
 /* Console log middleware */
 app.Use(async (context, next) =>
 {
@@ -35,5 +41,6 @@ app.MapControllers();
 
 // Enable the proxy
 app.MapReverseProxy();
+
 
 app.Run();
