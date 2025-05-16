@@ -1,6 +1,6 @@
 @YarpApiGateway_HostAddress = http://localhost:5217
 
-GET {{YarpApiGateway_HostAddress}}/weatherforecast/
+GET {{YarpApiGateway_HostAddress}}/feed/getlatest/5
 Accept: application/json
 
 ###

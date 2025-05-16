@@ -1,6 +1,6 @@
 @FrontalService_HostAddress = http://localhost:5023
 
-GET {{FrontalService_HostAddress}}/weatherforecast/
+GET {{FrontalService_HostAddress}}/latest/5
 Accept: application/json
 
 ###
