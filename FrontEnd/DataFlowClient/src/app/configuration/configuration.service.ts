@@ -10,11 +10,13 @@ export class ConfigurationService {
   private appConfiguration!: AppConfiguration;
   constructor(private httpClient: HttpClient) { }
 
-  public loadConfiguration(): void {
-     firstValueFrom(this.httpClient.get<AppConfiguration>("/assets/config.json"))
-     .then(x => this.appConfiguration = x);
+  public loadConfiguration(): Promise<void> {
+     return firstValueFrom(this.httpClient.get<AppConfiguration>("./assets/config.json"))
+     .then(x => {this.appConfiguration = x});
   }
 
+
+  
   public getConfiguration(): AppConfiguration {
     return this.appConfiguration;
   }
