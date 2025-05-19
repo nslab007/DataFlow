@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "title": "Apple annonce un nouveau produit révolutionnaire",
+    "url": "https://example.com/apple-nouveau-produit",
+    "timePublished": "2025-05-19T09:00:00Z",
+    "authors": ["Jean Dupont", "Alice Martin"],
+    "summary": "Apple a présenté aujourd'hui son nouveau produit, suscitant l'enthousiasme des investisseurs.",
+    "bannerImageUrl": "https://example.com/images/apple.jpg",
+    "source": "LeMonde",
+    "categoryWithinSource": "Technologie",
+    "sourceDomain": "lemonde.fr",
+    "overallSentimentScore": 0.85,
+    "overallSentimentLabel": "Positive"
+  },
+  {
+    "id": 2,
+    "title": "Tesla confrontée à des problèmes de production",
+    "url": "https://example.com/tesla-production",
+    "timePublished": "2025-05-18T14:30:00Z",
+    "authors": ["Luc Moreau"],
+    "summary": "Des retards de livraison affectent la production des modèles Tesla en Europe.",
+    "bannerImageUrl": "https://example.com/images/tesla.jpg",
+    "source": "Les Echos",
+    "categoryWithinSource": "Automobile",
+    "sourceDomain": "lesechos.fr",
+    "overallSentimentScore": -0.6,
+    "overallSentimentLabel": "Negative"
+  },
+  {
+    "id": 3,
+    "title": "Microsoft investit dans l’intelligence artificielle",
+    "url": "https://example.com/microsoft-ia",
+    "timePublished": "2025-05-17T12:15:00Z",
+    "authors": ["Sophie Bernard"],
+    "summary": "Microsoft annonce un partenariat stratégique avec une startup d'IA basée en Suisse.",
+    "bannerImageUrl": "https://example.com/images/microsoft.jpg",
+    "source": "Le Figaro",
+    "categoryWithinSource": "Business",
+    "sourceDomain": "lefigaro.fr",
+    "overallSentimentScore": 0.7,
+    "overallSentimentLabel": "Positive"
+  },
+  {
+    "id": 4,
+    "title": "Amazon fait face à des critiques sur ses conditions de travail",
+    "url": "https://example.com/amazon-conditions",
+    "timePublished": "2025-05-16T10:45:00Z",
+    "authors": ["Marc Lefèvre"],
+    "summary": "Une nouvelle enquête révèle les conditions difficiles dans certains entrepôts Amazon.",
+    "bannerImageUrl": "https://example.com/images/amazon.jpg",
+    "source": "France Info",
+    "categoryWithinSource": "Économie",
+    "sourceDomain": "francetvinfo.fr",
+    "overallSentimentScore": -0.75,
+    "overallSentimentLabel": "Negative"
+  },
+  {
+    "id": 5,
+    "title": "Google célèbre les 25 ans de son moteur de recherche",
+    "url": "https://example.com/google-25ans",
+    "timePublished": "2025-05-15T08:00:00Z",
+    "authors": ["Claire Dubois", "Hugo Perrin"],
+    "summary": "Google revient sur les grandes étapes de son moteur de recherche depuis 1998.",
+    "bannerImageUrl": "https://example.com/images/google.jpg",
+    "source": "Numerama",
+    "categoryWithinSource": "Informatique",
+    "sourceDomain": "numerama.com",
+    "overallSentimentScore": 0.65,
+    "overallSentimentLabel": "Positive"
+  }
+]
