@@ -1,16 +1,28 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { filter, find, first, map, mergeMap, Observable, take } from 'rxjs';
 import { NewsSentimentFeedResource } from '../../models/news-sentiment-feed.resource';
 
 @Injectable({
   providedIn: 'root',
 })
 export class FeedMockedService {
+  private readonly mockDataUrl = './assets/mock/news-sentiment-feed.json';
+
   constructor(private httpClient: HttpClient) {}
   public getAll(): Observable<NewsSentimentFeedResource[]> {
-    const mockDataUrl = './assets/mock/news-sentiment-feed.json';
+    return this.httpClient.get<NewsSentimentFeedResource[]>(this.mockDataUrl);
+  }
 
-    return this.httpClient.get<NewsSentimentFeedResource[]>(mockDataUrl);
+  public getLatest(
+    count: number = 5
+  ): Observable<NewsSentimentFeedResource[]> {
+    const latests = this.getAll().pipe(map((x) => x.slice(0, count)));
+    return latests;
+  }
+
+  public getById(id: number): Observable<NewsSentimentFeedResource> {
+    const item = this.getAll().pipe(mergeMap(x => x), filter(y => y.id == id));
+    return item;
   }
 }

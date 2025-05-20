@@ -13,9 +13,8 @@ import { CommonModule } from '@angular/common';
   styleUrl: './feed-list.component.scss',
 })
 export class FeedListComponent implements OnInit {
-
   feeds: NewsSentimentFeedResource[] = [];
-  
+
   constructor(
     private feedService: FeedServiceService,
     private mockedFeedService: FeedMockedService,
@@ -25,12 +24,12 @@ export class FeedListComponent implements OnInit {
     const mockNeeded: boolean =
       this.configurationService.getConfiguration().useLocalMockData;
     if (mockNeeded) {
-      this.mockedFeedService.getAll().subscribe((x) => {
+      this.mockedFeedService.getLatest().subscribe((x) => {
         this.feeds = x;
         console.log('mock', this.feeds);
       });
     } else {
-      this.feedService.getAll().subscribe((x) => {
+      this.feedService.getLatest().subscribe((x) => {
         console.log('real data', x);
         this.feeds = x;
       });

@@ -11,6 +11,8 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddReverseProxy()
     .LoadFromConfig(builder.Configuration.GetSection("ReverseProxy"));
 
+// NO NEED TO ADD CORS for Yarp
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
