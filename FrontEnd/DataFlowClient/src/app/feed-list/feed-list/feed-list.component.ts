@@ -4,22 +4,26 @@ import { FeedMockedService } from '../../services/mocked/feed-mocked.service';
 import { ConfigurationService } from '../../configuration/configuration.service';
 import { NewsSentimentFeedResource } from '../../models/news-sentiment-feed.resource';
 import { CommonModule } from '@angular/common';
+import { MatTableModule } from '@angular/material/table';
 
 @Component({
   selector: 'app-feed-list',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, MatTableModule],
   templateUrl: './feed-list.component.html',
   styleUrl: './feed-list.component.scss',
 })
 export class FeedListComponent implements OnInit {
+
   feeds: NewsSentimentFeedResource[] = [];
+  displayedColumns: string[] = ['id', 'title', 'summary'];
 
   constructor(
     private feedService: FeedServiceService,
     private mockedFeedService: FeedMockedService,
     private configurationService: ConfigurationService
   ) {}
+  
   ngOnInit(): void {
     const mockNeeded: boolean =
       this.configurationService.getConfiguration().useLocalMockData;
