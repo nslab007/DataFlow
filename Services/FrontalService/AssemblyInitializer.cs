@@ -1,11 +1,13 @@
-﻿using DataCollectionService.Models.Vantage;
+﻿using AuthClasses;
+using DataCollectionService.Models.Vantage;
 using FrontalService.Communication;
 using FrontalService.MessageHandlers.AlphaVantage;
 using FrontalService.Settings;
 using Kafka.Producer;
-using Kafka.Shared.Settings;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
+using System.Text.Unicode;
 
 namespace FrontalService
 {
@@ -15,8 +17,6 @@ namespace FrontalService
         {
             services.AddKafkaConsumer<List<Feed>, NewsSentimentTrustedFeedsMessageHandler>(configuration);
 
-            var l = configuration.GetSection(DataProviderSettings.DataProvider);
-
             services.Configure<DataProviderSettings>(configuration.GetSection(DataProviderSettings.DataProvider));
             services.AddHttpClient<IFeedCommunicationService, FeedCommunicationService>((provider, client) =>
             {
@@ -24,6 +24,43 @@ namespace FrontalService
                 var baseAddress = new Uri(new Uri(settingsOptions.Value.Server), settingsOptions.Value.FeedApiUrl);
                 client.BaseAddress = baseAddress;
             });
+        }
+
+        public static void ConfigureCors(this IServiceCollection services, IConfiguration configuration, bool developpmentMode)
+        {            
+            if (developpmentMode)
+            {
+                services.AddCors(options =>
+                {
+                    options.AddPolicy("AllowAngularDev", builder =>
+                    {
+                        builder
+                        .WithOrigins("http://localhost:4200", "http://localhost:5217")
+                        .AllowAnyHeader()
+                        .AllowAnyMethod();
+                    });
+                });
+            }
+        }
+
+        public static void ConfigureAuthentication(this IServiceCollection services, IConfiguration configuration)
+        {
+            services.Configure<AuthOptions>(configuration.GetSection(AuthOptions.Authentication));
+            var conf = configuration.GetSection(AuthOptions.Authentication);
+            services.AddAuthentication("Bearer").AddJwtBearer("Bearer", options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateIssuerSigningKey = true,
+                    ValidIssuer = conf["Issuer"],
+                    ValidAudience = conf["Audience"],
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(conf["SecretKey"]))
+                };                
+            });
+
+            services.AddAuthorization();
         }
     }
 }

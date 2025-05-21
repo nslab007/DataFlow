@@ -12,21 +12,8 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddFrontalService(builder.Configuration);
 
 // 1. Add CORS services to the container
-
-if (builder.Environment.IsDevelopment())
-{
-    builder.Services.AddCors(options =>
-    {
-        options.AddPolicy("AllowAngularDev", builder =>
-        {
-            builder
-            .WithOrigins("http://localhost:4200", "http://localhost:5217")
-            .AllowAnyHeader()
-            .AllowAnyMethod();
-        });
-    });
-}
-
+builder.Services.ConfigureCors(builder.Configuration, builder.Environment.IsDevelopment());
+builder.Services.ConfigureAuthentication(builder.Configuration);
 
 var app = builder.Build();
 

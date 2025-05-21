@@ -1,4 +1,5 @@
 ﻿using FrontalService.Communication;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Models.Resources.AlphaVantage;
 
@@ -6,6 +7,7 @@ namespace FrontalService.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class FeedQueryController : ControllerBase
     {
         private readonly IFeedCommunicationService _communicationService;
