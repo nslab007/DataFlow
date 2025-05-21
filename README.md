@@ -32,9 +32,25 @@ See `DataFlow.drawio` for architecture details.
 See `appsettings.json` for configurations.
 
 ## 🚀 Run The project
+For the back end :
+- `docker-compose up` and wait for all containers to start,
+- on `.\DataFlow\Services\DataStorageService`, run `dotnet ef database update` in order to create or update the database
+- on `.\DataFlow`, choose 
+  - `DataCollectionService`, 
+  - `DataCollectedFilteringService`, 
+  - `DataRawStorageService`, 
+  - `DataTransformationService`, 
+  - `DataStorageService`, 
+  - `FrontalService`, 
+  - `the YarpApiGateway` api gateway and 
+  - `AuthServiceJwt` 
+  as startup project
+
+For the front end project :
+- navigate to `.\DataFlow\FrontEnd\DataFlowClient`
+- run `npm install`
+- run `npm start`
+
 
 ```bash
-docker-compose up
-on DataStorageService => dotnet ef database update
-
 ```
