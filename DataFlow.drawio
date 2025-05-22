@@ -234,11 +234,14 @@
         <mxCell id="YnR-A7ndvUuwIAnJMYNE-22" value="" style="edgeStyle=entityRelationEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classicThin;endFill=1;startArrow=classic;startFill=1;shape=flexArrow;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="YnR-A7ndvUuwIAnJMYNE-19" target="YnR-A7ndvUuwIAnJMYNE-54" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Y7wL728pJiprdpXF2Zft-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.75;entryDx=0;entryDy=0;exitX=0;exitY=0.75;exitDx=0;exitDy=0;" edge="1" parent="1" source="YnR-A7ndvUuwIAnJMYNE-19" target="YnR-A7ndvUuwIAnJMYNE-11">
+        <mxCell id="Y7wL728pJiprdpXF2Zft-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.75;entryDx=0;entryDy=0;exitX=0;exitY=0.75;exitDx=0;exitDy=0;" parent="1" source="YnR-A7ndvUuwIAnJMYNE-19" target="YnR-A7ndvUuwIAnJMYNE-11" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="YnR-A7ndvUuwIAnJMYNE-19" value="FrontalService" style="whiteSpace=wrap;html=1;rounded=1;" parent="1" vertex="1">
           <mxGeometry x="850" y="-760" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="59ti1m_klktFsWlLGb2Z-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;curved=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="YnR-A7ndvUuwIAnJMYNE-21" target="59ti1m_klktFsWlLGb2Z-6">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="YnR-A7ndvUuwIAnJMYNE-21" value="Client" style="whiteSpace=wrap;html=1;rounded=1;" parent="1" vertex="1">
           <mxGeometry x="1430" y="-760" width="120" height="60" as="geometry" />
@@ -336,8 +339,25 @@
         <mxCell id="Wt6Os6kd6ZC61HBi3SfT-1" value="Faka data provider" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
           <mxGeometry x="-300" y="-690" width="60" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="Y7wL728pJiprdpXF2Zft-2" value="API" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+        <mxCell id="Y7wL728pJiprdpXF2Zft-2" value="API" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
           <mxGeometry x="720" y="-720" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="59ti1m_klktFsWlLGb2Z-1" value="" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/Docker.svg;" vertex="1" parent="1">
+          <mxGeometry x="-560" y="-1095.5" width="50" height="41" as="geometry" />
+        </mxCell>
+        <mxCell id="59ti1m_klktFsWlLGb2Z-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.6;entryY=0.167;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="59ti1m_klktFsWlLGb2Z-5" target="YnR-A7ndvUuwIAnJMYNE-59">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-390" y="-1067" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="59ti1m_klktFsWlLGb2Z-5" value="Zookeeper" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-500" y="-1100" width="80" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="59ti1m_klktFsWlLGb2Z-6" value="AuthService&lt;div&gt;Simple JWT&lt;/div&gt;" style="whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="-554" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="59ti1m_klktFsWlLGb2Z-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;curved=1;" edge="1" parent="1" source="YnR-A7ndvUuwIAnJMYNE-19" target="59ti1m_klktFsWlLGb2Z-6">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
