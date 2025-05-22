@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { FeedServiceService } from '../../services/feed-service.service';
-import { FeedMockedService } from '../../services/mocked/feed-mocked.service';
-import { ConfigurationService } from '../../configuration/configuration.service';
-import { NewsSentimentFeedResource } from '../../models/news-sentiment-feed.resource';
+import { FeedServiceService } from '../../../services/feed-service.service';
+import { FeedMockedService } from '../../../services/mocked/feed-mocked.service';
+import { ConfigurationService } from '../../../configuration/configuration.service';
+import { NewsSentimentFeedResource } from '../../../models/news-sentiment-feed.resource';
 import { CommonModule } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 

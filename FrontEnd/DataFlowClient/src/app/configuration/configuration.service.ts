@@ -14,8 +14,6 @@ export class ConfigurationService {
      return firstValueFrom(this.httpClient.get<AppConfiguration>("./assets/config.json"))
      .then(x => {this.appConfiguration = x});
   }
-
-
   
   public getConfiguration(): AppConfiguration {
     return this.appConfiguration;

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { FeedListComponent } from "./feed-list/feed-list/feed-list.component";
+import { FeedListComponent } from "./features/feed-list/feed-list/feed-list.component";
 
 @Component({
   selector: 'app-root',
