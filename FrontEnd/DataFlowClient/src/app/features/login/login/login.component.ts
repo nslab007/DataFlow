@@ -1,32 +1,59 @@
 import { Component } from '@angular/core';
 import { AuthenticationService } from '../../../services/authentication.service';
 import { switchMap, tap } from 'rxjs';
-import { FormsModule } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { Router } from '@angular/router';
-
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { CommonModule } from '@angular/common';
+import { MatInputModule } from '@angular/material/input';
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatCardModule,
+    MatFormFieldModule,
+    ReactiveFormsModule,
+    MatInputModule,
+  ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
 })
 export class LoginComponent {
-  protected user: string | undefined;
-  protected pwd: string | undefined;
+  protected loginForm: FormGroup;
+
   constructor(
     private authService: AuthenticationService,
-    private router: Router
-  ) {}
+    private router: Router,
+    private formBuilder: FormBuilder
+  ) {
+    this.loginForm = this.formBuilder.group({
+      user: ['', [Validators.required, Validators.minLength(3)]],
+      pwd: ['', [Validators.required]],
+    });
+  }
 
-  protected login(): void {
-    if (this.user && this.pwd)
-      this.authService
-        .login(this.user, this.pwd)
-        .pipe(tap((x) => console.log(x)))
-        .subscribe((response) => {
-          this.authService.saveToken(response.token);
-          this.router.navigate(['/feeds']);
-        });
+  protected onSubmit(): void {
+    if (this.loginForm.valid) {
+      const formValue = this.loginForm.value;
+      const user = formValue.user;
+      const pwd = formValue.pwd;
+      if (user && pwd)
+        this.authService
+          .login(user, pwd)
+          .pipe(tap((x) => console.log(x)))
+          .subscribe((response) => {
+            this.authService.saveToken(response.token);
+            this.router.navigate(['/feeds']);
+          });
+    }
   }
 }
