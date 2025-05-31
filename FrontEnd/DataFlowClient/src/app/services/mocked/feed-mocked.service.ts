@@ -15,7 +15,7 @@ export class FeedMockedService {
   }
 
   public getLatest(
-    count: number = 10
+    count: number = 20
   ): Observable<NewsSentimentFeedResource[]> {
     const latests = this.getAll().pipe(map((x) => x.slice(0, count)));
     return latests;

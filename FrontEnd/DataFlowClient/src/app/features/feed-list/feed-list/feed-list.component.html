@@ -38,15 +38,22 @@
 
             'gray': element.overallSentimentLabel == SentimentLabel.Neutral,
 
-            'light-green':
+            'green':
               element.overallSentimentLabel ==
               SentimentLabel['Somewhat-Bullish'],
 
-            'green': element.overallSentimentLabel == SentimentLabel.Bullish
+            'light-green': element.overallSentimentLabel == SentimentLabel.Bullish
           }"
         ></i>
         {{ element.overallSentimentLabel }}
       </span>
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="categoryWithinSource">
+    <th mat-header-cell *matHeaderCellDef>Category</th>
+    <td mat-cell *matCellDef="let element">
+      {{ element.categoryWithinSource }}
     </td>
   </ng-container>
 

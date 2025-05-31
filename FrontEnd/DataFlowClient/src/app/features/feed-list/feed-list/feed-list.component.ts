@@ -20,7 +20,7 @@ export class FeedListComponent implements OnInit {
     "title",
     "summary",
     "overallSentimentLabel",
-    "overallSentimentScore"
+    "overallSentimentScore", "categoryWithinSource"
   ];
   SentimentLabel = SentimentLabel;
 
