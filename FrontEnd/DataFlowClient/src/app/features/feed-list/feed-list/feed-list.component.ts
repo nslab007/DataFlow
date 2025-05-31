@@ -14,16 +14,20 @@ import { MatTableModule } from '@angular/material/table';
   styleUrl: './feed-list.component.scss',
 })
 export class FeedListComponent implements OnInit {
-
   feeds: NewsSentimentFeedResource[] = [];
-  displayedColumns: string[] = ['id', 'title', 'summary'];
+  displayedColumns: string[] = [
+    'id',
+    'title',
+    'summary',
+    'overallSentimentLabel',
+  ];
 
   constructor(
     private feedService: FeedServiceService,
     private mockedFeedService: FeedMockedService,
     private configurationService: ConfigurationService
   ) {}
-  
+
   ngOnInit(): void {
     const mockNeeded: boolean =
       this.configurationService.getConfiguration().useLocalMockData;
