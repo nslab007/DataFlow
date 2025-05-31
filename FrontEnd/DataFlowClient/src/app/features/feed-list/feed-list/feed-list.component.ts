@@ -5,7 +5,7 @@ import { ConfigurationService } from '../../../configuration/configuration.servi
 import { NewsSentimentFeedResource } from '../../../models/news-sentiment-feed.resource';
 import { CommonModule } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
-
+import { SentimentLabel } from '../../../models/news-sentiment/sentiment-label';
 @Component({
   selector: 'app-feed-list',
   standalone: true,
@@ -16,11 +16,13 @@ import { MatTableModule } from '@angular/material/table';
 export class FeedListComponent implements OnInit {
   feeds: NewsSentimentFeedResource[] = [];
   displayedColumns: string[] = [
-    'id',
-    'title',
-    'summary',
-    'overallSentimentLabel',
+    "id",
+    "title",
+    "summary",
+    "overallSentimentLabel",
+    "overallSentimentScore"
   ];
+  SentimentLabel = SentimentLabel;
 
   constructor(
     private feedService: FeedServiceService,
