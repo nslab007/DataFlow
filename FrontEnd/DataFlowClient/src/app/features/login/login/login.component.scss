@@ -8,6 +8,7 @@
 
 .form {
   display: flex;
+  justify-content: end;
   flex-direction: column;
 }
 
@@ -19,4 +20,16 @@
 
 .element-vertical-separator {
   padding-bottom: 20px;
+}
+
+.login-button-container {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.login-button {
+  margin-top: 20px;
+  width: fit-content;
+  height: 55px;
 }

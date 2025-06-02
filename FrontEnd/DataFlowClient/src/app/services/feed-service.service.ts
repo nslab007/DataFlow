@@ -34,7 +34,7 @@ export class FeedServiceService {
   }
 
   public getLatest(
-    count: number = 10
+    count: number = 50
   ): Observable<NewsSentimentFeedResource[]> {
     const feedUrl = new URL(
       this.feedApi,
