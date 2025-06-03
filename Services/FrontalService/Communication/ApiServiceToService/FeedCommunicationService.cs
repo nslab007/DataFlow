@@ -1,5 +1,5 @@
 ﻿using Models.Resources.AlphaVantage;
-namespace FrontalService.Communication
+namespace FrontalService.Communication.ApiServiceToService
 {
     public class FeedCommunicationService : IFeedCommunicationService
     {

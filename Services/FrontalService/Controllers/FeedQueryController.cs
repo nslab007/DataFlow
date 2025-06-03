@@ -1,4 +1,4 @@
-﻿using FrontalService.Communication;
+﻿using FrontalService.Communication.ApiServiceToService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Models.Resources.AlphaVantage;
@@ -10,10 +10,10 @@ namespace FrontalService.Controllers
     [Authorize]
     public class FeedQueryController : ControllerBase
     {
-        private readonly IFeedCommunicationService _communicationService;
-        public FeedQueryController(IFeedCommunicationService communicationService)
+        private readonly IFeedCommunicationService apiServiceToServiceDataStorageService;
+        public FeedQueryController(IFeedCommunicationService apiServiceToServiceDataStorageService)
         {
-            _communicationService = communicationService;
+            this.apiServiceToServiceDataStorageService = apiServiceToServiceDataStorageService;
         }
 
         [HttpGet("/{feedId}")]
@@ -23,7 +23,7 @@ namespace FrontalService.Controllers
             {
                 return BadRequest("Invalid feed ID.");
             }
-            var feed = await _communicationService.GetAsync(feedId, cancellationToken);
+            var feed = await apiServiceToServiceDataStorageService.GetAsync(feedId, cancellationToken);
             return Ok(feed);
         }
 
@@ -34,7 +34,7 @@ namespace FrontalService.Controllers
             {
                 count = 50;
             }
-            var feeds = await _communicationService.GetLastestAsync(count.Value, cancellationToken);
+            var feeds = await apiServiceToServiceDataStorageService.GetLastestAsync(count.Value, cancellationToken);
             if (feeds == null || feeds.Count == 0)
             {
                 return NotFound("No feeds found.");
@@ -45,7 +45,7 @@ namespace FrontalService.Controllers
         [HttpGet("/all")]
         public async Task<ActionResult<List<NewsSentimentFeedResource>>> GetAllAsync(CancellationToken cancellationToken)
         {
-            var feeds = await _communicationService.GetAllAsync(cancellationToken);
+            var feeds = await apiServiceToServiceDataStorageService.GetAllAsync(cancellationToken);
             if (feeds == null || feeds.Count == 0)
             {
                 return NotFound("No feeds found.");

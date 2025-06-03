@@ -1,20 +1,21 @@
 ﻿using DataCollectionService.Models.Vantage;
 using DataStorageService.Entities.Vantage;
+using DataStorageService.Mappers;
 using DataStorageService.Services;
 using Kafka.Consumer.Handler;
 using Kafka.Producer;
 using Models;
+using Models.Resources.AlphaVantage;
 
 namespace DataStorageService.MessageHandlers
 {
     public class AlphaVantageNewsSentimentProcessedMessageHandler : IMessageHandler<RawDataEnveloppe<AlphaVantageNewSentimentResult>>
     {
         private readonly IServiceScopeFactory _serviceScopeFactory;
-        private readonly IKafkaProducerService<List<Feed>> _kafkaProducerService;
-
+        private readonly IKafkaProducerService<List<NewsSentimentFeedResource>> _kafkaProducerService;
         public AlphaVantageNewsSentimentProcessedMessageHandler(
             IServiceScopeFactory serviceScopeFactory,
-            IKafkaProducerService<List<Feed>> kafkaProducerService)
+            IKafkaProducerService<List<NewsSentimentFeedResource>> kafkaProducerService)
         {
             _serviceScopeFactory = serviceScopeFactory;
             _kafkaProducerService = kafkaProducerService;
@@ -52,6 +53,7 @@ namespace DataStorageService.MessageHandlers
                 }).ToList()
             };
 
+            /* ServiceScopeFactory is required as this handler is a singleton and a Scoped service is called */
             using var scope = _serviceScopeFactory.CreateScope();
             var persistenceRepository = scope.ServiceProvider.GetRequiredService<INewSentimentPersitenceRepository> ();
 

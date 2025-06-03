@@ -1,11 +1,13 @@
 ﻿using AuthClasses;
 using DataCollectionService.Models.Vantage;
-using FrontalService.Communication;
+using FrontalService.Communication.ApiServiceToService;
+using FrontalService.Communication.SignalR;
 using FrontalService.MessageHandlers.AlphaVantage;
 using FrontalService.Settings;
 using Kafka.Producer;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using Models.Resources.AlphaVantage;
 using System.Text;
 using System.Text.Unicode;
 
@@ -15,7 +17,7 @@ namespace FrontalService
     {
         public static void AddFrontalService(this IServiceCollection services, IConfiguration configuration)
         {
-            services.AddKafkaConsumer<List<Feed>, NewsSentimentTrustedFeedsMessageHandler>(configuration);
+            services.AddKafkaConsumer<List<NewsSentimentFeedResource>, NewsSentimentTrustedFeedsMessageHandler>(configuration);
 
             services.Configure<DataProviderSettings>(configuration.GetSection(DataProviderSettings.DataProvider));
             services.AddHttpClient<IFeedCommunicationService, FeedCommunicationService>((provider, client) =>
