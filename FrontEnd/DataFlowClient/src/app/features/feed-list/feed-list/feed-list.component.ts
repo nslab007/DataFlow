@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FeedServiceService } from '../../../services/feed-service.service';
 import { FeedMockedService } from '../../../services/mocked/feed-mocked.service';
 import { ConfigurationService } from '../../../configuration/configuration.service';
@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 import { SentimentLabel } from '../../../models/news-sentiment/sentiment-label';
 import { ClientNotificationService } from '../../../services/client-notification.service';
+import { Subject, takeUntil } from 'rxjs';
 @Component({
   selector: 'app-feed-list',
   standalone: true,
@@ -14,16 +15,19 @@ import { ClientNotificationService } from '../../../services/client-notification
   templateUrl: './feed-list.component.html',
   styleUrl: './feed-list.component.scss',
 })
-export class FeedListComponent implements OnInit {
+export class FeedListComponent implements OnInit, OnDestroy {
   feeds: NewsSentimentFeedResource[] = [];
   displayedColumns: string[] = [
-    "id",
-    "title",
-    "summary",
-    "overallSentimentLabel",
-    "overallSentimentScore", "categoryWithinSource"
+    'id',
+    'title',
+    'summary',
+    'overallSentimentLabel',
+    'overallSentimentScore',
+    'categoryWithinSource',
   ];
   SentimentLabel = SentimentLabel;
+
+  private destroyed$ = new Subject<void>();
 
   constructor(
     private feedService: FeedServiceService,
@@ -31,6 +35,10 @@ export class FeedListComponent implements OnInit {
     private configurationService: ConfigurationService,
     private clientNotificationService: ClientNotificationService
   ) {}
+  ngOnDestroy(): void {
+    this.destroyed$.next();
+    this.destroyed$.complete();
+  }
 
   ngOnInit(): void {
     const mockNeeded: boolean =
@@ -48,8 +56,11 @@ export class FeedListComponent implements OnInit {
     }
     this.clientNotificationService.startConnection();
     this.clientNotificationService.listenToMessage();
-    this.clientNotificationService.getFeedListener().subscribe(x => {
-      this.feeds = [x, ...this.feeds]
-    });
+    this.clientNotificationService
+      .getFeedListener()
+      .pipe(takeUntil(this.destroyed$))
+      .subscribe((x) => {
+        this.feeds = [x, ...this.feeds];
+      });
   }
 }
