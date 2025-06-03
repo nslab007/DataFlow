@@ -1,4 +1,5 @@
 ﻿using DataCollectionService.Configurations.AlphaVantage;
+using DataCollectionService.Models.Vantage;
 using DataCollectionService.Services.Operations.Bases;
 using Kafka.Producer;
 using Microsoft.Extensions.Options;
@@ -10,12 +11,12 @@ namespace DataCollectionService.Services.Workers.FakeWorker
     {
         private readonly IOptions<AlphaVantageOptions> options;
         private readonly IKafkaProducerService<string> kafkaProducerService;
-        private readonly IDataCollectorService<string> dataCollectorService;
+        private readonly IDataCollectorService<AlphaVantageNewSentimentResult> dataCollectorService;
 
         public FakeWorkerService(
             IOptions<AlphaVantageOptions> options,
             IKafkaProducerService<string> kafkaProducerService,
-            IDataCollectorService<string> dataCollectorService)
+            IDataCollectorService<AlphaVantageNewSentimentResult> dataCollectorService)
         {
             this.options = options;
             this.kafkaProducerService = kafkaProducerService;
@@ -44,7 +45,7 @@ namespace DataCollectionService.Services.Workers.FakeWorker
                 }
                 finally
                 {
-                    await Task.Delay(TimeSpan.FromSeconds(options.Value.RefreshRate), stoppingToken);
+                    await Task.Delay(TimeSpan.FromSeconds(options.Value.RefreshRate / 10), stoppingToken);
                 }
             }
         }       
