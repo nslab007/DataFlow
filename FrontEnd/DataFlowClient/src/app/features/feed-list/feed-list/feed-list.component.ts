@@ -6,6 +6,7 @@ import { NewsSentimentFeedResource } from '../../../models/news-sentiment-feed.r
 import { CommonModule } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 import { SentimentLabel } from '../../../models/news-sentiment/sentiment-label';
+import { ClientNotificationService } from '../../../services/client-notification.service';
 @Component({
   selector: 'app-feed-list',
   standalone: true,
@@ -27,7 +28,8 @@ export class FeedListComponent implements OnInit {
   constructor(
     private feedService: FeedServiceService,
     private mockedFeedService: FeedMockedService,
-    private configurationService: ConfigurationService
+    private configurationService: ConfigurationService,
+    private clientNotificationService: ClientNotificationService
   ) {}
 
   ngOnInit(): void {
@@ -44,5 +46,10 @@ export class FeedListComponent implements OnInit {
         this.feeds = x;
       });
     }
+    this.clientNotificationService.startConnection();
+    this.clientNotificationService.listenToMessage();
+    this.clientNotificationService.getFeedListener().subscribe(x => {
+      this.feeds = [x, ...this.feeds]
+    });
   }
 }
