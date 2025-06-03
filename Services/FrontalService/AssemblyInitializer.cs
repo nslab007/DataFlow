@@ -26,10 +26,16 @@ namespace FrontalService
                 var baseAddress = new Uri(new Uri(settingsOptions.Value.Server), settingsOptions.Value.FeedApiUrl);
                 client.BaseAddress = baseAddress;
             });
+
+            services.AddSignalR();
+
+            services.AddScoped<
+                IClientNotificationService<NewsSentimentFeedResource>, 
+                ClientNotificationService<NewsFeedsHub, NewsSentimentFeedResource>>();
         }
 
         public static void ConfigureCors(this IServiceCollection services, IConfiguration configuration, bool developpmentMode)
-        {            
+        {
             if (developpmentMode)
             {
                 services.AddCors(options =>
@@ -39,7 +45,8 @@ namespace FrontalService
                         builder
                         .WithOrigins("http://localhost:4200", "http://localhost:5217")
                         .AllowAnyHeader()
-                        .AllowAnyMethod();
+                        .AllowAnyMethod()
+                        .AllowCredentials();
                     });
                 });
             }
@@ -59,7 +66,7 @@ namespace FrontalService
                     ValidIssuer = conf["Issuer"],
                     ValidAudience = conf["Audience"],
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(conf["SecretKey"]))
-                };                
+                };
             });
 
             services.AddAuthorization();

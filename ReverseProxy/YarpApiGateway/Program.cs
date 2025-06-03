@@ -41,6 +41,8 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+app.UseWebSockets();
+
 // Enable the proxy
 app.MapReverseProxy();
 

@@ -60,7 +60,16 @@ namespace DataStorageService.MessageHandlers
             await persistenceRepository.CreateAsync(entity, cancellationToken);
             Console.WriteLine($"[DATA STORAGE] stored {message.Data.Feeds.Count}");
 
-            await _kafkaProducerService.SendAsync(message.Data.Feeds, cancellationToken);
+            /* map to resources then publish */
+            var entityToResourceMapper = scope.ServiceProvider.GetRequiredService<IEntityResourceMapper<FeedEntity, NewsSentimentFeedResource>>();
+            var feedResources = entity.Feeds?.Select(x => entityToResourceMapper.MapToResource(x)).ToList() ?? [];
+            if (feedResources.Count == 0)
+            {
+                Console.WriteLine($"[DATA STORAGE] No feeds to send after mapping. Skipping Kafka publish.");
+                return;
+            }
+
+            await _kafkaProducerService.SendAsync(feedResources, cancellationToken);
             Console.WriteLine($"[DATA STORAGE] sent {message.Data.Feeds.Count}");
         }
     }

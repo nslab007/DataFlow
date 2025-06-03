@@ -1,4 +1,5 @@
 using FrontalService;
+using FrontalService.Communication.SignalR;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,5 +40,7 @@ if (app.Environment.IsDevelopment())
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapHub<NewsFeedsHub>("/news-feeds-hub");
 
 app.Run();
