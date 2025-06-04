@@ -3,4 +3,6 @@ export interface AppConfiguration {
     useAsServeless: boolean;
     disableAuthentication: boolean;
     authentificationApi: string;
+    notificationHubUrl: string;
+    newsFeedMethod: string,
 }

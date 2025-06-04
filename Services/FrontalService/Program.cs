@@ -41,6 +41,6 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-app.MapHub<NewsFeedsHub>("/news-feeds-hub");
+app.MapHub<NotificationHub>("/notification-hub");
 
 app.Run();

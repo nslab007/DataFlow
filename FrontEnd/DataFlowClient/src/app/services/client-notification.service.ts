@@ -19,7 +19,7 @@ export class ClientNotificationService {
     }
 
     this.hub = new signalr.HubConnectionBuilder()
-      .withUrl('https://localhost:7201/news-feeds-hub')
+      .withUrl(this.configService.getConfiguration().notificationHubUrl)
       .build();
 
     this.hub
@@ -43,7 +43,7 @@ export class ClientNotificationService {
     }
 
     this.hub.on(
-      'ReceiveNewsFeedUpdate',
+      this.configService.getConfiguration().newsFeedMethod,
       (newFeed: NewsSentimentFeedResource) => {
         console.log('New message = ', newFeed);
         this.receivedNewFeed(newFeed);

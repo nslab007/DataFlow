@@ -31,7 +31,7 @@ namespace FrontalService
 
             services.AddScoped<
                 IClientNotificationService<NewsSentimentFeedResource>, 
-                ClientNotificationService<NewsFeedsHub, NewsSentimentFeedResource>>();
+                ClientNotificationService<NotificationHub, NewsSentimentFeedResource>>();
         }
 
         public static void ConfigureCors(this IServiceCollection services, IConfiguration configuration, bool developpmentMode)

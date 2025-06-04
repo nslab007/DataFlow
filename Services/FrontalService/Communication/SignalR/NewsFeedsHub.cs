@@ -3,7 +3,7 @@ using Models.Resources.AlphaVantage;
 
 namespace FrontalService.Communication.SignalR
 {
-    public class NewsFeedsHub : Hub
+    public class NotificationHub : Hub
     {
         public async Task SendNewsFeedUpdate(NewsSentimentFeedResource newFeed)
         {
