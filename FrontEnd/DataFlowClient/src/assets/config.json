@@ -1,7 +1,7 @@
 {
   "apiUrl": "http://localhost:5217/",
-  "useAsServeless": true,
-  "disableAuthentication": true,
+  "useAsServeless": false,
+  "disableAuthentication": false,
   "authentificationApi": "https://localhost:7032/api/Auth",
   "notificationHubUrl": "https://localhost:7201/notification-hub",
   "newsFeedMethod": "ReceiveNewsFeedUpdate"
