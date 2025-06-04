@@ -1,5 +1,6 @@
 export interface AppConfiguration {
     apiUrl: string;
-    useLocalMockData: boolean;
+    useAsServeless: boolean;
+    disableAuthentication: boolean;
     authentificationApi: string;
 }

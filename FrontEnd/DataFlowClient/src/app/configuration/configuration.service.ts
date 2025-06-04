@@ -1,10 +1,10 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpBackend, HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { AppConfiguration } from './app-configuration';
 import { firstValueFrom } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ConfigurationService {
   private appConfiguration!: AppConfiguration;
@@ -24,12 +24,20 @@ export class ConfigurationService {
     );
     this.appConfiguration = xConfig;
   }
-  
+
   public getConfiguration(): AppConfiguration {
     return this.appConfiguration;
   }
 
   public getKey<T extends keyof AppConfiguration>(key: T): AppConfiguration[T] {
     return this.appConfiguration[key];
+  }
+
+  public get useAsServerless(): boolean {
+    return this.getConfiguration().useAsServeless;
+  }
+
+  public get disableAuthentication(): boolean {
+    return this.getConfiguration().disableAuthentication;
   }
 }

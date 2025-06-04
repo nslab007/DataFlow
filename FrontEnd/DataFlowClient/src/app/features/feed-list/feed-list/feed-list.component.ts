@@ -7,7 +7,7 @@ import { CommonModule } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 import { SentimentLabel } from '../../../models/news-sentiment/sentiment-label';
 import { ClientNotificationService } from '../../../services/client-notification.service';
-import { Subject, takeUntil } from 'rxjs';
+import { Subject, takeUntil, tap } from 'rxjs';
 @Component({
   selector: 'app-feed-list',
   standalone: true,
@@ -35,29 +35,31 @@ export class FeedListComponent implements OnInit, OnDestroy {
     private configurationService: ConfigurationService,
     private clientNotificationService: ClientNotificationService
   ) {}
+
   ngOnDestroy(): void {
     this.destroyed$.next();
     this.destroyed$.complete();
   }
 
   ngOnInit(): void {
-    const mockNeeded: boolean =
-      this.configurationService.getConfiguration().useLocalMockData;
-    if (mockNeeded) {
-      this.mockedFeedService.getLatest().subscribe((x) => {
+    this.initData();
+    this.subscribeToNotifications();
+  }
+
+  private initData(): void {
+    this.feedService
+      .getLatest()
+      .pipe(tap((x) => console.log('got items : ', x)))
+      .subscribe((x) => {
         this.feeds = x;
-        console.log('mock', this.feeds);
       });
-    } else {
-      this.feedService.getLatest().subscribe((x) => {
-        console.log('real data', x);
-        this.feeds = x;
-      });
-    }
+  }
+
+  private subscribeToNotifications(): void {
     this.clientNotificationService.startConnection();
     this.clientNotificationService.listenToMessage();
     this.clientNotificationService
-      .getFeedListener()
+      .onNewFeedReceived()
       .pipe(takeUntil(this.destroyed$))
       .subscribe((x) => {
         this.feeds = [x, ...this.feeds];

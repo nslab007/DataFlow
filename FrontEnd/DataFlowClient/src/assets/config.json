@@ -1,5 +1,6 @@
 {
   "apiUrl": "http://localhost:5217/",
-  "useLocalMockData": false,
+  "useAsServeless": false,
+  "disableAuthentication": false,
   "authentificationApi": "https://localhost:7032/api/Auth"
 }
