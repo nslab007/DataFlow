@@ -8,11 +8,21 @@ import { firstValueFrom } from 'rxjs';
 })
 export class ConfigurationService {
   private appConfiguration!: AppConfiguration;
-  constructor(private httpClient: HttpClient) { }
+  constructor(private handler: HttpBackend) {}
 
-  public loadConfiguration(): Promise<void> {
-     return firstValueFrom(this.httpClient.get<AppConfiguration>("./assets/config.json"))
-     .then(x => {this.appConfiguration = x});
+  public async loadConfiguration(): Promise<void> {
+    /*
+        If we use here an normally injected HttpClient, 
+          the Http interceptor will catch the request and try to inject the ConfigurationService
+          before it's initialization => It will throw a null exception
+
+        The solution => Using this HttpBackend, the interceptor will not catch the request.
+     */
+    const httpClient = new HttpClient(this.handler);
+    const xConfig = await firstValueFrom(
+      httpClient.get<AppConfiguration>('./assets/config.json')
+    );
+    this.appConfiguration = xConfig;
   }
   
   public getConfiguration(): AppConfiguration {

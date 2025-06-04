@@ -21,6 +21,5 @@ export const appConfig: ApplicationConfig = {
       multi: true,
     },
     provideHttpClient(withInterceptors([jwtInterceptor])), // declare here the usage of jwtInterceptor
-
   ],
 };
