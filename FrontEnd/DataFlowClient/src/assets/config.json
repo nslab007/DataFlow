@@ -4,5 +4,9 @@
   "disableAuthentication": false,
   "authenticationApi": "https://localhost:7032/api/Auth",
   "notificationHubUrl": "http://localhost:5217/notification-hub",
-  "newsFeedMethod": "ReceiveNewsFeedUpdate"
+  "newsFeedMethod": "ReceiveNewsFeedUpdate",
+
+  "Placeholder_For_Comments": {
+    "http://localhost:5217/": "localhost:5217 is the YARP Gateway"
+  }
 }
