@@ -5,6 +5,7 @@ using FrontalService.Communication.SignalR;
 using FrontalService.MessageHandlers.AlphaVantage;
 using FrontalService.Settings;
 using Kafka.Producer;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Models.Resources.AlphaVantage;
@@ -30,7 +31,7 @@ namespace FrontalService
             services.AddSignalR();
 
             services.AddScoped<
-                IClientNotificationService<NewsSentimentFeedResource>, 
+                IClientNotificationService<NewsSentimentFeedResource>,
                 ClientNotificationService<NotificationHub, NewsSentimentFeedResource>>();
         }
 
@@ -56,20 +57,51 @@ namespace FrontalService
         {
             services.Configure<AuthOptions>(configuration.GetSection(AuthOptions.Authentication));
             var conf = configuration.GetSection(AuthOptions.Authentication);
-            services.AddAuthentication("Bearer").AddJwtBearer("Bearer", options =>
+            var secretKey = conf.GetSection("SecretKey")?.Value;
+            if (string.IsNullOrEmpty(secretKey))
             {
-                options.TokenValidationParameters = new TokenValidationParameters
+                throw new ArgumentException("SecretKey is not configured in the authentication settings.");
+            }
+
+            services
+                .AddAuthentication("Bearer")
+                .AddJwtBearer("Bearer", options =>
                 {
-                    ValidateIssuer = true,
-                    ValidateAudience = true,
-                    ValidateIssuerSigningKey = true,
-                    ValidIssuer = conf["Issuer"],
-                    ValidAudience = conf["Audience"],
-                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(conf["SecretKey"]))
-                };
-            });
+                    options.TokenValidationParameters = new TokenValidationParameters
+                    {
+                        ValidateIssuer = true,
+                        ValidateAudience = true,
+                        ValidateIssuerSigningKey = true,
+                        ValidIssuer = conf["Issuer"],
+                        ValidAudience = conf["Audience"],
+                        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey))
+                    };
+                    ConfigureHttpContextQueryTokenInterception(options);
+                });
 
             services.AddAuthorization();
+        }
+
+        private static void ConfigureHttpContextQueryTokenInterception(JwtBearerOptions options)
+        {
+            /* 
+            * For SignalR security, the access_token is passend from query, 
+            * then we have to inject it back in the context 
+            */
+            options.Events = new JwtBearerEvents
+            {
+                OnMessageReceived = context =>
+                {
+                    var accessToken = context.Request.Query["access_token"];
+                    var path = context.HttpContext.Request.Path;
+                    if (!string.IsNullOrWhiteSpace(accessToken) && path.StartsWithSegments("/notification-hub"))
+                    {
+                        context.Token = accessToken;
+                    }
+
+                    return Task.CompletedTask;
+                }
+            };
         }
     }
 }

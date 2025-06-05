@@ -41,6 +41,8 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-app.MapHub<NotificationHub>("/notification-hub");
+app
+    .MapHub<NotificationHub>("/notification-hub")
+    .RequireAuthorization();
 
 app.Run();
