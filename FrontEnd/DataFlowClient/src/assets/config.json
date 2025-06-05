@@ -1,8 +1,8 @@
 {
-  "apiUrl": "http://localhost:5217/", // this is through YARP
+  "apiUrl": "http://localhost:5217/",
   "useAsServeless": false,
   "disableAuthentication": false,
   "authenticationApi": "https://localhost:7032/api/Auth",
-  "notificationHubUrl": "https://localhost:7201/notification-hub",
+  "notificationHubUrl": "http://localhost:5217/notification-hub",
   "newsFeedMethod": "ReceiveNewsFeedUpdate"
 }

@@ -8,12 +8,7 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
   const authenticationService = inject(AuthenticationService);
   const configService = inject(ConfigurationService);
   const router = inject(Router);
-
-  console.log(
-    'Interceptor config : ',
-    configService,
-    (configService as any).instanceId
-  );
+  
   /* If authentication isn't required, then allow the user to passs the request */
   if (configService.disableAuthentication) {
     return next(req);

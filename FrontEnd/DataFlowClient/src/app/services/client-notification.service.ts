@@ -3,13 +3,17 @@ import * as signalr from '@microsoft/signalr';
 import { NewsSentimentFeedResource } from '../models/news-sentiment-feed.resource';
 import { Subject } from 'rxjs';
 import { ConfigurationService } from '../configuration/configuration.service';
+import { AuthenticationService } from './authentication.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ClientNotificationService {
   private hub?: signalr.HubConnection;
-  constructor(private configService: ConfigurationService) {}
+  constructor(
+    private configService: ConfigurationService,
+    private authService: AuthenticationService
+  ) {}
 
   public startConnection(): void {
     /* If there is no API, there's no need to connect to the hub */
@@ -17,9 +21,18 @@ export class ClientNotificationService {
       console.log('Serverless mode, skip hub connection');
       return;
     }
-
+    // const tokenJwt = this.authService.getToken();
     this.hub = new signalr.HubConnectionBuilder()
-      .withUrl(this.configService.getConfiguration().notificationHubUrl)
+      .withUrl(this.configService.getConfiguration().notificationHubUrl, {
+        accessTokenFactory: () => {
+          const accessToken = this.authService.getToken() ?? '';
+          if (!accessToken || accessToken.trim() == '') {
+            console.log('Invalid access token used for the hub connexion.');
+          }
+          return accessToken;
+        },
+      })
+      .withAutomaticReconnect()
       .build();
 
     this.hub
