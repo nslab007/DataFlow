@@ -13,7 +13,7 @@ export class AuthenticationService {
   ) {}
   public login(login: string, password: string): Observable<{ token: string }> {
     const loginEndpoint = `${
-      this.configurationService.getConfiguration().authentificationApi
+      this.configurationService.getConfiguration().authenticationApi
     }/login`;
     return this.httpClient.post<{ token: string }>(loginEndpoint, {
       email: login,
