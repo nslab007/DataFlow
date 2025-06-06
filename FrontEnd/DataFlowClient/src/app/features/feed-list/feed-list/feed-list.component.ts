@@ -1,22 +1,22 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FeedServiceService } from '../../../services/feed-service.service';
-import { FeedMockedService } from '../../../services/mocked/feed-mocked.service';
-import { ConfigurationService } from '../../../configuration/configuration.service';
 import { NewsSentimentFeedResource } from '../../../models/news-sentiment-feed.resource';
 import { CommonModule } from '@angular/common';
-import { MatTableModule } from '@angular/material/table';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { SentimentLabel } from '../../../models/news-sentiment/sentiment-label';
 import { ClientNotificationService } from '../../../services/client-notification.service';
 import { Subject, takeUntil, tap } from 'rxjs';
+import { MatSort, MatSortModule } from '@angular/material/sort';
 @Component({
   selector: 'app-feed-list',
   standalone: true,
-  imports: [CommonModule, MatTableModule],
+  imports: [CommonModule, MatTableModule, MatSortModule],
   templateUrl: './feed-list.component.html',
   styleUrl: './feed-list.component.scss',
 })
 export class FeedListComponent implements OnInit, OnDestroy {
-  feeds: NewsSentimentFeedResource[] = [];
+  feedsDataSource: MatTableDataSource<NewsSentimentFeedResource> =
+    new MatTableDataSource<NewsSentimentFeedResource>([]);
   displayedColumns: string[] = [
     'id',
     'title',
@@ -31,19 +31,16 @@ export class FeedListComponent implements OnInit, OnDestroy {
 
   constructor(
     private feedService: FeedServiceService,
-    private mockedFeedService: FeedMockedService,
-    private configurationService: ConfigurationService,
     private clientNotificationService: ClientNotificationService
   ) {}
-
-  ngOnDestroy(): void {
-    this.destroyed$.next();
-    this.destroyed$.complete();
-  }
-
   ngOnInit(): void {
     this.initData();
     this.subscribeToNotifications();
+  }
+
+  @ViewChild(MatSort) sort!: MatSort;
+  ngAfterViewInit() {
+    this.feedsDataSource.sort = this.sort;
   }
 
   private initData(): void {
@@ -51,7 +48,7 @@ export class FeedListComponent implements OnInit, OnDestroy {
       .getLatest()
       .pipe(tap((x) => console.log('got items : ', x)))
       .subscribe((x) => {
-        this.feeds = x;
+        this.feedsDataSource.data = x;
       });
   }
 
@@ -62,7 +59,12 @@ export class FeedListComponent implements OnInit, OnDestroy {
       .onNewFeedReceived()
       .pipe(takeUntil(this.destroyed$))
       .subscribe((x) => {
-        this.feeds = [x, ...this.feeds];
+        this.feedsDataSource.data = [x, ...this.feedsDataSource.data];
       });
+  }
+
+  ngOnDestroy(): void {
+    this.destroyed$.next();
+    this.destroyed$.complete();
   }
 }
