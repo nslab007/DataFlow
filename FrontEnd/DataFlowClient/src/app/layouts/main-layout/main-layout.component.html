@@ -1,6 +1,30 @@
 <div class="overall-container">
   <mat-toolbar class="toolbar" color="primary">
-    <!-- <div style="background-color: aquamarine">TOP BAR HOLDER</div> -->
+    <div class="branding">Dataflow</div>
+    <nav class="nav-link">
+      <a
+        mat-button
+        routerLink="/dashboard"
+        routerLinkActive="router-link-active"
+        >Dashboard</a
+      >
+      <a
+        mat-button
+        routerLink="/feeds"
+        routerLinkActive="router-link-active"
+        title="Feeds"
+        >News explorer</a
+      >
+      <a mat-button routerLink="/feeds" routerLinkActive="router-link-active"
+        >Sentiment</a
+      >
+      <a mat-button routerLink="/feeds" routerLinkActive="router-link-active"
+        >Market</a
+      >
+      <a mat-button routerLink="/feeds" routerLinkActive="router-link-active"
+        >Logs</a
+      >
+    </nav>
   </mat-toolbar>
 
   <div class="main-container">
