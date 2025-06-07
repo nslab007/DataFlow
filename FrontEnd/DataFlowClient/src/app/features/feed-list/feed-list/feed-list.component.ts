@@ -19,11 +19,11 @@ export class FeedListComponent implements OnInit, OnDestroy {
     new MatTableDataSource<NewsSentimentFeedResource>([]);
   displayedColumns: string[] = [
     'id',
-    'title',
-    'summary',
     'overallSentimentLabel',
     'overallSentimentScore',
     'categoryWithinSource',
+    'title',
+    'summary',
   ];
   SentimentLabel = SentimentLabel;
 
@@ -40,6 +40,7 @@ export class FeedListComponent implements OnInit, OnDestroy {
 
   @ViewChild(MatSort) sort!: MatSort;
   ngAfterViewInit() {
+    this.sort.sort({id: "id", start: "desc", disableClear: false});
     this.feedsDataSource.sort = this.sort;
   }
 
