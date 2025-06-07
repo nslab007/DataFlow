@@ -45,14 +45,18 @@
         <div class="max-content-container-size">Sentiment score</div>
       </th>
       <td mat-cell *matCellDef="let element">
-        {{ element.overallSentimentScore }}
+        <div class="center-content">
+          <span> {{ element.overallSentimentScore }}</span>
+        </div>
       </td>
     </ng-container>
 
     <ng-container matColumnDef="categoryWithinSource">
       <th mat-header-cell *matHeaderCellDef mat-sort-header>Category</th>
       <td mat-cell *matCellDef="let element">
-        {{ element.categoryWithinSource }}
+        <div class="center-content">
+          <span> {{ element.categoryWithinSource }} </span>
+        </div>
       </td>
     </ng-container>
 
