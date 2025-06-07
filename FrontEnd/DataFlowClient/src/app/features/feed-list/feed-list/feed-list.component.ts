@@ -40,7 +40,6 @@ export class FeedListComponent implements OnInit, OnDestroy {
 
   @ViewChild(MatSort) sort!: MatSort;
   ngAfterViewInit() {
-    this.sort.sort({id: "id", start: "desc", disableClear: false});
     this.feedsDataSource.sort = this.sort;
   }
 
