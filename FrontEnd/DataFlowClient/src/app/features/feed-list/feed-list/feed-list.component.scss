@@ -36,3 +36,9 @@
   justify-content: center;
   display: flex;
 }
+
+.mat-mdc-header-row {
+  width: 100%;
+  background-color: var(--clr-primary-200);
+  font: bold;
+}

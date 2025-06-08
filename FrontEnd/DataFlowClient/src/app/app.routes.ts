@@ -4,15 +4,16 @@ import { authGuard } from './guard/auth.guard';
 import { LoginComponent } from './features/login/login/login.component';
 import { MainLayoutComponent } from './layouts/main-layout/main-layout.component';
 import { SecondaryLayoutComponent } from './layouts/secondary-layout/secondary-layout.component';
+import { DashboardComponent } from './features/dashboard/dashboard.component';
 export const routes: Routes = [
-  
   // MainLayoutComponent is containing the topbar
   {
     path: '',
     component: MainLayoutComponent,
     children: [
-      { path: '', redirectTo: 'feeds', pathMatch: 'full' },
+      { path: 'dashboard', component: DashboardComponent },
       { path: 'feeds', component: FeedListComponent },
+      { path: '', redirectTo: 'feeds', pathMatch: 'full' },
     ],
     canActivate: [authGuard],
   },
