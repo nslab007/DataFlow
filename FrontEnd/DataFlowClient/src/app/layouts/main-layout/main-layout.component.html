@@ -1,6 +1,6 @@
 <div class="overall-container">
   <mat-toolbar class="toolbar" color="primary">
-    <div class="branding">Dataflow</div>
+    <div class="branding" routerLink="/dashboard">Dataflow</div>
     <nav class="nav-link">
       <a
         mat-button
@@ -15,13 +15,13 @@
         title="Feeds"
         >News explorer</a
       >
-      <a mat-button routerLink="/feeds" routerLinkActive="router-link-active"
+      <a mat-button routerLink="/sentiments" routerLinkActive="router-link-active"
         >Sentiment</a
       >
-      <a mat-button routerLink="/feeds" routerLinkActive="router-link-active"
-        >Market</a
+      <a mat-button routerLink="/market" routerLinkActive="router-link-active"
+        >Market</a 
       >
-      <a mat-button routerLink="/feeds" routerLinkActive="router-link-active"
+      <a mat-button routerLink="/logs" routerLinkActive="router-link-active"
         >Logs</a
       >
     </nav>

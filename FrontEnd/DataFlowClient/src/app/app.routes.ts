@@ -5,6 +5,9 @@ import { LoginComponent } from './features/login/login/login.component';
 import { MainLayoutComponent } from './layouts/main-layout/main-layout.component';
 import { SecondaryLayoutComponent } from './layouts/secondary-layout/secondary-layout.component';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
+import { SentimentsComponent } from './features/sentiments/sentiments.component';
+import { MarketComponent } from './features/market/market.component';
+import { LogsComponent } from './features/logs/logs.component';
 export const routes: Routes = [
   // MainLayoutComponent is containing the topbar
   {
@@ -13,7 +16,10 @@ export const routes: Routes = [
     children: [
       { path: 'dashboard', component: DashboardComponent },
       { path: 'feeds', component: FeedListComponent },
-      { path: '', redirectTo: 'feeds', pathMatch: 'full' },
+      { path: 'sentiments', component: SentimentsComponent },
+      { path: 'market', component: MarketComponent },
+      { path: 'logs', component: LogsComponent },
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
     ],
     canActivate: [authGuard],
   },
