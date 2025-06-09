@@ -7,7 +7,7 @@ import { SecondaryLayoutComponent } from './layouts/secondary-layout/secondary-l
 import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { SentimentsComponent } from './features/sentiments/sentiments.component';
 import { MarketComponent } from './features/market/market.component';
-import { LogsComponent } from './features/logs/logs.component';
+import { LogScreenComponent } from './features/log-screen/log-screen.component';
 export const routes: Routes = [
   // MainLayoutComponent is containing the topbar
   {
@@ -18,7 +18,7 @@ export const routes: Routes = [
       { path: 'feeds', component: FeedListComponent },
       { path: 'sentiments', component: SentimentsComponent },
       { path: 'market', component: MarketComponent },
-      { path: 'logs', component: LogsComponent },
+      { path: 'logs', component: LogScreenComponent },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
     ],
     canActivate: [authGuard],
