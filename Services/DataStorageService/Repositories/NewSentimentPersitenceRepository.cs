@@ -58,7 +58,7 @@ namespace DataStorageService.Services
             using var dbContext = _dbContextFactory.CreateDbContext();
             var feeds = await dbContext
                 .Feeds
-                .OrderBy(x => x.Id)
+                .OrderByDescending(x => x.Id)
                 .Take(count)
                 .ToListAsync(cancellationToken);
             return feeds;
