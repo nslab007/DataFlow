@@ -67,7 +67,7 @@ $custom-secondary: (
 );
 
 $primary: mat.define-palette($custom-primary, 800); // Utilise votre --clr-primary (800)
-$accent: mat.define-palette($custom-secondary, 500);  // Utilise votre --clr-secondary (500)
+$accent: mat.define-palette($custom-primary, 500);  // Utilise votre --clr-secondary (500)
 $warn: mat.define-palette(mat.$red-palette);
 
 $theme: mat.define-light-theme((

@@ -12,8 +12,21 @@
 .branding {
   font-size: x-large;
   margin-right: 50px;
+  cursor: pointer;
 }
 
+.router-link-active {
+  background-color: var(--clr-primary-500);
+}
+
+.nav-link {
+  height: 100%;
+}
+
+.nav-link > a {
+  height: 100%;
+  border-radius: 0;
+}
 // mat-toolbar {
 //     background-color: var(--primary-color);
 // }
