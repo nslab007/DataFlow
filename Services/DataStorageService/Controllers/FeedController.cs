@@ -2,6 +2,7 @@
 using DataStorageService.Mappers;
 using DataStorageService.Services;
 using Microsoft.AspNetCore.Mvc;
+using Models.Mapping;
 using Models.Resources.AlphaVantage;
 namespace DataStorageService.Controllers
 {

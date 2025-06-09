@@ -1,14 +1,24 @@
-﻿using Kafka.Consumer.Handler;
+﻿using FrontalService.Communication.SignalR;
+using Kafka.Consumer.Handler;
 using Models.Resources.AlphaVantage;
 namespace FrontalService.MessageHandlers.AlphaVantage
 {
-    public class StatisticsUpdateMessageHandler : IMessageHandler<List<NewsSentimentFeedResource>>
+    public class StatisticsUpdateMessageHandler : IMessageHandler<List<FeedsSentimentCounterResource>>
     {
-        public async Task HandleMessageAsync(List<NewsSentimentFeedResource> message, CancellationToken cancellationToken)
+        private readonly IServiceScopeFactory serviceScopeFactory;
+        public StatisticsUpdateMessageHandler(IServiceScopeFactory serviceScopeFactory)
         {
-            foreach (var feed in message)
+            this.serviceScopeFactory = serviceScopeFactory;
+        }
+        public async Task HandleMessageAsync(List<FeedsSentimentCounterResource> message, CancellationToken cancellationToken)
+        {
+            using var scope = serviceScopeFactory.CreateScope();
+            var notificationService = scope.ServiceProvider.GetRequiredService<IClientNotificationService>();
+            foreach (var counterUdpate in message)
             {
-                Console.WriteLine($"[FRONTAL] Received STAT feed: {feed.Title} from {feed.Source}");
+                Console.WriteLine($"[FRONTAL] <-> STAT Received STAT {message}");
+                await notificationService.NotifyForFeedsCounterUpdateAsync(counterUdpate);
+                Console.WriteLine($"[FRONTAL] <-> STAT sent to websocket.");
             }
             await Task.CompletedTask;
         }

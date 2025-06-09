@@ -5,11 +5,6 @@ namespace FrontalService.Communication.SignalR
 {
     public class NotificationHub : Hub
     {
-        public async Task SendNewsFeedUpdate(NewsSentimentFeedResource newFeed)
-        {
-            await Clients.All.SendAsync("ReceiveNewsFeedUpdate", newFeed);
-        }
-
         public override Task OnConnectedAsync()
         {
             Console.WriteLine($"Client connected: {Context.ConnectionId}");

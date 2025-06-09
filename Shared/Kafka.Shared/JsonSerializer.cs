@@ -29,6 +29,15 @@ namespace Kafka.Shared
             var json = Encoding.UTF8.GetString(data);
             if (string.IsNullOrWhiteSpace(json))
                 return default;
+            try
+            {
+                var k = JsonSerializer.Deserialize<T>(json);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(json);
+                throw;
+            }
 
             return JsonSerializer.Deserialize<T>(json);
         }

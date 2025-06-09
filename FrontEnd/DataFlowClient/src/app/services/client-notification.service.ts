@@ -70,8 +70,7 @@ export class ClientNotificationService {
         console.log('New counter = ', newCounterUpdate);
         this.receivedCounterUpdate(newCounterUpdate);
       }
-    );
-    
+    );    
   }
 
   private newFeedObs$ = new Subject<NewsSentimentFeedResource>();

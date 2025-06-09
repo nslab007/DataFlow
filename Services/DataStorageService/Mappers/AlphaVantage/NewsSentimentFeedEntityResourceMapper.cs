@@ -1,4 +1,5 @@
 ﻿using DataStorageService.Entities.Vantage;
+using Models.Mapping;
 using Models.Resources.AlphaVantage;
 namespace DataStorageService.Mappers.AlphaVantage
 {
@@ -43,16 +44,4 @@ namespace DataStorageService.Mappers.AlphaVantage
         }
     }
 
-    public class BaseMapper<TEntity, TResource>
-    {
-        public virtual TEntity MapToEntity(TResource resource)
-        {
-            throw new NotImplementedException();
-        }
-
-        public virtual TResource MapToResource(TEntity entity)
-        {
-            throw new NotImplementedException();
-        }
-    }
 }

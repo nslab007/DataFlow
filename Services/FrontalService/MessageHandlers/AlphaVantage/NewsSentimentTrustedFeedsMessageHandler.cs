@@ -33,11 +33,11 @@ namespace FrontalService.MessageHandlers.AlphaVantage
 
             Console.WriteLine($"[FRONTAL] Received message with {feeds.Count} items.");
             using var scope = serviceScopeFactory.CreateScope();
-            var clientNotificationService = scope.ServiceProvider.GetRequiredService<IClientNotificationService<NewsSentimentFeedResource>>();
+            var clientNotificationService = scope.ServiceProvider.GetRequiredService<IClientNotificationService>();
             foreach (var feed in feeds)
             {
                 Console.WriteLine($"[FRONTAL] Publish one message to the client.");
-                await clientNotificationService.NotifyClientsAsync("ReceiveNewsFeedUpdate", feed);
+                await clientNotificationService.NotifyForNewsSentimentNewFeedAsync(feed);
             }
         }
     }

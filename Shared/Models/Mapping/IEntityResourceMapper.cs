@@ -1,8 +1,5 @@
-﻿using DataStorageService.Entities.Vantage;
-namespace DataStorageService.Mappers
+﻿namespace Models.Mapping
 {
-    public interface IMapper { }
-
     public interface IEntityResourceMapper<TEntity, TResource> : IMapper
     {
         TEntity MapToEntity(TResource resource);

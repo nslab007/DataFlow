@@ -21,7 +21,7 @@ namespace FrontalService
             services.Configure<DataProviderSettings>(configuration.GetSection(DataProviderSettings.DataProvider));
 
             services.AddKafkaConsumer<List<NewsSentimentFeedResource>, NewsSentimentTrustedFeedsMessageHandler>(configuration, "NewsSentimentTrustedFeed");
-            services.AddKafkaConsumer<List<NewsSentimentFeedResource>, StatisticsUpdateMessageHandler>(configuration, "StatisticsUpdate");
+            services.AddKafkaConsumer<List<FeedsSentimentCounterResource>, StatisticsUpdateMessageHandler>(configuration, "StatisticsUpdate");
 
             services.AddHttpClient<IFeedCommunicationService, FeedCommunicationService>((provider, client) =>
             {
@@ -32,9 +32,7 @@ namespace FrontalService
 
             services.AddSignalR();
 
-            services.AddScoped<
-                IClientNotificationService<NewsSentimentFeedResource>,
-                ClientNotificationService<NotificationHub, NewsSentimentFeedResource>>();
+            services.AddScoped<IClientNotificationService, ClientNotificationService<NotificationHub>>();
         }
 
         public static void ConfigureCors(this IServiceCollection services, IConfiguration configuration, bool developpmentMode)

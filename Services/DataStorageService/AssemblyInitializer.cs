@@ -6,6 +6,7 @@ using DataStorageService.MessageHandlers;
 using DataStorageService.Services;
 using Kafka.Producer;
 using Models;
+using Models.Mapping;
 using Models.Resources.AlphaVantage;
 namespace DataStorageService
 {

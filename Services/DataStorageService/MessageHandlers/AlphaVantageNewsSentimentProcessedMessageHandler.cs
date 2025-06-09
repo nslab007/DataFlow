@@ -5,6 +5,7 @@ using DataStorageService.Services;
 using Kafka.Consumer.Handler;
 using Kafka.Producer;
 using Models;
+using Models.Mapping;
 using Models.Resources.AlphaVantage;
 
 namespace DataStorageService.MessageHandlers

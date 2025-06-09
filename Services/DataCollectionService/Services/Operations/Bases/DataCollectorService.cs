@@ -83,6 +83,13 @@ namespace DataCollectionService.Services.Operations.Bases
             await kafkaProducerService.SendAsync(dataStr, cancellationToken);
         }
 
+        private List<string> sentimentLabels = new List<string>         {
+            "Neutral",
+            "Bearish",
+            "Bullish",
+            "Somewhat-Bearish",
+            "Somewhat-Bullish"
+        };
         public string AlterFakeData(string fakeData, JsonSerializerOptions jsonSerializerOptions)
         {
             var fakeDataObj = JsonSerializer.Deserialize<AlphaVantageNewSentimentResult>(fakeData, jsonSerializerOptions);
@@ -97,6 +104,8 @@ namespace DataCollectionService.Services.Operations.Bases
             fakeDataObj.Feeds.RemoveAt(1);
             updatedFeed.Title = changingField + updatedFeed.Title;
             updatedFeed.Summary = changingField + updatedFeed.Summary;
+            var randomIdx = new Random().Next(0, 4);            
+            updatedFeed.OverallSentimentLabel = sentimentLabels[randomIdx];
 
             var envelopped = new RawDataEnveloppe<AlphaVantageNewSentimentResult>()
             {
