@@ -10,7 +10,7 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.AddFrontalService(builder.Configuration);
+builder.Services.AddFrontalServiceDependencies(builder.Configuration);
 
 // 1. Add CORS services to the container
 builder.Services.ConfigureCors(builder.Configuration, builder.Environment.IsDevelopment());

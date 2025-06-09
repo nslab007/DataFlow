@@ -13,9 +13,9 @@ namespace DataStorageService
     {
         public static void AddDataStorage(this IServiceCollection services, IConfiguration configuration)
         {
-            services.AddKafkaConsumer<
-                RawDataEnveloppe<AlphaVantageNewSentimentResult>, 
-                AlphaVantageNewsSentimentProcessedMessageHandler>(configuration);
+            services.AddKafkaConsumer<RawDataEnveloppe<AlphaVantageNewSentimentResult>, AlphaVantageNewsSentimentProcessedMessageHandler>(
+                configuration, 
+                "NewsSentimentTransformed");
             services.AddKafkaProducer<List<NewsSentimentFeedResource>>(configuration);
 
             services.AddScoped<INewSentimentPersitenceRepository, NewSentimentPersitenceRepository>();

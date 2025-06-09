@@ -10,7 +10,7 @@ namespace DataTransformationService
         public static void AddDataTransformationService(this IServiceCollection services, IConfiguration configuration)
         {
             // Register the data transformation service
-            services.AddKafkaConsumer<string, AlphaVantageNewSentimentFilteredRawMessageHandler>(configuration);
+            services.AddKafkaConsumer<string, AlphaVantageNewSentimentFilteredRawMessageHandler>(configuration, "NewsSentimentFiltered");
             services.AddKafkaProducer<RawDataEnveloppe<AlphaVantageNewSentimentResult>>(configuration);
         }
     }

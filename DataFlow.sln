@@ -52,7 +52,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Security", "Security", "{B0
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AuthServiceJwt", "Security\AuthServiceJwt\AuthServiceJwt.csproj", "{1808A791-4DF9-41DA-B28C-C1D3D1931781}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthClasses", "Shared\AuthClasses\AuthClasses.csproj", "{98777D4F-7BDD-4D38-844F-91C59D999359}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AuthClasses", "Shared\AuthClasses\AuthClasses.csproj", "{98777D4F-7BDD-4D38-844F-91C59D999359}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StatisticsService", "Services\StatisticsService\StatisticsService.csproj", "{FC02B386-7EC7-46B3-98A7-D43BB2071706}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -124,6 +126,10 @@ Global
 		{98777D4F-7BDD-4D38-844F-91C59D999359}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{98777D4F-7BDD-4D38-844F-91C59D999359}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{98777D4F-7BDD-4D38-844F-91C59D999359}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FC02B386-7EC7-46B3-98A7-D43BB2071706}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FC02B386-7EC7-46B3-98A7-D43BB2071706}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FC02B386-7EC7-46B3-98A7-D43BB2071706}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FC02B386-7EC7-46B3-98A7-D43BB2071706}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -145,6 +151,7 @@ Global
 		{6446FD84-B2A3-400F-8D85-95EBC2AD94F4} = {1E211402-8C0B-44FF-98B8-08915C4AD782}
 		{1808A791-4DF9-41DA-B28C-C1D3D1931781} = {B0A68AF5-6242-4579-B49D-2403B4CC51D1}
 		{98777D4F-7BDD-4D38-844F-91C59D999359} = {0AA37AE8-4E30-4CF3-8A9C-82D681AE6E81}
+		{FC02B386-7EC7-46B3-98A7-D43BB2071706} = {B4EB3A9F-1334-471D-8B9A-8C39857CCC3C}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {1FE6A05B-A6B5-4596-B4F1-B81CDB0A63C0}

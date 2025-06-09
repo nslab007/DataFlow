@@ -1,7 +1,5 @@
-﻿using DataCollectionService.Models.Vantage;
-using FrontalService.Communication.SignalR;
+﻿using FrontalService.Communication.SignalR;
 using Kafka.Consumer.Handler;
-using Microsoft.Extensions.DependencyInjection;
 using Models.Resources.AlphaVantage;
 
 namespace FrontalService.MessageHandlers.AlphaVantage

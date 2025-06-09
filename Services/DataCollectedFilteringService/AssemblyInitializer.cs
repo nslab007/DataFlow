@@ -10,7 +10,7 @@ namespace DataCollectedFilteringService
     {
         public static void AddDataRawFilteringService(this IServiceCollection services, IConfiguration configuration)
         {
-            services.AddKafkaConsumer<string, AlphaVantageNewSentimentRawMessageHandler>(configuration);
+            services.AddKafkaConsumer<string, AlphaVantageNewSentimentRawMessageHandler>(configuration, "NewsSentimentRaw");
             services.AddKafkaProducer<string>(configuration);
 
 

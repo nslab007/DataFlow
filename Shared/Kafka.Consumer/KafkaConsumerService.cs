@@ -3,7 +3,6 @@ using Confluent.Kafka;
 using Kafka.Consumer.Handler;
 using Kafka.Shared.Settings;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Options;
 using Kafka.Shared;
 
 namespace Kafka.Consumer
@@ -13,11 +12,11 @@ namespace Kafka.Consumer
         private KafkaConsumerSettings _kafkaConsumerSettings;
         private IConsumer<string, TMessage> _consumer;
         private IEnumerable<IMessageHandler<TMessage>> _handlers;
-        public KafkaConsumerService(IOptions<KafkaConsumerSettings> options, IEnumerable<IMessageHandler<TMessage>> handlers)
+        public KafkaConsumerService(KafkaConsumerSettings kafkaConsumerSettings, IEnumerable<IMessageHandler<TMessage>> handlers)
         {
-            if (options == null || options.Value == null)
+            if (kafkaConsumerSettings == null)
             {
-                throw new ArgumentNullException(nameof(options), "KafkaConsumerSettings cannot be null.");
+                throw new ArgumentNullException(nameof(kafkaConsumerSettings), "KafkaConsumerSettings cannot be null.");
             }
 
             if (handlers == null || !handlers.Any())
@@ -25,7 +24,7 @@ namespace Kafka.Consumer
                 Console.Error.WriteLine($"No message handlers registered for {typeof(TMessage).Name}.");
             }
 
-            _kafkaConsumerSettings = options.Value;
+            _kafkaConsumerSettings = kafkaConsumerSettings;
             _handlers = handlers ?? new List<IMessageHandler<TMessage>>();
         }
 

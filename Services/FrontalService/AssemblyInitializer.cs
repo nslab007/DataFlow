@@ -16,11 +16,13 @@ namespace FrontalService
 {
     public static class AssemblyInitializer
     {
-        public static void AddFrontalService(this IServiceCollection services, IConfiguration configuration)
+        public static void AddFrontalServiceDependencies(this IServiceCollection services, IConfiguration configuration)
         {
-            services.AddKafkaConsumer<List<NewsSentimentFeedResource>, NewsSentimentTrustedFeedsMessageHandler>(configuration);
-
             services.Configure<DataProviderSettings>(configuration.GetSection(DataProviderSettings.DataProvider));
+
+            services.AddKafkaConsumer<List<NewsSentimentFeedResource>, NewsSentimentTrustedFeedsMessageHandler>(configuration, "NewsSentimentTrustedFeed");
+            services.AddKafkaConsumer<List<NewsSentimentFeedResource>, StatisticsUpdateMessageHandler>(configuration, "StatisticsUpdate");
+
             services.AddHttpClient<IFeedCommunicationService, FeedCommunicationService>((provider, client) =>
             {
                 var settingsOptions = provider.GetRequiredService<IOptions<DataProviderSettings>>();
