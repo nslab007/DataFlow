@@ -4,6 +4,7 @@ import { NewsSentimentFeedResource } from '../models/news-sentiment-feed.resourc
 import { Subject } from 'rxjs';
 import { ConfigurationService } from '../configuration/configuration.service';
 import { AuthenticationService } from './authentication.service';
+import { FeedsSentimentCounterResource } from '../models/feeds-sentiment-counter.resource';
 
 @Injectable({
   providedIn: 'root',
@@ -58,10 +59,19 @@ export class ClientNotificationService {
     this.hub.on(
       this.configService.getConfiguration().newsFeedMethod,
       (newFeed: NewsSentimentFeedResource) => {
-        console.log('New message = ', newFeed);
+        console.log('New feed = ', newFeed);
         this.receivedNewFeed(newFeed);
       }
     );
+
+    this.hub.on(
+      this.configService.getConfiguration().statisticsCounterUpdateMethod,
+      (newCounterUpdate: FeedsSentimentCounterResource) => {
+        console.log('New counter = ', newCounterUpdate);
+        this.receivedCounterUpdate(newCounterUpdate);
+      }
+    );
+    
   }
 
   private newFeedObs$ = new Subject<NewsSentimentFeedResource>();
@@ -71,5 +81,14 @@ export class ClientNotificationService {
 
   public onNewFeedReceived() {
     return this.newFeedObs$;
+  }
+
+  private newCounerObs$ = new Subject<FeedsSentimentCounterResource>();
+  private receivedCounterUpdate(newCounterUpdate: FeedsSentimentCounterResource): void {
+    this.newCounerObs$.next(newCounterUpdate);
+  }
+
+  public onCounterUpdateReceived() {
+    return this.newCounerObs$;
   }
 }
