@@ -11,10 +11,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Controllers\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\..\Shared\Kafka.Consumer\Kafka.Consumer.csproj" />
     <ProjectReference Include="..\..\Shared\Kafka.Producer\Kafka.Producer.csproj" />
     <ProjectReference Include="..\..\Shared\Models\Models.csproj" />

@@ -1,1 +1,6 @@
-    <div echarts [options]="chartOptions" style="height: 400px;"></div>
+<div
+  echarts
+  [options]="globalChartOptions"
+  [initOpts]="{ renderer: 'canvas' }"
+  style="height: 400px"
+></div>

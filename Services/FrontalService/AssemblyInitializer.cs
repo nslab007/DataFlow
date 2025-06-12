@@ -1,11 +1,14 @@
 ﻿using AuthClasses;
+using Confluent.Kafka;
 using DataCollectionService.Models.Vantage;
-using FrontalService.Communication.ApiServiceToService;
+using FrontalService.Communication.ApiServiceToService.Feeds;
+using FrontalService.Communication.ApiServiceToService.Statistics;
 using FrontalService.Communication.SignalR;
 using FrontalService.MessageHandlers.AlphaVantage;
 using FrontalService.Settings;
 using Kafka.Producer;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Models.Resources.AlphaVantage;
@@ -22,17 +25,27 @@ namespace FrontalService
 
             services.AddKafkaConsumer<List<NewsSentimentFeedResource>, NewsSentimentTrustedFeedsMessageHandler>(configuration, "NewsSentimentTrustedFeed");
             services.AddKafkaConsumer<List<FeedsSentimentCounterResource>, StatisticsUpdateMessageHandler>(configuration, "StatisticsUpdate");
-
-            services.AddHttpClient<IFeedCommunicationService, FeedCommunicationService>((provider, client) =>
-            {
-                var settingsOptions = provider.GetRequiredService<IOptions<DataProviderSettings>>();
-                var baseAddress = new Uri(new Uri(settingsOptions.Value.Server), settingsOptions.Value.FeedApiUrl);
-                client.BaseAddress = baseAddress;
-            });
+            InitServiceHttpClients(services);
 
             services.AddSignalR();
 
             services.AddScoped<IClientNotificationService, ClientNotificationService<NotificationHub>>();
+        }
+
+        private static void InitServiceHttpClients(IServiceCollection services)
+        {
+            services.AddHttpClient<IFeedCommunicationService, FeedCommunicationService>((provider, httpClient) =>
+            {
+                var settingsOptions = provider.GetRequiredService<IOptions<DataProviderSettings>>();
+                var baseAddress = new Uri(settingsOptions.Value.DataStorageServer);
+                httpClient.BaseAddress = baseAddress;
+            });
+            services.AddHttpClient<INewsSentimentCounterService, NewsSentimentCounterService>((provider, httpClient) =>
+            {
+                var settingsOptions = provider.GetRequiredService<IOptions<DataProviderSettings>>();
+                var baseAddress = new Uri(settingsOptions.Value.StatisticsServer);
+                httpClient.BaseAddress = baseAddress;
+            });
         }
 
         public static void ConfigureCors(this IServiceCollection services, IConfiguration configuration, bool developpmentMode)
@@ -69,6 +82,7 @@ namespace FrontalService
                 {
                     options.TokenValidationParameters = new TokenValidationParameters
                     {
+                        // ValidateLifetime = true est par default
                         ValidateIssuer = true,
                         ValidateAudience = true,
                         ValidateIssuerSigningKey = true,

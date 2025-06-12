@@ -1,4 +1,4 @@
-﻿using FrontalService.Communication.ApiServiceToService;
+﻿using FrontalService.Communication.ApiServiceToService.Feeds;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Models.Resources.AlphaVantage;

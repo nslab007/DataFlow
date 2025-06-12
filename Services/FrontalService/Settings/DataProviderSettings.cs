@@ -3,7 +3,7 @@
     public class DataProviderSettings
     {
         public const string DataProvider = "DataProvider";
-        public string Server { get; set; }
-        public string FeedApiUrl { get; set; }
+        public string DataStorageServer { get; set; }
+        public string StatisticsServer { get; set; }
     }
 }

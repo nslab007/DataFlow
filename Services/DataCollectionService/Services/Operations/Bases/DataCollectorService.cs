@@ -104,7 +104,7 @@ namespace DataCollectionService.Services.Operations.Bases
             fakeDataObj.Feeds.RemoveAt(1);
             updatedFeed.Title = changingField + updatedFeed.Title;
             updatedFeed.Summary = changingField + updatedFeed.Summary;
-            var randomIdx = new Random().Next(0, 4);            
+            var randomIdx = new Random().Next(0, 5);            
             updatedFeed.OverallSentimentLabel = sentimentLabels[randomIdx];
 
             var envelopped = new RawDataEnveloppe<AlphaVantageNewSentimentResult>()

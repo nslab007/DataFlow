@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { NewsSentimentFeedResource } from '../models/news-sentiment-feed.resource';
 import { ConfigurationService } from '../configuration/configuration.service';
-import { FeedMockedService } from './mocked/feed-mocked.service';
+import { MockedService } from './mocked/mocked.service';
 
 @Injectable({
   providedIn: 'root',
@@ -14,7 +14,7 @@ export class FeedServiceService {
   constructor(
     private httpClient: HttpClient,
     private configurationService: ConfigurationService,
-    private fakeService: FeedMockedService
+    private fakeService: MockedService
   ) {}
 
   public getAll(): Observable<NewsSentimentFeedResource[]> {
@@ -47,7 +47,7 @@ export class FeedServiceService {
     /* For Front only cases, use local mock data */
     if (this.configurationService.useAsServerless) {
       console.log('using fake getLatest');
-      return this.fakeService.getLatest(count);
+      return this.fakeService.feedGetLatest(count);
     }
 
     const feedUrl = new URL(
@@ -69,7 +69,7 @@ export class FeedServiceService {
     /* For Front only cases, use local mock data */
     if (this.configurationService.useAsServerless) {
       console.log('using fake getById');
-      return this.fakeService.getById(id);
+      return this.fakeService.feedGetById(id);
     }
 
     const headers = new HttpHeaders({

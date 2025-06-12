@@ -6,7 +6,7 @@ import { NewsSentimentFeedResource } from '../../models/news-sentiment-feed.reso
 @Injectable({
   providedIn: 'root',
 })
-export class FeedMockedService {
+export class MockedService {
   private readonly mockDataUrl = './assets/mock/news-sentiment-feed.json';
 
   constructor(private httpClient: HttpClient) {}
@@ -14,14 +14,14 @@ export class FeedMockedService {
     return this.httpClient.get<NewsSentimentFeedResource[]>(this.mockDataUrl);
   }
 
-  public getLatest(
+  public feedGetLatest(
     count: number = 20
   ): Observable<NewsSentimentFeedResource[]> {
     const latests = this.getAll().pipe(map((x) => x.slice(0, count)));
     return latests;
   }
 
-  public getById(id: number): Observable<NewsSentimentFeedResource> {
+  public feedGetById(id: number): Observable<NewsSentimentFeedResource> {
     const item = this.getAll().pipe(mergeMap(x => x), filter(y => y.id == id));
     return item;
   }

@@ -1,13 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterModule, RouterOutlet } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
+import { ClientNotificationService } from '../../services/client-notification.service';
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  // RouterModule is reequired to make <a routerLink work
+  // RouterModule is required to make <a routerLink work
   imports: [RouterOutlet, MatToolbarModule, MatButtonModule, RouterModule],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.scss',
 })
-export class MainLayoutComponent {}
+export class MainLayoutComponent implements OnInit {
+  constructor(private notificationService: ClientNotificationService) {}
+  ngOnInit(): void {
+    /* SignalR is initialized here as this layout is only activated if the user is connected */
+    this.notificationService.startConnection();
+    this.notificationService.listenToMessage();
+  }
+}

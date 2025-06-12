@@ -1,6 +1,6 @@
 ﻿using Models.Resources.AlphaVantage;
 
-namespace FrontalService.Communication.ApiServiceToService
+namespace FrontalService.Communication.ApiServiceToService.Feeds
 {
     public interface IFeedCommunicationService
     {

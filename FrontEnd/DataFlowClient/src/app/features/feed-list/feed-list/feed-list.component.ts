@@ -53,8 +53,6 @@ export class FeedListComponent implements OnInit, OnDestroy {
   }
 
   private subscribeToNotifications(): void {
-    this.clientNotificationService.startConnection();
-    this.clientNotificationService.listenToMessage();
     this.clientNotificationService
       .onNewFeedReceived()
       .pipe(takeUntil(this.destroyed$))

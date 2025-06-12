@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { FeedMockedService } from './feed-mocked.service';
+import { StatisticsService } from './statistics.service';
 
-describe('FeedMockedService', () => {
-  let service: FeedMockedService;
+describe('StatisticsService', () => {
+  let service: StatisticsService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(FeedMockedService);
+    service = TestBed.inject(StatisticsService);
   });
 
   it('should be created', () => {
