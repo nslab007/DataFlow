@@ -54,7 +54,7 @@ export class LoginComponent {
           .pipe(tap((x) => console.log(x)))
           .subscribe((response) => {
             this.authService.saveToken(response.token);
-            this.router.navigate(['/feeds']);
+            this.router.navigate(['/dashboard']);
           });
     }
   }
