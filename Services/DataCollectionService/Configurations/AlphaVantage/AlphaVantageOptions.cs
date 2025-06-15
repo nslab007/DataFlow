@@ -7,5 +7,6 @@
         public string Function { get; set; } = string.Empty;
         public string Tickers { get; set; } = string.Empty;
         public string ApiKey { get; set; } = string.Empty;
+        public int DataLimit { get; set; } = 1000;
     }
 }

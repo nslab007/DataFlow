@@ -24,7 +24,8 @@ namespace DataCollectionService.Services.Operations.AlphaVantage
             var function = $"?function={configurations.Function}";
             var tickers = $"&tickers={configurations.Tickers}";
             var apiKey = $"&apikey={configurations.ApiKey}";
-            return $"{function}{tickers}{apiKey}";
+            var limit = $"&limit={configurations.DataLimit}";
+            return $"{function}{tickers}{limit}{apiKey}";
         }
     }
 }

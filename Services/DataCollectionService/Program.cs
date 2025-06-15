@@ -1,8 +1,10 @@
 using DataCollectionService;
 using DataCollectionService.Configurations.AlphaVantage;
+using DataCollectionService.DbContexts;
 using DataCollectionService.Models.Vantage;
 using DataCollectionService.Services.Workers;
 using Kafka.Producer;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +15,9 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services
+    .AddPooledDbContextFactory<DataCollectionDbContext>((serviceProvider, dbContextOptionBuilder) =>
+    dbContextOptionBuilder.UseNpgsql(builder.Configuration.GetConnectionString("DataCollectionDb")));
 
 builder.Services.AddDataProviderListener(builder.Configuration);
 builder.Services.ConfigureWorkers<WorkerBackgroundService<AlphaVantageNewSentimentResult, AlphaVantageOptions>>(builder.Configuration);
