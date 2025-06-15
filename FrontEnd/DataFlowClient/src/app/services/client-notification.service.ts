@@ -44,6 +44,17 @@ export class ClientNotificationService {
       .catch((err) => console.log('Error occured, ', err));
   }
 
+  public disconnect(): void {
+    if (!this.hub) {
+      return;
+    }
+    this.hub.off(this.configService.getConfiguration().newsFeedMethod);
+    this.hub.off(
+      this.configService.getConfiguration().statisticsCounterUpdateMethod
+    );
+    this.hub.stop();
+  }
+
   public listenToMessage(): void {
     /* If there is no API, there's no need to connect to the hub */
     if (this.configService.useAsServerless) {
@@ -56,21 +67,28 @@ export class ClientNotificationService {
       return;
     }
 
-    this.hub.on(
+    this.listenToSentimentFeedUpdates(this.hub);
+    this.listenToCounterUpdates(this.hub);
+  }
+
+  private listenToSentimentFeedUpdates(hub: signalr.HubConnection) {
+    hub.on(
       this.configService.getConfiguration().newsFeedMethod,
       (newFeed: NewsSentimentFeedResource) => {
         console.log('New feed = ', newFeed);
         this.receivedNewFeed(newFeed);
       }
     );
+  }
 
-    this.hub.on(
+  private listenToCounterUpdates(hub: signalr.HubConnection): void {
+    hub.on(
       this.configService.getConfiguration().statisticsCounterUpdateMethod,
       (newCounterUpdate: FeedsSentimentCounterResource) => {
         console.log('New counter = ', newCounterUpdate);
         this.receivedCounterUpdate(newCounterUpdate);
       }
-    );    
+    );
   }
 
   private newFeedObs$ = new Subject<NewsSentimentFeedResource>();
@@ -83,7 +101,9 @@ export class ClientNotificationService {
   }
 
   private newCounerObs$ = new Subject<FeedsSentimentCounterResource>();
-  private receivedCounterUpdate(newCounterUpdate: FeedsSentimentCounterResource): void {
+  private receivedCounterUpdate(
+    newCounterUpdate: FeedsSentimentCounterResource
+  ): void {
     this.newCounerObs$.next(newCounterUpdate);
   }
 
