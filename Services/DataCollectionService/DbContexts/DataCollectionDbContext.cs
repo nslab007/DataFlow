@@ -13,6 +13,6 @@ namespace DataCollectionService.DbContexts
         {
         }
      
-        DbSet<IngestionConfigurationEntity> IngestionConfigurations { get; set; } = null!;
+        public DbSet<IngestionConfigurationEntity> IngestionConfigurations { get; set; } = null!;
     }
 }

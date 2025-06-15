@@ -1,16 +1,22 @@
 ﻿using DataCollectionService.Configurations.AlphaVantage;
+using DataCollectionService.Entities;
+using DataCollectionService.Mappers;
 using DataCollectionService.Models.Vantage;
+using DataCollectionService.Repositories;
+using DataCollectionService.Services.DataAccessServices;
 using DataCollectionService.Services.Operations.AlphaVantage;
 using DataCollectionService.Services.Operations.Bases;
 using DataCollectionService.Services.Workers.FakeWorker;
 using Kafka.Producer;
 using Microsoft.Extensions.Options;
+using Models.DataCollection;
+using Models.Mapping;
 
 namespace DataCollectionService
 {
     public static class AssemblyInitializer
     {
-        public static void AddDataProviderListener(this IServiceCollection services, IConfiguration configuration) 
+        public static void AddDataProviderListener(this IServiceCollection services, IConfiguration configuration)
         {
             services.Configure<AlphaVantageOptions>(configuration.GetSection($"DataSources:{AlphaVantageOptions.AlphaVantage}"));
             services.AddHttpClient<IDataCollectorService<AlphaVantageNewSentimentResult>, AlphaVantageCollectorService>((provider, httpClient) =>
@@ -19,6 +25,7 @@ namespace DataCollectionService
                 httpClient.BaseAddress = new Uri(options.Value.BaseUrl);
             });
             services.AddKafkaProducer<string>(configuration); // raw json
+            services.AddDataCollectionServiceDependencies(configuration);
         }
 
         public static void ConfigureWorkers<T>(this IServiceCollection services, IConfiguration configuration) where T : BackgroundService
@@ -36,6 +43,14 @@ namespace DataCollectionService
             {
                 services.AddHostedService<FakeWorkerService>();
             }
+        }
+
+        private static void AddDataCollectionServiceDependencies(this IServiceCollection services, IConfiguration configuration)
+        {
+            services.AddScoped<IIngestionConfigurationRepository, IngestionConfigurationRepository>();
+            services.AddScoped<IIngestionConfigurationService, IngestionConfigurationService>();
+            services.AddScoped<IEntityResourceMapper<IngestionConfigurationEntity, IngestionConfigurationResource>,
+                IngestionConfigurationResourceToEntityMapper>();
         }
     }
 }

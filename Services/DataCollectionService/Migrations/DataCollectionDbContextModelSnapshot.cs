@@ -42,7 +42,8 @@ namespace DataCollectionService.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex(new[] { "Tickers" }, "IX_IngestionConfiguration_Tickers");
+                    b.HasIndex(new[] { "Tickers" }, "IX_IngestionConfiguration_Tickers")
+                        .IsUnique();
 
                     b.ToTable("IngestionConfigurations");
                 });

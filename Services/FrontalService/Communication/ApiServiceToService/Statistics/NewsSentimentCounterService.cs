@@ -23,7 +23,8 @@ namespace FrontalService.Communication.ApiServiceToService.Statistics
             string idKeyDate,
             CancellationToken cancellationToken)
         {
-            var counterResponse = await httpClient.GetAsync($"/sentiments-counter/id-key-date/{idKeyDate}", cancellationToken);
+            /* The best practice is to "not put a slash / before the request, here GetAsync */
+            var counterResponse = await httpClient.GetAsync($"sentiments-counter/id-key-date/{idKeyDate}", cancellationToken);
             counterResponse.EnsureSuccessStatusCode();
             var counter = await counterResponse.Content.ReadFromJsonAsync<FeedsSentimentCounterResource>();
             return counter;

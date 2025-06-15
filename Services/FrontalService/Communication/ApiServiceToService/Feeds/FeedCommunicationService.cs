@@ -21,7 +21,7 @@ namespace FrontalService.Communication.ApiServiceToService.Feeds
         {
             var feedsResponse = await _httpClient.GetAsync($"/latest/{count}", cancellationToken);
             feedsResponse.EnsureSuccessStatusCode();
-            var feeds = await feedsResponse.Content.ReadFromJsonAsync<List<NewsSentimentFeedResource>>();
+            var feeds = await feedsResponse.Content.ReadFromJsonAsync<List<NewsSentimentFeedResource>>(cancellationToken);
             return feeds ?? new List<NewsSentimentFeedResource>();
         }
 

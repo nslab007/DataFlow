@@ -1,6 +1,7 @@
 ﻿using AuthClasses;
 using Confluent.Kafka;
 using DataCollectionService.Models.Vantage;
+using FrontalService.Communication.ApiServiceToService.DataCollection;
 using FrontalService.Communication.ApiServiceToService.Feeds;
 using FrontalService.Communication.ApiServiceToService.Statistics;
 using FrontalService.Communication.SignalR;
@@ -11,6 +12,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 using Models.Resources.AlphaVantage;
 using System.Text;
 using System.Text.Unicode;
@@ -44,6 +46,12 @@ namespace FrontalService
             {
                 var settingsOptions = provider.GetRequiredService<IOptions<DataProviderSettings>>();
                 var baseAddress = new Uri(settingsOptions.Value.StatisticsServer);
+                httpClient.BaseAddress = baseAddress;
+            });
+            services.AddHttpClient<IIngestionConfigurationCommunicationService, IngestionConfigurationCommunicationService>((provider, httpClient) =>
+            {
+                var settingsOptions = provider.GetRequiredService<IOptions<DataProviderSettings>>();
+                var baseAddress = new Uri(settingsOptions.Value.DataCollectionServer);
                 httpClient.BaseAddress = baseAddress;
             });
         }

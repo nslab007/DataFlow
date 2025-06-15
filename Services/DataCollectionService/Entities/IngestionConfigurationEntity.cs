@@ -2,7 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 namespace DataCollectionService.Entities
 {
-    [Index(nameof(Tickers), Name = "IX_IngestionConfiguration_Tickers")]
+    [Index(nameof(Tickers), IsUnique = true, Name = "IX_IngestionConfiguration_Tickers")]
     public class IngestionConfigurationEntity
     {
         [Key]
