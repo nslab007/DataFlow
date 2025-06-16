@@ -8,6 +8,7 @@ import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { SentimentsComponent } from './features/sentiments/sentiments.component';
 import { MarketComponent } from './features/market/market.component';
 import { LogScreenComponent } from './features/log-screen/log-screen.component';
+import { SettingsModule } from './features/settings/settings.module';
 export const routes: Routes = [
   // MainLayoutComponent is containing the topbar
   {
@@ -20,6 +21,13 @@ export const routes: Routes = [
       { path: 'market', component: MarketComponent },
       { path: 'logs', component: LogScreenComponent },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      {
+        path: 'settings',
+        loadChildren: () =>
+          import('./features/settings/settings.module').then(
+            (x) => x.SettingsModule
+          ),
+      },
     ],
     canActivate: [authGuard],
   },
