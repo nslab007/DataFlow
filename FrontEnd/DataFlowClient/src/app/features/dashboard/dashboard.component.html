@@ -1,6 +1,16 @@
 <div
   echarts
-  [options]="globalChartOptions"
+  [options]="globalPieChartOptions"
   [initOpts]="{ renderer: 'canvas' }"
   style="height: 400px"
 ></div>
+
+<div
+  echarts
+  [options]="globalBarChartOptions"
+  [initOpts]="{ renderer: 'canvas' }"
+  style="height: 400px"
+></div>
+
+
+<button (click)="onClick()">Login</button>
