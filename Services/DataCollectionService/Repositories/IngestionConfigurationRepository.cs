@@ -19,6 +19,12 @@ namespace DataCollectionService.Repositories
             return dbContext.IngestionConfigurations.ToList();
         }
 
+        public IEnumerable<IngestionConfigurationEntity> GetAllActive()
+        {
+            using var dbContext = dbContextFactory.CreateDbContext();
+            return dbContext.IngestionConfigurations.Where(x => x.Enabled == true).ToList();
+        }
+
         public IngestionConfigurationEntity? GetById(int id)
         {
             using var dbContext = dbContextFactory.CreateDbContext();

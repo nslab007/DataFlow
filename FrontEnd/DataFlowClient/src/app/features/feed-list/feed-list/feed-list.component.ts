@@ -19,6 +19,7 @@ export class FeedListComponent implements OnInit, OnDestroy {
     new MatTableDataSource<NewsSentimentFeedResource>([]);
   displayedColumns: string[] = [
     'id',
+    'tickers',  
     'overallSentimentLabel',
     'overallSentimentScore',
     'categoryWithinSource',

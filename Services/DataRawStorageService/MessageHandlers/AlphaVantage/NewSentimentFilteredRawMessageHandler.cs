@@ -37,7 +37,8 @@ namespace DataRawStorageService.MessageHandlers.AlphaVantage
                 MessageId = data.MessageId,
                 Timestamp = data.Timestamp,
                 RelevanceScoreDefinition = data.Data.RelevanceScoreDefinition,
-                SentimentScoreDefinition = data.Data.SentimentScoreDefinition
+                SentimentScoreDefinition = data.Data.SentimentScoreDefinition,
+                Tickers = data.Tickers
             };
             
             var bsonFeeds = new List<FeedBson>();

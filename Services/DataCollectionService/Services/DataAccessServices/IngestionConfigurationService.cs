@@ -1,5 +1,6 @@
 ﻿using DataCollectionService.Entities;
 using DataCollectionService.Repositories;
+using Microsoft.EntityFrameworkCore.Internal;
 using Models.DataCollection;
 using Models.Mapping;
 
@@ -21,6 +22,13 @@ namespace DataCollectionService.Services.DataAccessServices
         public IEnumerable<IngestionConfigurationResource> GetAllConfigurations()
         {
             var entities = ingestionConfigurationRepository.GetAll();
+            var resources = entities.Select(entityResourceMapper.MapToResource);
+            return resources;
+        }
+
+        public IEnumerable<IngestionConfigurationResource> GetAllActiveConfigurations()
+        {
+            var entities = ingestionConfigurationRepository.GetAllActive();
             var resources = entities.Select(entityResourceMapper.MapToResource);
             return resources;
         }

@@ -45,7 +45,7 @@ namespace DataCollectionService.Migrations
                     b.HasIndex(new[] { "Tickers" }, "IX_IngestionConfiguration_Tickers")
                         .IsUnique();
 
-                    b.ToTable("IngestionConfigurations");
+                    b.ToTable("IngestionConfigurations", (string)null);
                 });
 #pragma warning restore 612, 618
         }

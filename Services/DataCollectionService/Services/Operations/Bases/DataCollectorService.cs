@@ -1,8 +1,10 @@
 ﻿using DataCollectionService.Configurations;
 using DataCollectionService.Models.Vantage;
+using DataCollectionService.Services.DataAccessServices;
 using Kafka.Producer;
 using Microsoft.Extensions.Options;
 using Models;
+using Models.DataCollection;
 using Sample.Data;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -16,7 +18,7 @@ namespace DataCollectionService.Services.Operations.Bases
         protected readonly IOptions<TOptions> options;
         private readonly IKafkaProducerService<string> kafkaProducerService;
 
-        protected abstract string GetUrl();
+        protected abstract string GetUrl(IngestionConfigurationResource ingestionConfigurationResource);
 
         protected DataCollectorService(
             HttpClient httpClient,
@@ -28,9 +30,12 @@ namespace DataCollectionService.Services.Operations.Bases
             this.kafkaProducerService = kafkaProducerService;
         }
 
-        public async Task<T> CollectAsync(CancellationToken cancellationToken)
+        public async Task<T> CollectAsync(
+            IngestionConfigurationResource ingestionConfigurationResource, 
+            CancellationToken cancellationToken)
         {
-            var result = await httpClient.GetAsync(GetUrl(), cancellationToken);
+            var result = await httpClient.GetAsync(GetUrl(ingestionConfigurationResource), cancellationToken);
+
             result.EnsureSuccessStatusCode();
 
             var stream = await result.Content.ReadAsStreamAsync(cancellationToken);
@@ -43,9 +48,11 @@ namespace DataCollectionService.Services.Operations.Bases
             return data;
         }
 
-        public async Task<string> CollectRawAsync(CancellationToken cancellationToken)
+        public async Task<string> CollectRawAsync(
+            IngestionConfigurationResource ingestionConfigurationResource,
+            CancellationToken cancellationToken)
         {
-            var result = await httpClient.GetAsync(GetUrl(), cancellationToken);
+            var result = await httpClient.GetAsync(GetUrl(ingestionConfigurationResource), cancellationToken);
             result.EnsureSuccessStatusCode();
 
             var dataStr = await result.Content.ReadAsStringAsync(cancellationToken);
@@ -60,16 +67,19 @@ namespace DataCollectionService.Services.Operations.Bases
             {
                 ["messageId"] = messageId,
                 ["timestamp"] = DateTime.UtcNow.ToString("o"),
-                ["data"] = JsonNode.Parse(dataStr)
+                ["data"] = JsonNode.Parse(dataStr),
+                ["tickers"] = ingestionConfigurationResource.Tickers
             };
 
             var enrichedDataStr = enrichedJsonObject.ToJsonString();            
             return enrichedDataStr;
         }
 
-        public async Task CollectAndPublishAsync(CancellationToken cancellationToken)
+        public async Task CollectAndPublishAsync(
+            IngestionConfigurationResource ingestionConfigurationResource,
+            CancellationToken cancellationToken)
         {
-            var data = await CollectRawAsync(cancellationToken);
+            var data = await CollectRawAsync(ingestionConfigurationResource, cancellationToken);
             await kafkaProducerService.SendAsync(data, cancellationToken);
         }
 
@@ -90,6 +100,13 @@ namespace DataCollectionService.Services.Operations.Bases
             "Somewhat-Bearish",
             "Somewhat-Bullish"
         };
+        private List<string> tickers = new List<string>         {
+            "AAPL",
+            "MSFT",
+            "AMZN",
+            "GOOG",
+            "BTC-USD"
+        };
         public string AlterFakeData(string fakeData, JsonSerializerOptions jsonSerializerOptions)
         {
             var fakeDataObj = JsonSerializer.Deserialize<AlphaVantageNewSentimentResult>(fakeData, jsonSerializerOptions);
@@ -107,11 +124,13 @@ namespace DataCollectionService.Services.Operations.Bases
             var randomIdx = new Random().Next(0, 5);            
             updatedFeed.OverallSentimentLabel = sentimentLabels[randomIdx];
 
+            randomIdx = new Random().Next(0, 5);
             var envelopped = new RawDataEnveloppe<AlphaVantageNewSentimentResult>()
             {
                 MessageId = Guid.NewGuid(),
                 Timestamp = DateTime.Now,
-                Data = fakeDataObj
+                Data = fakeDataObj,
+                Tickers = tickers[randomIdx]
             };
 
             return JsonSerializer.Serialize(envelopped, jsonSerializerOptions);

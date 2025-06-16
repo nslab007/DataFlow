@@ -10,11 +10,14 @@ namespace Models
         public DateTime Timestamp { get; set; }
         [JsonPropertyName("data")]
         public T Data { get; set; }
+        [JsonPropertyName("tickers")]
+        public string Tickers { get; set; }
+
         public override string ToString()
         {
             return $"{nameof(MessageId)}:{MessageId}, " +
                 $"{nameof(Timestamp)}:{Timestamp}, " +
-                $"{nameof(Data)}:{Data}";
+                $"{nameof(Data)}:{Data}, {nameof(Tickers)}:{Tickers}";
         }
     }
 }

@@ -14,6 +14,17 @@
       <td mat-cell *matCellDef="let element">{{ element.id }}</td>
     </ng-container>
 
+    <ng-container matColumnDef="tickers">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        <div class="max-content-container-size">Tickers</div>
+      </th>
+      <td mat-cell *matCellDef="let element">
+         <div class="center-content">
+          <span>{{ element.tickers }}</span>
+        </div>
+      </td>
+    </ng-container>
+
     <ng-container matColumnDef="overallSentimentLabel">
       <th mat-header-cell *matHeaderCellDef mat-sort-header>
         <div class="max-content-container-size">Sentiment</div>

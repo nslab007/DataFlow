@@ -17,5 +17,6 @@ namespace DataStorageService.Entities.Vantage
         public string SourceDomain { get; set; }
         public float OverallSentimentScore { get; set; }
         public string OverallSentimentLabel { get; set; }
+        public AlphaVantageNewSentimentResultEntity NewSentimentResultEntity { get; set; }
     }
 }

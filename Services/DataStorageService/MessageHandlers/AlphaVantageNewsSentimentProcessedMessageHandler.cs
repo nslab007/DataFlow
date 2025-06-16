@@ -1,13 +1,11 @@
 ﻿using DataCollectionService.Models.Vantage;
 using DataStorageService.Entities.Vantage;
-using DataStorageService.Mappers;
 using DataStorageService.Services;
 using Kafka.Consumer.Handler;
 using Kafka.Producer;
 using Models;
 using Models.Mapping;
 using Models.Resources.AlphaVantage;
-
 namespace DataStorageService.MessageHandlers
 {
     public class AlphaVantageNewsSentimentProcessedMessageHandler : IMessageHandler<RawDataEnveloppe<AlphaVantageNewSentimentResult>>
@@ -35,6 +33,8 @@ namespace DataStorageService.MessageHandlers
                 MessageId = message.MessageId,
                 /* Specify datatime Kind to be UTC */ 
                 Timestamp = DateTime.SpecifyKind(message.Timestamp, DateTimeKind.Utc),
+                Tickers = message.Tickers,
+
                 Items = message.Data.Items,
                 SentimentScoreDefinition = message.Data.SentimentScoreDefinition,
                 RelevanceScoreDefinition = message.Data.RelevanceScoreDefinition,
@@ -63,7 +63,14 @@ namespace DataStorageService.MessageHandlers
 
             /* map to resources then publish */
             var entityToResourceMapper = scope.ServiceProvider.GetRequiredService<IEntityResourceMapper<FeedEntity, NewsSentimentFeedResource>>();
-            var feedResources = entity.Feeds?.Select(x => entityToResourceMapper.MapToResource(x)).ToList() ?? [];
+            var feedResources = entity.Feeds?
+                .Select(x => 
+                {
+                    var resource = entityToResourceMapper.MapToResource(x);
+                    resource.Tickers = entity.Tickers; // Set the Tickers field from the parent entity
+                    return resource;
+                }).ToList() ?? [];
+
             if (feedResources.Count == 0)
             {
                 Console.WriteLine($"[DATA STORAGE] No feeds to send after mapping. Skipping Kafka publish.");

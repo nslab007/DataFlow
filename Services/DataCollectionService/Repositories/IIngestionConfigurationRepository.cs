@@ -10,5 +10,6 @@ namespace DataCollectionService.Repositories
         IngestionConfigurationEntity? GetByTickers(string tickers);
         IngestionConfigurationEntity Update(IngestionConfigurationEntity configurationEntity);
         bool DeleteById(int id);
+        IEnumerable<IngestionConfigurationEntity> GetAllActive();
     }
 }

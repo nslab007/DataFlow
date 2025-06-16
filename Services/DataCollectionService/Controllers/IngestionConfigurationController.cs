@@ -21,6 +21,13 @@ namespace DataCollectionService.Controllers
             return Ok(configurations);
         }
 
+        [HttpGet("all/enabled")]
+        public ActionResult<IEnumerable<IngestionConfigurationResource>> GetAllActive()
+        {
+            var configurations = ingestionConfigurationService.GetAllActiveConfigurations();
+            return Ok(configurations);
+        }
+
         [HttpGet("{id}")]
         public ActionResult<IngestionConfigurationResource> GetById(int id)
         {

@@ -11,4 +11,5 @@ export interface NewsSentimentFeedResource {
   sourceDomain: string;
   overallSentimentScore: number;
   overallSentimentLabel: string;
+  tickers: string;
 }

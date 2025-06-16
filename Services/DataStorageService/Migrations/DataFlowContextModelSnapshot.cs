@@ -45,6 +45,10 @@ namespace DataStorageService.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("Tickers")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<DateTime>("Timestamp")
                         .HasColumnType("timestamp with time zone");
 
@@ -61,9 +65,6 @@ namespace DataStorageService.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
-                    b.Property<long?>("AlphaVantageNewSentimentResultEntityId")
-                        .HasColumnType("bigint");
-
                     b.PrimitiveCollection<List<string>>("Authors")
                         .IsRequired()
                         .HasColumnType("text[]");
@@ -75,6 +76,9 @@ namespace DataStorageService.Migrations
                     b.Property<string>("CategoryWithinSource")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<long>("NewSentimentResultEntityId")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("OverallSentimentLabel")
                         .IsRequired()
@@ -108,16 +112,20 @@ namespace DataStorageService.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AlphaVantageNewSentimentResultEntityId");
+                    b.HasIndex("NewSentimentResultEntityId");
 
                     b.ToTable("Feeds");
                 });
 
             modelBuilder.Entity("DataStorageService.Entities.Vantage.FeedEntity", b =>
                 {
-                    b.HasOne("DataStorageService.Entities.Vantage.AlphaVantageNewSentimentResultEntity", null)
+                    b.HasOne("DataStorageService.Entities.Vantage.AlphaVantageNewSentimentResultEntity", "NewSentimentResultEntity")
                         .WithMany("Feeds")
-                        .HasForeignKey("AlphaVantageNewSentimentResultEntityId");
+                        .HasForeignKey("NewSentimentResultEntityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("NewSentimentResultEntity");
                 });
 
             modelBuilder.Entity("DataStorageService.Entities.Vantage.AlphaVantageNewSentimentResultEntity", b =>

@@ -1,5 +1,4 @@
-﻿using DataStorageService.Entities.Vantage;
-using DataStorageService.Mappers;
+﻿using DataStorageService.DTOs;
 using DataStorageService.Services;
 using Microsoft.AspNetCore.Mvc;
 using Models.Mapping;
@@ -11,11 +10,11 @@ namespace DataStorageService.Controllers
     public class FeedController : ControllerBase
     {
         private readonly INewSentimentPersitenceRepository _newSentimentPersitenceRepository;
-        private readonly IEntityResourceMapper<FeedEntity, NewsSentimentFeedResource> _entityResourceMapper;
+        private readonly IEntityResourceMapper<FeedDto, NewsSentimentFeedResource> _entityResourceMapper;
 
         public FeedController(
             INewSentimentPersitenceRepository newSentimentPersitenceRepository,
-            IEntityResourceMapper<FeedEntity, NewsSentimentFeedResource> entityResourceMapper)
+            IEntityResourceMapper<FeedDto, NewsSentimentFeedResource> entityResourceMapper)
         {
             _newSentimentPersitenceRepository = newSentimentPersitenceRepository;
             _entityResourceMapper = entityResourceMapper;

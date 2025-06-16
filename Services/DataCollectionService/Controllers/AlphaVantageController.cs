@@ -1,6 +1,7 @@
 ﻿using DataCollectionService.Models.Vantage;
 using DataCollectionService.Services.Operations.Bases;
 using Microsoft.AspNetCore.Mvc;
+using Models.DataCollection;
 using Sample.Data;
 using System.Text.Json;
 
@@ -20,21 +21,33 @@ namespace DataCollectionService.Controllers
         [HttpGet("news-feed")]
         public async Task<IActionResult> GetNewsSentimentAsync(CancellationToken cancellationToken)
         {
-            var response = await dataCollectorService.CollectAsync(cancellationToken);
+            var configuration = new IngestionConfigurationResource()
+            {
+                Tickers = "AAPL"
+            };
+            var response = await dataCollectorService.CollectAsync(configuration, cancellationToken);
             return Ok(response);
         }
 
         [HttpGet("news-feed/raw")]
         public async Task<IActionResult> GetNewsSentimentRawAsync(CancellationToken cancellationToken)
         {
-            var response = await dataCollectorService.CollectRawAsync(cancellationToken);
+            var configuration = new IngestionConfigurationResource()
+            {
+                Tickers = "AAPL"
+            };
+            var response = await dataCollectorService.CollectRawAsync(configuration, cancellationToken);
             return Ok(response);
         }
 
         [HttpGet("news-feed/trigger-publish")]
         public async Task<IActionResult> TriggerNewsSentimentRawAsync(CancellationToken cancellationToken)
         {
-            await dataCollectorService.CollectAndPublishAsync(cancellationToken);
+            var configuration = new IngestionConfigurationResource()
+            {
+                Tickers = "AAPL"
+            };
+            await dataCollectorService.CollectAndPublishAsync(configuration, cancellationToken);
             return Ok();
         }
 

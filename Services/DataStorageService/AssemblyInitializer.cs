@@ -1,4 +1,5 @@
 ﻿using DataCollectionService.Models.Vantage;
+using DataStorageService.DTOs;
 using DataStorageService.Entities.Vantage;
 using DataStorageService.Mappers;
 using DataStorageService.Mappers.AlphaVantage;
@@ -15,12 +16,13 @@ namespace DataStorageService
         public static void AddDataStorage(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddKafkaConsumer<RawDataEnveloppe<AlphaVantageNewSentimentResult>, AlphaVantageNewsSentimentProcessedMessageHandler>(
-                configuration, 
+                configuration,
                 "NewsSentimentTransformed");
             services.AddKafkaProducer<List<NewsSentimentFeedResource>>(configuration);
 
             services.AddScoped<INewSentimentPersitenceRepository, NewSentimentPersitenceRepository>();
             services.AddScoped<IEntityResourceMapper<FeedEntity, NewsSentimentFeedResource>, NewsSentimentFeedEntityResourceMapper>();
+            services.AddScoped<IEntityResourceMapper<FeedDto, NewsSentimentFeedResource>, NewsSentimentFeedDtoResourceMapper>();
         }
     }
 }

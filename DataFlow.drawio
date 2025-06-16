@@ -234,7 +234,7 @@
             <mxPoint x="790" y="-1009" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="xXv3uNOaGEDNxveN24DC-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.75;entryY=0;entryDx=0;entryDy=0;curved=1;" edge="1" parent="1" source="YnR-A7ndvUuwIAnJMYNE-19" target="YnR-A7ndvUuwIAnJMYNE-1">
+        <mxCell id="xXv3uNOaGEDNxveN24DC-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.75;entryY=0;entryDx=0;entryDy=0;curved=1;" parent="1" source="YnR-A7ndvUuwIAnJMYNE-19" target="YnR-A7ndvUuwIAnJMYNE-1" edge="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="915" y="-1070" />
@@ -242,7 +242,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="xXv3uNOaGEDNxveN24DC-4" value="API" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="xXv3uNOaGEDNxveN24DC-3">
+        <mxCell id="xXv3uNOaGEDNxveN24DC-4" value="API" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="xXv3uNOaGEDNxveN24DC-3" vertex="1" connectable="0">
           <mxGeometry x="-0.0178" y="2" relative="1" as="geometry">
             <mxPoint x="-2" y="8" as="offset" />
           </mxGeometry>
@@ -280,7 +280,7 @@
         <mxCell id="YnR-A7ndvUuwIAnJMYNE-42" value="&lt;div style=&quot;color: rgb(235, 209, 183); background-color: rgb(54, 49, 44); font-family: Menlo, Monaco, &amp;quot;Courier New&amp;quot;, monospace; line-height: 18px; white-space-collapse: preserve;&quot;&gt;&lt;div style=&quot;line-height: 18px;&quot;&gt;&lt;span style=&quot;color: #f8bb39;&quot;&gt;news-sentiment-raw-filtered&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
           <mxGeometry x="125" y="-680" width="220" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="YnR-A7ndvUuwIAnJMYNE-44" value="&lt;div style=&quot;color: #ebd1b7;background-color: #36312c;font-family: Menlo, Monaco, &#39;Courier New&#39;, monospace;font-weight: normal;font-size: 12px;line-height: 18px;white-space: pre;&quot;&gt;&lt;div&gt;&lt;span style=&quot;color: #f8bb39;&quot;&gt;news-sentiment&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" style="text;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+        <mxCell id="YnR-A7ndvUuwIAnJMYNE-44" value="&lt;div style=&quot;background-color: rgb(54, 49, 44); line-height: 18px;&quot;&gt;&lt;font face=&quot;Menlo, Monaco, Courier New, monospace&quot; color=&quot;#f8bb39&quot;&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;news-sentiment-transformed&lt;/span&gt;&lt;/font&gt;&lt;br&gt;&lt;/div&gt;" style="text;whiteSpace=wrap;html=1;" parent="1" vertex="1">
           <mxGeometry x="310" y="-850" width="130" height="40" as="geometry" />
         </mxCell>
         <mxCell id="YnR-A7ndvUuwIAnJMYNE-45" value="Websocket&lt;div&gt;Api call&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
@@ -375,13 +375,13 @@
         <mxCell id="7tAFfCos_gkMVUGaDcZk-22" value="API" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
           <mxGeometry x="489" y="-584" width="40" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="xXv3uNOaGEDNxveN24DC-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;curved=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="YnR-A7ndvUuwIAnJMYNE-1" target="YnR-A7ndvUuwIAnJMYNE-17">
+        <mxCell id="xXv3uNOaGEDNxveN24DC-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;curved=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" parent="1" source="YnR-A7ndvUuwIAnJMYNE-1" target="YnR-A7ndvUuwIAnJMYNE-17" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="xXv3uNOaGEDNxveN24DC-5" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.145;entryY=0;entryDx=0;entryDy=4.35;entryPerimeter=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="YnR-A7ndvUuwIAnJMYNE-11" target="YnR-A7ndvUuwIAnJMYNE-17">
+        <mxCell id="xXv3uNOaGEDNxveN24DC-5" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.145;entryY=0;entryDx=0;entryDy=4.35;entryPerimeter=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" parent="1" source="YnR-A7ndvUuwIAnJMYNE-11" target="YnR-A7ndvUuwIAnJMYNE-17" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="xXv3uNOaGEDNxveN24DC-6" value="" style="group" vertex="1" connectable="0" parent="1">
+        <mxCell id="xXv3uNOaGEDNxveN24DC-6" value="" style="group" parent="1" vertex="1" connectable="0">
           <mxGeometry x="-522" y="-1250" width="122" height="50" as="geometry" />
         </mxCell>
         <mxCell id="59ti1m_klktFsWlLGb2Z-1" value="" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/Docker.svg;" parent="xXv3uNOaGEDNxveN24DC-6" vertex="1">
@@ -390,7 +390,7 @@
         <mxCell id="59ti1m_klktFsWlLGb2Z-5" value="Zookeeper" style="rounded=0;whiteSpace=wrap;html=1;" parent="xXv3uNOaGEDNxveN24DC-6" vertex="1">
           <mxGeometry x="42" width="80" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="xXv3uNOaGEDNxveN24DC-7" value="" style="group" vertex="1" connectable="0" parent="1">
+        <mxCell id="xXv3uNOaGEDNxveN24DC-7" value="" style="group" parent="1" vertex="1" connectable="0">
           <mxGeometry x="525" y="110" width="80.49000000000001" height="45" as="geometry" />
         </mxCell>
         <mxCell id="YnR-A7ndvUuwIAnJMYNE-26" value="&lt;div&gt;PgAdmin&lt;/div&gt;" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;align=center;strokeColor=none;fillColor=#00BEF2;shape=mxgraph.azure.computer;pointerEvents=1;" parent="xXv3uNOaGEDNxveN24DC-7" vertex="1">
@@ -399,7 +399,7 @@
         <mxCell id="YnR-A7ndvUuwIAnJMYNE-62" value="" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/Docker.svg;" parent="xXv3uNOaGEDNxveN24DC-7" vertex="1">
           <mxGeometry x="50" y="10" width="30.49" height="25" as="geometry" />
         </mxCell>
-        <mxCell id="xXv3uNOaGEDNxveN24DC-8" value="" style="group" vertex="1" connectable="0" parent="1">
+        <mxCell id="xXv3uNOaGEDNxveN24DC-8" value="" style="group" parent="1" vertex="1" connectable="0">
           <mxGeometry x="255" y="-135" width="85" height="45" as="geometry" />
         </mxCell>
         <mxCell id="YnR-A7ndvUuwIAnJMYNE-24" value="&lt;div&gt;MongoExpress&lt;/div&gt;" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;align=center;strokeColor=none;fillColor=#00BEF2;shape=mxgraph.azure.computer;pointerEvents=1;" parent="xXv3uNOaGEDNxveN24DC-8" vertex="1">
@@ -408,7 +408,7 @@
         <mxCell id="YnR-A7ndvUuwIAnJMYNE-61" value="" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/Docker.svg;" parent="xXv3uNOaGEDNxveN24DC-8" vertex="1">
           <mxGeometry y="8.149999999999977" width="35" height="28.7" as="geometry" />
         </mxCell>
-        <mxCell id="xXv3uNOaGEDNxveN24DC-9" value="" style="group" vertex="1" connectable="0" parent="1">
+        <mxCell id="xXv3uNOaGEDNxveN24DC-9" value="" style="group" parent="1" vertex="1" connectable="0">
           <mxGeometry x="-600" y="-290" width="90" height="45" as="geometry" />
         </mxCell>
         <mxCell id="YnR-A7ndvUuwIAnJMYNE-31" value="&lt;div&gt;Kafka Ui&lt;/div&gt;" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;align=center;strokeColor=none;fillColor=#00BEF2;shape=mxgraph.azure.computer;pointerEvents=1;" parent="xXv3uNOaGEDNxveN24DC-9" vertex="1">
@@ -417,7 +417,7 @@
         <mxCell id="YnR-A7ndvUuwIAnJMYNE-64" value="" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/Docker.svg;" parent="xXv3uNOaGEDNxveN24DC-9" vertex="1">
           <mxGeometry y="10.860000000000014" width="28.39" height="23.28" as="geometry" />
         </mxCell>
-        <mxCell id="xXv3uNOaGEDNxveN24DC-10" value="" style="group" vertex="1" connectable="0" parent="1">
+        <mxCell id="xXv3uNOaGEDNxveN24DC-10" value="" style="group" parent="1" vertex="1" connectable="0">
           <mxGeometry x="520" y="-30" width="99" height="80" as="geometry" />
         </mxCell>
         <mxCell id="YnR-A7ndvUuwIAnJMYNE-17" value="Postgres" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" parent="xXv3uNOaGEDNxveN24DC-10" vertex="1">
@@ -426,7 +426,7 @@
         <mxCell id="YnR-A7ndvUuwIAnJMYNE-60" value="" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/Docker.svg;" parent="xXv3uNOaGEDNxveN24DC-10" vertex="1">
           <mxGeometry x="70" y="38.11" width="29" height="23.78" as="geometry" />
         </mxCell>
-        <mxCell id="xXv3uNOaGEDNxveN24DC-11" value="" style="group" vertex="1" connectable="0" parent="1">
+        <mxCell id="xXv3uNOaGEDNxveN24DC-11" value="" style="group" parent="1" vertex="1" connectable="0">
           <mxGeometry x="251.5" y="-260" width="93.5" height="88.69999999999999" as="geometry" />
         </mxCell>
         <mxCell id="YnR-A7ndvUuwIAnJMYNE-15" value="MongoDb" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" parent="xXv3uNOaGEDNxveN24DC-11" vertex="1">
@@ -435,7 +435,7 @@
         <mxCell id="YnR-A7ndvUuwIAnJMYNE-63" value="" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/Docker.svg;" parent="xXv3uNOaGEDNxveN24DC-11" vertex="1">
           <mxGeometry y="60" width="35" height="28.7" as="geometry" />
         </mxCell>
-        <mxCell id="xXv3uNOaGEDNxveN24DC-12" value="" style="group" vertex="1" connectable="0" parent="1">
+        <mxCell id="xXv3uNOaGEDNxveN24DC-12" value="" style="group" parent="1" vertex="1" connectable="0">
           <mxGeometry x="-270" y="-1180" width="109.63" height="32.5" as="geometry" />
         </mxCell>
         <mxCell id="YnR-A7ndvUuwIAnJMYNE-59" value="Bus : Kafka" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="xXv3uNOaGEDNxveN24DC-12" vertex="1">

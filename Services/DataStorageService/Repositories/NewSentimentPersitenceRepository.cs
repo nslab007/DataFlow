@@ -1,4 +1,5 @@
-﻿using DataStorageService.Entities.Vantage;
+﻿using DataStorageService.DTOs;
+using DataStorageService.Entities.Vantage;
 using DataStorageService.StorageDbContext;
 using Microsoft.EntityFrameworkCore;
 
@@ -35,21 +36,57 @@ namespace DataStorageService.Services
             }
         }
 
-        public async Task<FeedEntity?> GetByIdAsync(long feedId, CancellationToken cancellationToken)
+        public async Task<FeedDto?> GetByIdAsync(long feedId, CancellationToken cancellationToken)
         {
             using var dbContext = _dbContextFactory.CreateDbContext();
-            var feed = await dbContext.Feeds.FirstOrDefaultAsync(x => x.Id == feedId, cancellationToken);
+            var feed = await dbContext
+                .Feeds
+                .Select(x => new FeedDto
+                {
+                    Id = x.Id,
+                    Title = x.Title,
+                    Url = x.Url,
+                    TimePublished = x.TimePublished,
+                    Authors = x.Authors,
+                    Summary = x.Summary,
+                    BannerImageUrl = x.BannerImageUrl,
+                    Source = x.Source,
+                    CategoryWithinSource = x.CategoryWithinSource,
+                    SourceDomain = x.SourceDomain,
+                    OverallSentimentScore = x.OverallSentimentScore,
+                    OverallSentimentLabel = x.OverallSentimentLabel,
+                    Tickers = x.NewSentimentResultEntity.Tickers // From the parent entity
+                })
+                .FirstOrDefaultAsync(x => x.Id == feedId, cancellationToken);
             return feed;
         }
 
-        public async Task<List<FeedEntity>?> GetAllAsync(CancellationToken cancellationToken)
+        public async Task<List<FeedDto>?> GetAllAsync(CancellationToken cancellationToken)
         {
             using var dbContext = _dbContextFactory.CreateDbContext();
-            var feeds = await dbContext.Feeds.ToListAsync(cancellationToken);
+            var feeds = await dbContext
+                .Feeds
+                .Select(x => new FeedDto
+                {
+                    Id = x.Id,
+                    Title = x.Title,
+                    Url = x.Url,
+                    TimePublished = x.TimePublished,
+                    Authors = x.Authors,
+                    Summary = x.Summary,
+                    BannerImageUrl = x.BannerImageUrl,
+                    Source = x.Source,
+                    CategoryWithinSource = x.CategoryWithinSource,
+                    SourceDomain = x.SourceDomain,
+                    OverallSentimentScore = x.OverallSentimentScore,
+                    OverallSentimentLabel = x.OverallSentimentLabel,
+                    Tickers = x.NewSentimentResultEntity.Tickers // From the parent entity
+                })
+                .ToListAsync(cancellationToken);
             return feeds;
         }
 
-        public async Task<List<FeedEntity>?> GetLatestAsync(int count, CancellationToken cancellationToken)
+        public async Task<List<FeedDto>?> GetLatestAsync(int count, CancellationToken cancellationToken)
         {
             if (count <= 0)
             {
@@ -60,6 +97,22 @@ namespace DataStorageService.Services
                 .Feeds
                 .OrderByDescending(x => x.Id)
                 .Take(count)
+                .Select(x => new FeedDto
+                {
+                    Id = x.Id,
+                    Title = x.Title,
+                    Url = x.Url,
+                    TimePublished = x.TimePublished,
+                    Authors = x.Authors, 
+                    Summary = x.Summary,
+                    BannerImageUrl = x.BannerImageUrl,
+                    Source = x.Source,
+                    CategoryWithinSource = x.CategoryWithinSource,
+                    SourceDomain = x.SourceDomain,
+                    OverallSentimentScore = x.OverallSentimentScore,
+                    OverallSentimentLabel = x.OverallSentimentLabel,
+                    Tickers = x.NewSentimentResultEntity.Tickers // From the parent entity
+                })
                 .ToListAsync(cancellationToken);
             return feeds;
         }

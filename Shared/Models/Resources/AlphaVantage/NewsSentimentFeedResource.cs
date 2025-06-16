@@ -14,5 +14,7 @@
         public string SourceDomain { get; set; }
         public float OverallSentimentScore { get; set; }
         public string OverallSentimentLabel { get; set; }
+
+        public string Tickers { get; set; } /* Added field : not from AlphaVantage, From the parent entity */
     }
 }
