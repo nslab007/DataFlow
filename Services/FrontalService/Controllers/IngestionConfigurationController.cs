@@ -7,7 +7,7 @@ namespace FrontalService.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    //[Authorize]
+    [Authorize]
     public class IngestionConfigurationController : ControllerBase
     {
         private readonly IIngestionConfigurationCommunicationService ingestionConfigurationCommunicationService;
@@ -25,6 +25,13 @@ namespace FrontalService.Controllers
             {
                 return NotFound("No ingestion configurations found.");
             }
+            return Ok(configurations);
+        }
+
+        [HttpGet("all/active")]
+        public ActionResult<IEnumerable<IngestionConfigurationResource>> GetAllActiveAsync(CancellationToken cancellationToken)
+        {
+            var configurations = ingestionConfigurationCommunicationService.GetAllActiveAsync(cancellationToken);
             return Ok(configurations);
         }
 

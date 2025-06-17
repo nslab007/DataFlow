@@ -21,7 +21,7 @@ namespace DataCollectionService.Controllers
             return Ok(configurations);
         }
 
-        [HttpGet("all/enabled")]
+        [HttpGet("all/active")]
         public ActionResult<IEnumerable<IngestionConfigurationResource>> GetAllActive()
         {
             var configurations = ingestionConfigurationService.GetAllActiveConfigurations();

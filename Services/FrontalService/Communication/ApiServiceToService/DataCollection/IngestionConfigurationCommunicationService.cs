@@ -19,6 +19,15 @@ namespace FrontalService.Communication.ApiServiceToService.DataCollection
             return configurations;
         }
 
+        public async Task<IEnumerable<IngestionConfigurationResource>?> GetAllActiveAsync(CancellationToken cancellationToken)
+        {
+            var configurationsResponse = await httpClient.GetAsync("all/active", cancellationToken);
+            configurationsResponse.EnsureSuccessStatusCode();
+            var configurations = await configurationsResponse.Content
+                .ReadFromJsonAsync<IEnumerable<IngestionConfigurationResource>>(cancellationToken);
+            return configurations;
+        }
+
         public async Task<IngestionConfigurationResource?> GetByIdAsync(long configurationId, CancellationToken cancellationToken)
         {
             var configurationResponse = await httpClient.GetAsync($"{configurationId}", cancellationToken);

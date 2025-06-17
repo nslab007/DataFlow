@@ -1,12 +1,25 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { IngestionConfigurationService } from '../../../services/features/settings/ingestion-configuration.service';
+import { IngestionConfigurationResource } from '../../../models/ingestion-configuration.resource';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatListModule } from '@angular/material/list';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import { MatIconModule } from '@angular/material/icon';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [],
+  imports: [FormsModule, MatToolbarModule, MatListModule, MatButtonToggleModule, MatIconModule],
   templateUrl: './settings.component.html',
-  styleUrl: './settings.component.scss'
+  styleUrl: './settings.component.scss',
 })
-export class SettingsComponent {
-
+export class SettingsComponent implements OnInit {
+  public ingestionConfigs: IngestionConfigurationResource[] = [];
+  constructor(private ingestionConfigService: IngestionConfigurationService) {}
+  ngOnInit(): void {
+    this.ingestionConfigService
+      .getAllIngestionConfigurations$()
+      .subscribe((x) => (this.ingestionConfigs = x));
+  }
 }

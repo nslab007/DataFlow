@@ -1,1 +1,22 @@
-<p>settings works!</p>
+<!-- <mat-toolbar-row class="tool-bar-style"></mat-toolbar-row> -->
+
+<mat-list>
+  @for (config of ingestionConfigs; track $index) {
+  <mat-list-item>
+    {{ config.function }}
+    {{ config.tickers }}
+
+    <mat-button-toggle-group
+      [value]="config.enabled.toString()"
+      (change)="config.enabled = $event.value === 'true'" 
+    >
+      <mat-button-toggle value="true">
+        <mat-icon class="icon-green">check_circle</mat-icon>
+      </mat-button-toggle>
+      <mat-button-toggle value="false">
+        <mat-icon class="icon-red">cancel</mat-icon>
+      </mat-button-toggle>
+    </mat-button-toggle-group>
+  </mat-list-item>
+  }
+</mat-list>
