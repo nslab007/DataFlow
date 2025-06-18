@@ -4,6 +4,7 @@
   align-items: center;
   height: 100vh;
   align-content: center;
+  background-color: var(--clr-primary-100);
 }
 
 .form {
@@ -32,4 +33,5 @@
   margin-top: 20px;
   width: fit-content;
   height: 55px;
+  background-color: var(--clr-secondary-200);
 }

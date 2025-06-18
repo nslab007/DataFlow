@@ -34,12 +34,9 @@
   display: none !important;
 }
 
-::ng-deep mat-button-toggle.mat-button-toggle.mat-button-toggle-appearance-standard.mat-button-toggle-checked {
-    background-color: var(--clr-secondary-100);
-}
-
-::ng-deep mat-button-toggle.mat-button-toggle.mat-button-toggle-appearance-standard {
-    background-color: var(--clr-primary-100);
+::ng-deep
+  mat-button-toggle.mat-button-toggle.mat-button-toggle-appearance-standard.mat-button-toggle-checked {
+  background-color: var(--clr-primary-100);
 }
 
 .inter-ticker-spacing {
@@ -56,5 +53,5 @@
 .list-fn-tickers {
   width: 50%;
   min-width: 100px;
-  background-color: var(--clr-primary-100);
+  background-color: white;
 }
