@@ -3,14 +3,23 @@ import { IngestionConfigurationService } from '../../../services/features/settin
 import { IngestionConfigurationResource } from '../../../models/ingestion-configuration.resource';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatListModule } from '@angular/material/list';
-import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import {
+  MatButtonToggleChange,
+  MatButtonToggleModule,
+} from '@angular/material/button-toggle';
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [FormsModule, MatToolbarModule, MatListModule, MatButtonToggleModule, MatIconModule],
+  imports: [
+    FormsModule,
+    MatToolbarModule,
+    MatListModule,
+    MatButtonToggleModule,
+    MatIconModule,
+  ],
   templateUrl: './settings.component.html',
   styleUrl: './settings.component.scss',
 })
@@ -21,5 +30,15 @@ export class SettingsComponent implements OnInit {
     this.ingestionConfigService
       .getAllIngestionConfigurations$()
       .subscribe((x) => (this.ingestionConfigs = x));
+  }
+
+  onToggleChanged(
+    event: MatButtonToggleChange,
+    configuration: IngestionConfigurationResource
+  ) {
+    configuration.enabled = event.value === 'true';
+    this.ingestionConfigService
+      .updateConfiguration$(configuration)
+      .subscribe((x) => console.log('updated', x));
   }
 }

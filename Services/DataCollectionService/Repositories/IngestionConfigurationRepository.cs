@@ -16,13 +16,18 @@ namespace DataCollectionService.Repositories
         public IEnumerable<IngestionConfigurationEntity> GetAll()
         {
             using var dbContext = dbContextFactory.CreateDbContext();
-            return dbContext.IngestionConfigurations.ToList();
+            return dbContext.IngestionConfigurations
+                .OrderBy(x => x.Id)
+                .ToList();
         }
 
         public IEnumerable<IngestionConfigurationEntity> GetAllActive()
         {
             using var dbContext = dbContextFactory.CreateDbContext();
-            return dbContext.IngestionConfigurations.Where(x => x.Enabled == true).ToList();
+            return dbContext.IngestionConfigurations
+                .Where(x => x.Enabled == true)
+                .OrderBy(x => x.Id)
+                .ToList();
         }
 
         public IngestionConfigurationEntity? GetById(int id)

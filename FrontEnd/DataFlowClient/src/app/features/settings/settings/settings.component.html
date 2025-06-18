@@ -1,22 +1,28 @@
 <!-- <mat-toolbar-row class="tool-bar-style"></mat-toolbar-row> -->
 
-<mat-list>
-  @for (config of ingestionConfigs; track $index) {
-  <mat-list-item>
-    {{ config.function }}
-    {{ config.tickers }}
-
-    <mat-button-toggle-group
-      [value]="config.enabled.toString()"
-      (change)="config.enabled = $event.value === 'true'" 
-    >
-      <mat-button-toggle value="true">
-        <mat-icon class="icon-green">check_circle</mat-icon>
-      </mat-button-toggle>
-      <mat-button-toggle value="false">
-        <mat-icon class="icon-red">cancel</mat-icon>
-      </mat-button-toggle>
-    </mat-button-toggle-group>
-  </mat-list-item>
-  }
-</mat-list>
+<diV class="tickers-function-container">
+  <mat-list class="list-fn-tickers">
+    @for (config of ingestionConfigs; track config.id) {
+    <mat-list-item class="inter-ticker-spacing">
+      <span class="option-line-container">
+        <span class="flex-auto spacing-horizontal">
+          {{ config.function }}
+        </span>
+        <span class="spacing-horizontal"> {{ config.tickers }} </span>
+        <mat-button-toggle-group
+          class="flex-none spacing-horizontal"
+          [value]="config.enabled.toString()"
+          (change)="onToggleChanged($event, config)"
+        >
+          <mat-button-toggle value="true">
+            <mat-icon class="icon-green">check_circle</mat-icon>
+          </mat-button-toggle>
+          <mat-button-toggle value="false">
+            <mat-icon class="icon-red">cancel</mat-icon>
+          </mat-button-toggle>
+        </mat-button-toggle-group>
+      </span>
+    </mat-list-item>
+    }
+  </mat-list>
+</diV>

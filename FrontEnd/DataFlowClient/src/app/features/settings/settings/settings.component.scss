@@ -1,6 +1,5 @@
-
 .tool-bar-style {
-    background-color: red;
+  background-color: red;
 }
 
 .icon-red {
@@ -9,4 +8,53 @@
 
 .icon-green {
   color: green; /* Rouge plus foncé */
+}
+
+.option-line-container {
+  display: flex;
+}
+
+.flex-auto {
+  flex: auto;
+}
+
+.flex-none {
+  flex: none;
+}
+
+.spacing-horizontal {
+  margin-left: 20px;
+  margin-right: 20px;
+
+  display: inline-flex;
+  align-items: center;
+}
+
+::ng-deep mat-pseudo-checkbox {
+  display: none !important;
+}
+
+::ng-deep mat-button-toggle.mat-button-toggle.mat-button-toggle-appearance-standard.mat-button-toggle-checked {
+    background-color: var(--clr-secondary-100);
+}
+
+::ng-deep mat-button-toggle.mat-button-toggle.mat-button-toggle-appearance-standard {
+    background-color: var(--clr-primary-100);
+}
+
+.inter-ticker-spacing {
+  margin-bottom: 10px;
+}
+
+.tickers-function-container {
+  margin-top: 20px;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+}
+
+.list-fn-tickers {
+  width: 50%;
+  min-width: 100px;
+  background-color: var(--clr-primary-100);
 }
