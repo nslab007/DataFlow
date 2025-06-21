@@ -52,4 +52,12 @@ export class IngestionSettingsComponent implements OnInit {
       .updateConfiguration$(configuration)
       .subscribe((x) => console.log('updated', x));
   }
+
+  onDeleteClick(configuration: IngestionConfigurationResource): void {
+    
+  }
+
+  onAddClicked() {
+
+  }
 }
