@@ -4,7 +4,7 @@
   align-items: center;
   height: 100vh;
   align-content: center;
-  background-color: var(--clr-primary-100);
+  background-color: var(--clr-secondary-300);
 }
 
 .form {
@@ -17,6 +17,7 @@
   padding: 50px;
   max-width: 700px;
   width: 70vh;
+    background-color: var(--clr-secondary-50);
 }
 
 .element-vertical-separator {
@@ -33,5 +34,5 @@
   margin-top: 20px;
   width: fit-content;
   height: 55px;
-  background-color: var(--clr-secondary-200);
+  background-color: var(--clr-secondary-100);
 }

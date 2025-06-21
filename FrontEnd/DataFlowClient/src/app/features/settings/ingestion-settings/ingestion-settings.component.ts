@@ -7,11 +7,16 @@ import {
   MatButtonToggleChange,
   MatButtonToggleModule,
 } from '@angular/material/button-toggle';
+
+import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
+import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+
 
 @Component({
-  selector: 'app-settings',
+  selector: 'app-ingestion-settings',
   standalone: true,
   imports: [
     FormsModule,
@@ -19,11 +24,15 @@ import { FormsModule } from '@angular/forms';
     MatListModule,
     MatButtonToggleModule,
     MatIconModule,
+    MatSidenavModule,
+    MatFormField,
+    MatLabel,
+    MatCheckboxModule
   ],
-  templateUrl: './settings.component.html',
-  styleUrl: './settings.component.scss',
+  templateUrl: './ingestion-settings.component.html',
+  styleUrl: './ingestion-settings.component.scss',
 })
-export class SettingsComponent implements OnInit {
+export class IngestionSettingsComponent implements OnInit {
   public ingestionConfigs: IngestionConfigurationResource[] = [];
   constructor(private ingestionConfigService: IngestionConfigurationService) {}
   ngOnInit(): void {

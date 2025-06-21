@@ -1,0 +1,24 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav mode="side" opened class="sidenav">
+    <div class="sidenav-items">
+      <a
+        class="item"
+        mat-button
+        routerLink="tickers"
+        routerLinkActive="router-link-active"
+        >Tickers</a
+      >
+      <a
+        class="item"
+        mat-button
+        routerLink="preferences"
+        routerLinkActive="router-link-active"
+        >Preferences</a
+      >
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>

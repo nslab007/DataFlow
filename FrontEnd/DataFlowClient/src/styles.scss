@@ -1,34 +1,41 @@
 /* You can add global styles to this file, and also import other style files */
 
-@use '@angular/material' as mat;
+@use "@angular/material" as mat;
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
 
 // Vos variables CSS (gardez-les)
 :root {
-	--clr-primary-50: #e1f8fc;
-	--clr-primary-100: #b4eef7;
-	--clr-primary-200: #83e3f2;
-	--clr-primary-300: #51d7eb;
-	--clr-primary-400: #2ccee6;
-	--clr-primary-500: #11c5e1;
-	--clr-primary-600: #0db4cd;
-	--clr-primary-700: #089fb2;
-	--clr-primary-800: #048b9a;
-	--clr-primary: var(--clr-primary-800);
-	--clr-primary-900: #00686e;
-	--clr-secondary-50: #e0f3ef;
-	--clr-secondary-100: #b3e1d5;
-	--clr-secondary-200: #82cdba;
-	--clr-secondary-300: #50b99f;
-	--clr-secondary-400: #2aaa8c;
-	--clr-secondary-500: #049a79;
-	--clr-secondary: var(--clr-secondary-500);
-	--clr-secondary-600: #028d6d;
-	--clr-secondary-700: #007d5e;
-	--clr-secondary-800: #006d50;
-	--clr-secondary-900: #005135;
+  --clr-primary-50: #e1f8fc;
+  --clr-primary-100: #b4eef7;
+  --clr-primary-200: #83e3f2;
+  --clr-primary-300: #51d7eb;
+  --clr-primary-400: #2ccee6;
+  --clr-primary-500: #11c5e1;
+  --clr-primary-600: #0db4cd;
+  --clr-primary-700: #089fb2;
+  --clr-primary-800: #048b9a;
+  --clr-primary: var(--clr-primary-800);
+  --clr-primary-900: #00686e;
+  --clr-secondary-50: #e0f3ef;
+  --clr-secondary-100: #b3e1d5;
+  --clr-secondary-200: #82cdba;
+  --clr-secondary-300: #50b99f;
+  --clr-secondary-400: #2aaa8c;
+  --clr-secondary-500: #049a79;
+  --clr-secondary: var(--clr-secondary-500);
+  --clr-secondary-600: #028d6d;
+  --clr-secondary-700: #007d5e;
+  --clr-secondary-800: #006d50;
+  --clr-secondary-900: #005135;
+  --background: #f8f9fa22;
 }
 
 // Convertir en palette Material
@@ -44,9 +51,17 @@ $custom-primary: (
   800: #048b9a,
   900: #00686e,
   contrast: (
-    50: black, 100: black, 200: black, 300: black, 400: black,
-    500: white, 600: white, 700: white, 800: white, 900: white,
-  )
+    50: black,
+    100: black,
+    200: black,
+    300: black,
+    400: black,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  ),
 );
 
 $custom-secondary: (
@@ -61,21 +76,37 @@ $custom-secondary: (
   800: #006d50,
   900: #005135,
   contrast: (
-    50: black, 100: black, 200: black, 300: black, 400: white,
-    500: white, 600: white, 700: white, 800: white, 900: white,
-  )
+    50: black,
+    100: black,
+    200: black,
+    300: black,
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  ),
 );
 
-$primary: mat.define-palette($custom-primary, 800); // Utilise votre --clr-primary (800)
-$accent: mat.define-palette($custom-primary, 500);  // Utilise votre --clr-secondary (500)
+$primary: mat.define-palette(
+  $custom-primary,
+  800
+); // Utilise votre --clr-primary (800)
+$accent: mat.define-palette(
+  $custom-primary,
+  500
+); // Utilise votre --clr-secondary (500)
 $warn: mat.define-palette(mat.$red-palette);
 
-$theme: mat.define-light-theme((
-  color: (
-    primary: $primary,
-    accent: $accent,
-    warn: $warn
-  ),
-));
+$theme: mat.define-light-theme(
+  (
+    color: (
+      primary: $primary,
+      accent: $accent,
+      warn: $warn,
+    ),
+  )
+);
 
 @include mat.all-component-themes($theme);
