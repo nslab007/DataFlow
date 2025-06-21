@@ -13,6 +13,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatButtonModule } from '@angular/material/button';
 
 
 @Component({
@@ -27,7 +28,8 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     MatSidenavModule,
     MatFormField,
     MatLabel,
-    MatCheckboxModule
+    MatCheckboxModule,
+    MatButtonModule
   ],
   templateUrl: './ingestion-settings.component.html',
   styleUrl: './ingestion-settings.component.scss',
