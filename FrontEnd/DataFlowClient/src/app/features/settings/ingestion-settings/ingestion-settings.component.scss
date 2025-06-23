@@ -1,17 +1,8 @@
+
+@import 'shared.scss';
+
 .tool-bar-style {
   background-color: red;
-}
-
-.icon-red {
-  color: red; /* Rouge Material Design */
-}
-
-.icon-green {
-  color: green; /* Rouge plus foncé */
-}
-
-.icon-orange {
-  color: orange; /* Rouge plus foncé */
 }
 
 .option-line-container {
@@ -58,4 +49,21 @@
   width: 50%;
   min-width: 100px;
   background-color: white;
+}
+
+.flat-icon-button {
+  border-radius: 4px !important; // carré ou très léger arrondi
+  padding: 4px !important;
+  height: 36px;
+  width: auto; // pas de cercle
+  min-width: unset;
+  min-height: unset;
+
+  .mat-icon {
+    font-size: 20px;
+  }
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.04); // même effet que mat-toggle
+  }
 }

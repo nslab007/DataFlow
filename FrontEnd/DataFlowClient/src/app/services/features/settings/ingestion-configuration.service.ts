@@ -52,6 +52,22 @@ export class IngestionConfigurationService extends BaseService {
     );
   }
 
+public createConfiguration$(
+    ingestionConfig: IngestionConfigurationResource
+  ): Observable<IngestionConfigurationResource> {
+    var headers = this.getGenericHeader();
+    const ingestConfigUrl = new URL(
+      this.ingestionConfigurationApi,
+      this.configurationService.getConfiguration().apiUrl
+    );
+    const getActiveConfigurationUrl = new URL('', ingestConfigUrl.href);
+    return this.httpClient.post<IngestionConfigurationResource>(
+      getActiveConfigurationUrl.href,
+      ingestionConfig,
+      { headers: headers }
+    );
+  }
+
   public updateConfiguration$(
     ingestionConfig: IngestionConfigurationResource
   ): Observable<IngestionConfigurationResource> {
@@ -64,6 +80,21 @@ export class IngestionConfigurationService extends BaseService {
     return this.httpClient.put<IngestionConfigurationResource>(
       getActiveConfigurationUrl.href,
       ingestionConfig,
+      { headers: headers }
+    );
+  }
+
+  public deleteConfiguration$(
+    idConfig: number
+  ): Observable<object> {
+    var headers = this.getGenericHeader();
+    const ingestConfigUrl = new URL(
+      this.ingestionConfigurationApi,
+      this.configurationService.getConfiguration().apiUrl
+    );
+    const getActiveConfigurationUrl = new URL(`${idConfig}`, ingestConfigUrl.href);
+    return this.httpClient.delete(
+      getActiveConfigurationUrl.href,
       { headers: headers }
     );
   }

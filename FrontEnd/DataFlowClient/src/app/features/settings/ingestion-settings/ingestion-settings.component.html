@@ -21,18 +21,16 @@
           </mat-button-toggle>
         </mat-button-toggle-group>
 
-        <button mat-button>
-          <mat-icon class="icon-red" (click)="onDeleteClick(config)"
-            >delete_forever</mat-icon
-          >
+        <button mat-icon-button (click)="onDeleteClick(config)">
+          <mat-icon class="icon-red">delete_forever</mat-icon>
         </button>
       </span>
     </mat-list-item>
 
     }
   </mat-list>
-  <button mat-button>
-    <mat-icon class="icon-red" (click)="onAddClicked()">add</mat-icon>
+  <button mat-button (click)="onAddClicked()">
+    <mat-icon class="icon-red">add</mat-icon>
     Add ticker
   </button>
 </diV>
