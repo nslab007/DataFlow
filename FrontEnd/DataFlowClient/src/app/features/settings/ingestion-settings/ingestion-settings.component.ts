@@ -15,6 +15,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { IngestionSettingsCreationDialogComponent } from './ingestion-settings-creation-dialog/ingestion-settings-creation-dialog.component';
+import { filter } from 'rxjs';
 
 @Component({
   selector: 'app-ingestion-settings',
@@ -42,9 +43,13 @@ export class IngestionSettingsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.ingestionConfigService
-      .getAllIngestionConfigurations$()
-      .subscribe((x) => (this.ingestionConfigs = x));
+    this.ingestionConfigService.getAllIngestionConfigurations$().subscribe({
+      next: (x) => (this.ingestionConfigs = x),
+      error: (err) => {
+        console.log(err);
+        this.ingestionConfigs = [];
+      },
+    });
   }
 
   onToggleChanged(
@@ -73,6 +78,21 @@ export class IngestionSettingsComponent implements OnInit {
     );
     dialogRef
       .afterClosed()
+      .pipe(filter((x) => x != null))
+      .subscribe(
+        (x) => (this.ingestionConfigs = [x, ...this.ingestionConfigs])
+      );
+  }
+
+  protected onDoubleClicked(
+    configuration: IngestionConfigurationResource
+  ): void {
+    const dialogRef = this.matDialog.open(
+      IngestionSettingsCreationDialogComponent
+    );
+    dialogRef
+      .afterClosed()
+      .pipe(filter((x) => x != null))
       .subscribe(
         (x) => (this.ingestionConfigs = [x, ...this.ingestionConfigs])
       );

@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BaseService } from '../../base-service';
 import { ConfigurationService } from '../../../configuration/configuration.service';
-import { Observable } from 'rxjs';
+import { catchError, Observable, of } from 'rxjs';
 import { IngestionConfigurationResource } from '../../../models/ingestion-configuration.resource';
 
 @Injectable({
@@ -46,13 +46,21 @@ export class IngestionConfigurationService extends BaseService {
       this.configurationService.getConfiguration().apiUrl
     );
     const getActiveConfigurationUrl = new URL('all', ingestConfigUrl.href);
-    return this.httpClient.get<IngestionConfigurationResource[]>(
-      getActiveConfigurationUrl.href,
-      { headers: headers }
-    );
+    return this.httpClient
+      .get<IngestionConfigurationResource[]>(getActiveConfigurationUrl.href, {
+        headers: headers,
+      })
+      .pipe(
+        catchError((err) => {
+          if (err.status === 404) {
+            return of([]);
+          }
+          throw err;
+        })
+      );
   }
 
-public createConfiguration$(
+  public createConfiguration$(
     ingestionConfig: IngestionConfigurationResource
   ): Observable<IngestionConfigurationResource> {
     var headers = this.getGenericHeader();
@@ -84,18 +92,18 @@ public createConfiguration$(
     );
   }
 
-  public deleteConfiguration$(
-    idConfig: number
-  ): Observable<object> {
+  public deleteConfiguration$(idConfig: number): Observable<object> {
     var headers = this.getGenericHeader();
     const ingestConfigUrl = new URL(
       this.ingestionConfigurationApi,
       this.configurationService.getConfiguration().apiUrl
     );
-    const getActiveConfigurationUrl = new URL(`${idConfig}`, ingestConfigUrl.href);
-    return this.httpClient.delete(
-      getActiveConfigurationUrl.href,
-      { headers: headers }
+    const getActiveConfigurationUrl = new URL(
+      `${idConfig}`,
+      ingestConfigUrl.href
     );
+    return this.httpClient.delete(getActiveConfigurationUrl.href, {
+      headers: headers,
+    });
   }
 }

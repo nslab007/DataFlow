@@ -1,5 +1,4 @@
-
-@import 'shared.scss';
+@import "shared.scss";
 
 .tool-bar-style {
   background-color: red;
@@ -43,11 +42,12 @@
   align-items: center;
   justify-content: center;
   display: flex;
+  flex: auto;
 }
 
 .list-fn-tickers {
-  width: 50%;
-  min-width: 100px;
+  width: 60%;
+  min-width: 400px;
   background-color: white;
 }
 
@@ -66,4 +66,20 @@
   &:hover {
     background-color: rgba(0, 0, 0, 0.04); // même effet que mat-toggle
   }
+}
+
+.ingestion-settings-container {
+  display: flex;
+  flex-direction: row;
+}
+
+.add-button {
+  flex: none;
+}
+
+.add-button-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 150px;
 }

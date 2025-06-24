@@ -1,36 +1,48 @@
-<diV class="tickers-function-container">
-  <mat-list class="list-fn-tickers">
-    @for (config of ingestionConfigs; track config.id) {
-    <mat-list-item class="inter-ticker-spacing">
-      <span class="option-line-container">
-        <span class="flex-auto spacing-horizontal">
-          {{ config.function }}
+<div class="ingestion-settings-container">
+  <div class="tickers-function-container">
+    @if (ingestionConfigs && ingestionConfigs.length > 0) {
+    <mat-list class="list-fn-tickers">
+      @for (config of ingestionConfigs; track config.id) {
+      <mat-list-item class="inter-ticker-spacing" (dblclick)="onDoubleClicked(config)">
+        <span class="option-line-container">
+          <span class="flex-auto spacing-horizontal">
+            {{ config.function }}
+          </span>
+          <span class="spacing-horizontal"> {{ config.tickers }} </span>
+
+          <mat-button-toggle-group
+            class="flex-none spacing-horizontal"
+            [value]="config.enabled.toString()"
+            (change)="onToggleChanged($event, config)"
+          >
+            <mat-button-toggle value="true">
+              <mat-icon class="icon-green">check_circle</mat-icon>
+            </mat-button-toggle>
+            <mat-button-toggle value="false">
+              <mat-icon class="icon-orange">cancel</mat-icon>
+            </mat-button-toggle>
+          </mat-button-toggle-group>
+
+          <button mat-icon-button (click)="onDeleteClick(config)">
+            <mat-icon class="icon-red">delete_forever</mat-icon>
+          </button>
         </span>
-        <span class="spacing-horizontal"> {{ config.tickers }} </span>
+      </mat-list-item>
 
-        <mat-button-toggle-group
-          class="flex-none spacing-horizontal"
-          [value]="config.enabled.toString()"
-          (change)="onToggleChanged($event, config)"
-        >
-          <mat-button-toggle value="true">
-            <mat-icon class="icon-green">check_circle</mat-icon>
-          </mat-button-toggle>
-          <mat-button-toggle value="false">
-            <mat-icon class="icon-orange">cancel</mat-icon>
-          </mat-button-toggle>
-        </mat-button-toggle-group>
-
-        <button mat-icon-button (click)="onDeleteClick(config)">
-          <mat-icon class="icon-red">delete_forever</mat-icon>
-        </button>
-      </span>
-    </mat-list-item>
-
+      }
+    </mat-list>
     }
-  </mat-list>
-  <button mat-button (click)="onAddClicked()">
-    <mat-icon class="icon-red">add</mat-icon>
-    Add ticker
-  </button>
-</diV>
+  </div>
+
+  <div class="add-button-container">
+    <button
+      mat-stroked-button
+      (click)="onAddClicked()"
+      class="add-button"
+      color="primary"
+    >
+      <mat-icon class="icon-red">add</mat-icon>
+      Add ticker
+    </button>
+  </div>
+</div>
