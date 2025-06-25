@@ -1,0 +1,24 @@
+<h2 mat-dialog-title>Delete Ticker</h2>
+
+<mat-dialog-content>
+  <p class="header-title">Are you sure to delete this Ticker ?</p>
+
+  <div class="delete-buttons-container">
+    <button
+      mat-stroked-button
+      (click)="YesClicked()"
+      color="primary"
+      class="buttons"
+    >
+      Yes
+    </button>
+    <button
+      mat-stroked-button
+      (click)="NoClicked()"
+      color="primary"
+      class="buttons"
+    >
+      No
+    </button>
+  </div>
+</mat-dialog-content>

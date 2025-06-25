@@ -15,7 +15,8 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { IngestionSettingsCreationDialogComponent } from './ingestion-settings-creation-dialog/ingestion-settings-creation-dialog.component';
-import { filter } from 'rxjs';
+import { filter, first, take } from 'rxjs';
+import { IngestionSettingsDeletionComponent } from './ingestion-settings-deletion/ingestion-settings-deletion.component';
 
 @Component({
   selector: 'app-ingestion-settings',
@@ -63,12 +64,22 @@ export class IngestionSettingsComponent implements OnInit {
   }
 
   onDeleteClick(configuration: IngestionConfigurationResource): void {
-    this.ingestionConfigService
-      .deleteConfiguration$(configuration.id)
-      .subscribe((x) => {
-        this.ingestionConfigs = this.ingestionConfigs.filter(
-          (x) => x.id != configuration.id
-        );
+    const deletionDialogRef = this.matDialog.open(
+      IngestionSettingsDeletionComponent
+    );
+    deletionDialogRef
+      .afterClosed()
+      .pipe(first())
+      .subscribe((isDeleted: Boolean) => {
+        if (isDeleted) {
+          this.ingestionConfigService
+            .deleteConfiguration$(configuration.id)
+            .subscribe((x) => {
+              this.ingestionConfigs = this.ingestionConfigs.filter(
+                (x) => x.id != configuration.id
+              );
+            });
+        }
       });
   }
 
@@ -95,8 +106,11 @@ export class IngestionSettingsComponent implements OnInit {
     );
     dialogRef
       .afterClosed()
-      .pipe(filter((updated) => updated != null))
-      .subscribe((updated) => {
+      .pipe(
+        filter((updated) => updated != null),
+        first()
+      )
+      .subscribe((updated: IngestionConfigurationResource) => {
         this.ingestionConfigs = this.ingestionConfigs.map((x) =>
           x.id == configToUpdate.id ? updated : x
         );

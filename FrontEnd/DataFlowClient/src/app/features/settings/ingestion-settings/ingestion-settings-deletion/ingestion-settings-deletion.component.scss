@@ -1,0 +1,17 @@
+@import "../shared.scss";
+
+.delete-buttons-container {
+  display: flex;
+  flex-direction: row;
+  margin-top: 20px;
+}
+
+.buttons {
+  flex: auto;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.header-title {
+  margin-top: 20px;
+}
