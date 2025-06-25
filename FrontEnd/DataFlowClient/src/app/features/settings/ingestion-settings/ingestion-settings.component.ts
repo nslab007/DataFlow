@@ -85,16 +85,21 @@ export class IngestionSettingsComponent implements OnInit {
   }
 
   protected onDoubleClicked(
-    configuration: IngestionConfigurationResource
+    configToUpdate: IngestionConfigurationResource
   ): void {
     const dialogRef = this.matDialog.open(
-      IngestionSettingsCreationDialogComponent
+      IngestionSettingsCreationDialogComponent,
+      {
+        data: configToUpdate,
+      }
     );
     dialogRef
       .afterClosed()
-      .pipe(filter((x) => x != null))
-      .subscribe(
-        (x) => (this.ingestionConfigs = [x, ...this.ingestionConfigs])
-      );
+      .pipe(filter((updated) => updated != null))
+      .subscribe((updated) => {
+        this.ingestionConfigs = this.ingestionConfigs.map((x) =>
+          x.id == configToUpdate.id ? updated : x
+        );
+      });
   }
 }

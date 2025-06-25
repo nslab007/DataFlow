@@ -39,17 +39,28 @@ import { IngestionConfigurationService } from '../../../../services/features/set
 })
 export class IngestionSettingsCreationDialogComponent {
   protected form: FormGroup;
-
+  protected updateMode: boolean = false;
+  protected buttonText: string = 'Create';
   constructor(
     public matDaliogRef: MatDialogRef<IngestionSettingsCreationDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public dialogData: IngestionConfigurationResource,
+    @Inject(MAT_DIALOG_DATA) public data: IngestionConfigurationResource,
     private formBuilder: FormBuilder,
     private ingestionConfigurationService: IngestionConfigurationService
   ) {
+    if (data != null) {
+      this.updateMode = true;
+      this.buttonText = 'Update';
+    }
     this.form = this.formBuilder.group({
-      function: ['', [Validators.required, Validators.minLength(3)]],
-      tickers: ['', [Validators.required, Validators.minLength(3)]],
-      active: ['true'],
+      function: [
+        data?.function ?? '',
+        [Validators.required, Validators.minLength(3)],
+      ],
+      tickers: [
+        data?.tickers ?? '',
+        [Validators.required, Validators.minLength(3)],
+      ],
+      active: [data?.enabled?.toString() ?? 'false '],
     });
   }
 
@@ -57,9 +68,18 @@ export class IngestionSettingsCreationDialogComponent {
     if (this.form.valid) {
       const resource = {
         tickers: this.form.value.tickers,
-        enabled: this.form.value.active === "true",
+        enabled: this.form.value.active === 'true',
         function: this.form.value.function,
       } as IngestionConfigurationResource;
+
+      if (this.updateMode) {
+        resource.id = this.data.id;
+        this.ingestionConfigurationService
+          .updateConfiguration$(resource)
+          .subscribe((x) => this.matDaliogRef.close(x));
+        return;
+      }
+
       this.ingestionConfigurationService
         .createConfiguration$(resource)
         .subscribe((x) => this.matDaliogRef.close(x));
