@@ -25,49 +25,49 @@ export class DashboardComponent implements OnInit, OnDestroy {
         data: [],
       },
     ],
+    animation: true,
+    
+    tooltip: {
+      trigger: 'item',
+    },
   };
 
-  globalBarChartOptions: EChartsOption = {
-    dataset: {
-      source: [
-        ['score', 'amount', 'product'],
-        [89.3, 58212, 'Matcha Latte'],
-        [57.1, 78254, 'Milk Tea'],
-        [74.4, 41032, 'Cheese Cocoa'],
-        [50.1, 12755, 'Cheese Brownie'],
-        [89.7, 20145, 'Matcha Cocoa'],
-        [68.1, 79146, 'Tea'],
-        [19.6, 91852, 'Orange Juice'],
-        [10.6, 101852, 'Lemon Juice'],
-        [32.7, 20112, 'Walnut Brownie'],
-      ],
-    },
-    grid: { containLabel: true },
-    xAxis: { name: 'amount' },
-    yAxis: { type: 'category' },
-    visualMap: {
-      orient: 'horizontal',
-      left: 'center',
-      min: 10,
-      max: 100,
-      text: ['High Score', 'Low Score'],
-      // Map the score column to color
-      dimension: 0,
-      inRange: {
-        color: ['#65B581', '#FFCE34', '#FD665F'],
-      },
-    },
-    series: [
+  barGlobalOptions: EChartsOption = {
+    dataset: [
       {
-        type: 'bar',
-        encode: {
-          // Map the "amount" column to X axis.
-          x: 'amount',
-          // Map the "product" column to Y axis
-          y: 'product',
+        dimensions: ['ticker', 'count'],
+        source: [[]],
+      },
+      {
+        transform: {
+          type: 'sort',
+          config: { dimension: 'count', order: 'desc' },
         },
       },
     ],
+
+    xAxis: {
+      type: 'category',
+      axisLabel: { interval: 0, rotate: 30 },
+    },
+
+    /* Shows and the ticker when hovering a bar */
+    tooltip: {
+      trigger: 'item',
+    },
+
+    yAxis: {},
+    series: {
+      type: 'bar',
+      encode: { x: 'ticker', y: 'count' },
+      datasetIndex: 1,
+
+      /* Shows the count on top of each bar */
+      label: {
+        show: true,
+        position: 'top',
+      },
+    },
   };
 
   constructor(
@@ -109,6 +109,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
         },
       ],
     };
+
+    // Updates the bar
+    (this.barGlobalOptions.dataset as any)[0].source =
+      this.getCounterBar(newCounter);
+    this.barGlobalOptions = { ...this.barGlobalOptions };
   }
 
   private getCounterPie(newCounter: FeedsSentimentCounterResource) {
@@ -118,6 +123,16 @@ export class DashboardComponent implements OnInit, OnDestroy {
       { name: 'neutral', value: newCounter.neutral },
       { name: 'somewhat-bearish', value: newCounter.somewhatBearish },
       { name: 'bearish', value: newCounter.bearish },
+    ];
+  }
+
+  private getCounterBar(newCounter: FeedsSentimentCounterResource) {
+    return [
+      ['bullish', newCounter.bullish],
+      ['somewhat-bullish', newCounter.somewhatBullish],
+      ['neutral', newCounter.neutral],
+      ['somewhat-bearish', newCounter.somewhatBearish],
+      ['bearish', newCounter.bearish],
     ];
   }
 }

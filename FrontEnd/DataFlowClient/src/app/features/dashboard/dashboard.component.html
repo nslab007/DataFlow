@@ -1,13 +1,19 @@
-<div
-  echarts
-  [options]="globalPieChartOptions"
-  [initOpts]="{ renderer: 'canvas' }"
-  style="height: 400px"
-></div>
+<div>
+  <h4>Global (all dates, all tickers)</h4>
 
-<div
-  echarts
-  [options]="globalBarChartOptions"
-  [initOpts]="{ renderer: 'canvas' }"
-  style="height: 400px"
-></div>
+  <div class="global-charts-container">
+    <div
+      echarts
+      [options]="globalPieChartOptions"
+      [initOpts]="{ renderer: 'canvas' }"
+      class="charts-size"
+    ></div>
+
+    <div
+      echarts
+      [options]="barGlobalOptions"
+      [initOpts]="{ renderer: 'canvas' }"
+      class="charts-size"
+    ></div>
+  </div>
+</div>
