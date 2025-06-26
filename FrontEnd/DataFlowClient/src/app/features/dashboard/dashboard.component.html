@@ -17,3 +17,43 @@
     ></div>
   </div>
 </div>
+
+<div>
+  <h4>Global per tickers (all dates)</h4>
+
+  <div class="global-charts-container">
+    <div
+      echarts
+      [options]="globalPieChartOptions"
+      [initOpts]="{ renderer: 'canvas' }"
+      class="charts-size"
+    ></div>
+
+    <div
+      echarts
+      [options]="barGlobalOptions"
+      [initOpts]="{ renderer: 'canvas' }"
+      class="charts-size"
+    ></div>
+  </div>
+</div>
+
+<div>
+  <h4>Time series</h4>
+
+  <div class="global-charts-container">
+    <div
+      echarts
+      [options]="globalPieChartOptions"
+      [initOpts]="{ renderer: 'canvas' }"
+      class="charts-size"
+    ></div>
+
+    <div
+      echarts
+      [options]="barGlobalOptions"
+      [initOpts]="{ renderer: 'canvas' }"
+      class="charts-size"
+    ></div>
+  </div>
+</div>
