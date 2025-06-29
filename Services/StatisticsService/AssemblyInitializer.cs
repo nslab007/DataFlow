@@ -1,7 +1,7 @@
 ﻿using Kafka.Producer;
 using Models.Mapping;
 using Models.Resources.AlphaVantage;
-using MonDbManager;
+using MongoDbManager;
 using StatisticsService.Mappers.AlphaVantage;
 using StatisticsService.MessageHandlers.AlphaVantage;
 using StatisticsService.Models.Mongo;
@@ -18,7 +18,7 @@ namespace StatisticsService
 
             services.AddMongoDbDatabase<FeedSentimentCountersBson>(configuration);
 
-            services.AddSingleton<IFeedSentimentCounterRepository, FeedSentimentCounterRepository>();
+            services.AddScoped<IFeedSentimentCounterRepository, FeedSentimentCounterRepository>();
             services.AddScoped<IEntityResourceMapper<FeedSentimentCountersBson, FeedsSentimentCounterResource>, NewsSentimentFeedBsonToResourceMapper>();
         }
     }

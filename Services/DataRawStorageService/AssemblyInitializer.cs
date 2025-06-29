@@ -3,7 +3,7 @@ using DataRawStorageService.MessageHandlers.AlphaVantage;
 using DataRawStorageService.Models.Mongo.AlphaVantage;
 using DataRawStorageService.Repositories.AlphaVantage;
 using Kafka.Producer;
-using MonDbManager;
+using MongoDbManager;
 
 namespace DataRawStorageService
 {
@@ -15,8 +15,8 @@ namespace DataRawStorageService
             services.AddMongoDbDatabase<NewSentimentResultBson>(configuration);
             services.AddMongoDbDatabase<FeedBson>(configuration);
 
-            services.AddSingleton<INewsSentimentResultRepository, NewsSentimentResultRepository>();
-            services.AddSingleton<IFeedRepository, FeedRepository>();
+            services.AddScoped<INewsSentimentResultRepository, NewsSentimentResultRepository>();
+            services.AddScoped<IFeedRepository, FeedRepository>();
         }
     }
 }

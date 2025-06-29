@@ -1,6 +1,4 @@
 ﻿using DataCollectionService.Models.Vantage;
-using Microsoft.Extensions.Options;
-using MonDbManager.Settings;
 using MongoDB.Driver;
 using MongoDbManager.Repository;
 
@@ -10,9 +8,7 @@ namespace DataRawStorageService.Repositories.AlphaVantage
         EntityRepository<FeedBson>,
         IFeedRepository
     {
-        public FeedRepository(
-            IOptions<MongoDbDatabaseSettings> mongoOptions)
-            : base(mongoOptions) { }
+        public FeedRepository(IMongoDatabase mongoDatabase) : base(mongoDatabase) { }
 
         public async Task<FeedBson> GetByTitleAsync(string title, CancellationToken cancellationToken)
         {

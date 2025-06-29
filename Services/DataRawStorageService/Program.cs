@@ -1,7 +1,7 @@
 using DataCollectionService.Models.Vantage;
 using DataRawStorageService;
 using DataRawStorageService.Models.Mongo.AlphaVantage;
-using MonDbManager;
+using MongoDbManager;
 
 var builder = WebApplication.CreateBuilder(args);
 

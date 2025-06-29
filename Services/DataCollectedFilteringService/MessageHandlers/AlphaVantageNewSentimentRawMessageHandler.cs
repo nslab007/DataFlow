@@ -4,6 +4,7 @@ using DataCollectedFilteringService.Repositories;
 using DataCollectionService.Models.Vantage;
 using Kafka.Consumer.Handler;
 using Kafka.Producer;
+using Microsoft.Extensions.DependencyInjection;
 using Models;
 using System.Text.Json;
 namespace DataCollectedFilteringService.MessageHandlers
@@ -11,17 +12,17 @@ namespace DataCollectedFilteringService.MessageHandlers
     public class AlphaVantageNewSentimentRawMessageHandler : IMessageHandler<string>
     {
         private readonly IKafkaProducerService<string> _kafkaProducer;
-        private readonly IAlphaVantageFeedDeduplicationRepository deduplicationService;
         private readonly IFeedHashGenerator feedHashGenerator;
+        private readonly IServiceScopeFactory serviceScopeFactory;
 
         public AlphaVantageNewSentimentRawMessageHandler(
             IKafkaProducerService<string> kafkaProducer,
-            IAlphaVantageFeedDeduplicationRepository deduplicationService,
-            IFeedHashGenerator feedHashGenerator)
+            IFeedHashGenerator feedHashGenerator,
+            IServiceScopeFactory serviceScopeFactory)
         {
             _kafkaProducer = kafkaProducer;
-            this.deduplicationService = deduplicationService;
             this.feedHashGenerator = feedHashGenerator;
+            this.serviceScopeFactory = serviceScopeFactory;
         }
         public async Task HandleMessageAsync(string message, CancellationToken cancellationToken)
         {
@@ -33,15 +34,20 @@ namespace DataCollectedFilteringService.MessageHandlers
             }
             Console.WriteLine($"[DATA FILTERING] Received message.");
 
+            await using var serviceScope = serviceScopeFactory.CreateAsyncScope();
+            
+            var deduplicationRepository = serviceScope
+                .ServiceProvider.GetRequiredService<IAlphaVantageFeedDeduplicationRepository>();            
+
             var filteredFeeds = new List<Feed>();
             foreach (var feed in data.Data.Feeds)
             {
                 var hash = feedHashGenerator.GenerateHash(feed.Title, feed.TimePublished.ToLongDateString());
-                var existingKey = await deduplicationService.GetAsync(hash, cancellationToken);
+                var existingKey = await deduplicationRepository.GetAsync(hash, cancellationToken);
                 if (existingKey == null)
                 {
                     filteredFeeds.Add(feed);
-                    await deduplicationService.CreateAsync(new AlphaVantageDeduplicationBson
+                    await deduplicationRepository.CreateAsync(new AlphaVantageDeduplicationBson
                     {
                         Hash = hash,
                         PublishDateString = feed.TimePublished.ToLongDateString(),

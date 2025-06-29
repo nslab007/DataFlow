@@ -1,11 +1,12 @@
-﻿using DataCollectedFilteringService.Mongo;
-using DataCollectedFilteringService.Mongo.Initializer;
+﻿using DataCollectedFilteringService.Mongo.Initializer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using MonDbManager.Settings;
+using MongoDB.Driver;
 
-namespace MonDbManager
+namespace MongoDbManager
 {
     public static class MongoDbAssemblyInitializer
     {
@@ -15,6 +16,23 @@ namespace MonDbManager
         {
             const string MONGO_DB_DATABASE_SECTION = "MongoDbDatabase";
             services.Configure<MongoDbDatabaseSettings>(configuration.GetSection(MONGO_DB_DATABASE_SECTION));
+            services.AddSingleton(serviceProvider
+                => serviceProvider.GetRequiredService<IOptions<MongoDbDatabaseSettings>>().Value);
+
+            /* MongoDb client should be a Singleton */
+            services.AddSingleton<IMongoClient>(serviceProvider =>
+            {
+                var mongoDbSettings = serviceProvider.GetRequiredService<MongoDbDatabaseSettings>();
+                return new MongoClient(mongoDbSettings.ConnectionString);
+            });
+
+            /* MongoDb database should be scoped or transient */
+            services.AddScoped(serviceProvider =>
+            {
+                var mongoDbSettings = serviceProvider.GetRequiredService<MongoDbDatabaseSettings>();
+                var mongoClient = serviceProvider.GetRequiredService<IMongoClient>();
+                return mongoClient.GetDatabase(mongoDbSettings.DatabaseName);
+            });
 
             /* 
                 Used for initialization of the database and the collection 

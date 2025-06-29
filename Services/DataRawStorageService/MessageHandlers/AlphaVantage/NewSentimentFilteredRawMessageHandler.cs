@@ -8,16 +8,12 @@ namespace DataRawStorageService.MessageHandlers.AlphaVantage
 {
     public class NewSentimentFilteredRawMessageHandler : IMessageHandler<string>
     {
-        private readonly INewsSentimentResultRepository newsSentimentResultRepository;
-        private readonly IFeedRepository feedRepository;
-
-        public NewSentimentFilteredRawMessageHandler(
-            INewsSentimentResultRepository newsSentimentResultRepository, 
-            IFeedRepository feedRepository)
+        private readonly IServiceScopeFactory serviceScopeFactory;
+        public NewSentimentFilteredRawMessageHandler(IServiceScopeFactory serviceScopeFactory)
         {
-            this.newsSentimentResultRepository = newsSentimentResultRepository;
-            this.feedRepository = feedRepository;
+            this.serviceScopeFactory = serviceScopeFactory;
         }
+
         public async Task HandleMessageAsync(string message, CancellationToken cancellationToken)
         {
             Console.WriteLine($"[DATA RAW STORE] Received message.");
@@ -29,6 +25,13 @@ namespace DataRawStorageService.MessageHandlers.AlphaVantage
             {
                 throw new InvalidOperationException("The received feed is null.");
             }
+
+            using var serviceScope = serviceScopeFactory.CreateAsyncScope();
+            /* As they are scoped and IMessageHandler is singleton */
+            var newsSentimentResultRepository = serviceScope.ServiceProvider
+                .GetRequiredService<INewsSentimentResultRepository>();
+            var feedRepository = serviceScope.ServiceProvider
+                .GetRequiredService<IFeedRepository>();
 
             Console.WriteLine($"[DATA RAW STORE] Received message Id={data.MessageId}, Timestamp={data.Timestamp}");
 

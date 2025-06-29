@@ -21,6 +21,7 @@ namespace StatisticsService.MessageHandlers.AlphaVantage
         {
             using var scope = serviceScopeFactory.CreateScope();
             var feedsCounterRepository = scope.ServiceProvider.GetRequiredService<IFeedSentimentCounterRepository>();
+
             var mapper = scope.ServiceProvider.GetRequiredService<
                 IEntityResourceMapper<FeedSentimentCountersBson, FeedsSentimentCounterResource>>();
 

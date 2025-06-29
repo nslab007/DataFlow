@@ -1,6 +1,6 @@
 using DataCollectedFilteringService;
 using DataCollectedFilteringService.Models.Mongo;
-using MonDbManager;
+using MongoDbManager;
 
 var builder = WebApplication.CreateBuilder(args);
 

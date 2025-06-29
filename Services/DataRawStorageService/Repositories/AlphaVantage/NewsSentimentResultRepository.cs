@@ -1,6 +1,4 @@
 ﻿using DataRawStorageService.Models.Mongo.AlphaVantage;
-using Microsoft.Extensions.Options;
-using MonDbManager.Settings;
 using MongoDB.Driver;
 using MongoDbManager.Repository;
 
@@ -10,9 +8,7 @@ namespace DataRawStorageService.Repositories.AlphaVantage
         EntityRepository<NewSentimentResultBson>,
         INewsSentimentResultRepository
     {
-        public NewsSentimentResultRepository(
-            IOptions<MongoDbDatabaseSettings> mongoOptions)
-            : base(mongoOptions) { }
+        public NewsSentimentResultRepository(IMongoDatabase mongoDatabase) : base(mongoDatabase) { }
 
         public async Task<NewSentimentResultBson> GetByMessageIdAsync(Guid messageId, CancellationToken cancellationToken)
         {

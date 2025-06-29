@@ -1,20 +1,16 @@
-﻿using Microsoft.Extensions.Options;
-using MonDbManager.Settings;
-using MongoDB.Driver;
+﻿using MongoDB.Driver;
 
 namespace MongoDbManager.Repository
 {
-    public abstract class EntityRepository<TBsonEntity> : IDisposable
+    public abstract class EntityRepository<TBsonEntity>
     {
         protected readonly IMongoCollection<TBsonEntity> collection;
-        protected readonly IMongoClient mongoClient;
-        public EntityRepository(IOptions<MongoDbDatabaseSettings> mongoOptions)
+        private readonly IMongoDatabase mongoDatabase;
+        public EntityRepository(IMongoDatabase mongoDatabase)
         {
+            this.mongoDatabase = mongoDatabase;
             var collectionName = typeof(TBsonEntity).Name;
-            mongoClient = new MongoClient(mongoOptions.Value.ConnectionString);
-
-            var database = mongoClient.GetDatabase(mongoOptions.Value.DatabaseName);            
-            collection = database.GetCollection<TBsonEntity>(collectionName);
+            collection = this.mongoDatabase.GetCollection<TBsonEntity>(collectionName);
         }
 
         public async Task CreateAsync(
@@ -42,12 +38,6 @@ namespace MongoDbManager.Repository
                     BypassDocumentValidation = false,
                 },
                 cancellationToken);
-        }
-
-        public virtual void Dispose()
-        {            
-            mongoClient?.Dispose();
-            GC.SuppressFinalize(this);
         }
     }
 }

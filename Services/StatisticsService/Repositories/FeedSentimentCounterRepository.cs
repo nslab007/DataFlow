@@ -1,6 +1,5 @@
 ﻿using Microsoft.Extensions.Options;
 using Models.Resources.AlphaVantage;
-using MonDbManager.Settings;
 using MongoDB.Driver;
 using MongoDbManager.Repository;
 using StatisticsService.Models.Mongo;
@@ -10,10 +9,7 @@ namespace StatisticsService.Repositories
     {
         public static string FEED_COUNTER_KEY_DATE_FORMAT => "yyyy-MM-dd";
         public static string FEED_COUNTER_KEY_GLOBAL => "global";
-        public FeedSentimentCounterRepository(IOptions<MongoDbDatabaseSettings> mongoOptions) : base(mongoOptions)
-        {
-        }
-
+        public FeedSentimentCounterRepository(IMongoDatabase mongoDatabase) : base(mongoDatabase) { }
         public async Task<FeedSentimentCountersBson> GetGlobalAsync(CancellationToken cancellationToken)
         {
             return await GetByIdKeyAsync(FEED_COUNTER_KEY_GLOBAL, cancellationToken);

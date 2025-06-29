@@ -1,6 +1,4 @@
 ﻿using DataCollectedFilteringService.Models.Mongo;
-using Microsoft.Extensions.Options;
-using MonDbManager.Settings;
 using MongoDB.Driver;
 using MongoDbManager.Repository;
 
@@ -10,9 +8,7 @@ namespace DataCollectedFilteringService.Repositories
         EntityRepository<AlphaVantageDeduplicationBson>,
         IAlphaVantageFeedDeduplicationRepository
     {
-        public AlphaVantageFeedDeduplicationRepository(
-            IOptions<MongoDbDatabaseSettings> mongoOptions)
-            : base(mongoOptions) { }
+        public AlphaVantageFeedDeduplicationRepository(IMongoDatabase mongoDatabase) : base(mongoDatabase) { }
 
         public async Task<AlphaVantageDeduplicationBson> GetAsync(string hash, CancellationToken cancellationToken)
         {

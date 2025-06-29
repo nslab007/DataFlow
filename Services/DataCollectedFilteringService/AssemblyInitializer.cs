@@ -1,9 +1,9 @@
 ﻿using Kafka.Producer;
 using DataCollectedFilteringService.MessageHandlers;
 using DataCollectedFilteringService.HashGeneration;
-using MonDbManager;
 using DataCollectedFilteringService.Models.Mongo;
 using DataCollectedFilteringService.Repositories;
+using MongoDbManager;
 namespace DataCollectedFilteringService
 {
     public static class AssemblyInitializer
@@ -17,7 +17,7 @@ namespace DataCollectedFilteringService
             services.AddMongoDbDatabase<AlphaVantageDeduplicationBson>(configuration);
 
             services.AddSingleton<IFeedHashGenerator, FeedHashGenerator>();
-            services.AddSingleton<IAlphaVantageFeedDeduplicationRepository, AlphaVantageFeedDeduplicationRepository>();
+            services.AddScoped<IAlphaVantageFeedDeduplicationRepository, AlphaVantageFeedDeduplicationRepository>();
         }
     }
 }
