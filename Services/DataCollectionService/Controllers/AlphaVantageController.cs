@@ -51,6 +51,19 @@ namespace DataCollectionService.Controllers
             return Ok();
         }
 
+        [HttpGet("news-feed/trigger-publish/{ticker}")]
+        public async Task<IActionResult> TriggerTickeredNewsSentimentRawAsync(
+            string ticker, 
+            CancellationToken cancellationToken)
+        {
+            var configuration = new IngestionConfigurationResource()
+            {
+                Tickers = ticker
+            };
+            await dataCollectorService.CollectAndPublishAsync(configuration, cancellationToken);
+            return Ok();
+        }
+
         [HttpGet("news-feed/trigger-publish-fake")]
         public async Task<IActionResult> TriggerNewsSentimentRawFakeAsync(CancellationToken cancellationToken)
         {

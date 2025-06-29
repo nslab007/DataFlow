@@ -19,8 +19,7 @@ namespace StatisticsService
             services.AddMongoDbDatabase<SentimentCountersBson>(configuration);
 
             services.AddScoped<ISentimentCounterRepository, SentimentCounterRepository>();
-            services.AddScoped<TickerCounterRepository, TickerCounterRepository>();
-
+            services.AddScoped<ITickerCounterRepository, TickerCounterRepository>();
             
             services.AddScoped<IEntityResourceMapper<SentimentCountersBson, FeedsSentimentCounterResource>, NewsSentimentFeedBsonToResourceMapper>();
         }

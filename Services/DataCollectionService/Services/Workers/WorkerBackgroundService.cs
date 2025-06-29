@@ -14,27 +14,31 @@ namespace DataCollectionService.Services.Workers
         protected readonly IDataCollectorService<AlphaVantageNewSentimentResult> _collectorService;
         protected readonly IOptions<TOptions> _options;
         private readonly IKafkaProducerService<string> _kafkaProducerService;
-        private readonly IIngestionConfigurationService ingestionConfigurationService;
+        private readonly IServiceScopeFactory serviceScopeFactory;
 
         public WorkerBackgroundService(
             IDataCollectorService<AlphaVantageNewSentimentResult> collectorService, 
             IOptions<TOptions> options, 
             IKafkaProducerService<string> kafkaProducerService,
-            IIngestionConfigurationService ingestionConfigurationService)
+            IServiceScopeFactory serviceScopeFactory)
         {
             this._collectorService = collectorService;
             this._options = options;
             this._kafkaProducerService = kafkaProducerService;
-            this.ingestionConfigurationService = ingestionConfigurationService;
+            this.serviceScopeFactory = serviceScopeFactory;
         }
 
         protected override async Task ExecuteAsync(CancellationToken cancellationToken)
         {
+            await using var serviceScope = serviceScopeFactory.CreateAsyncScope();
+            var configService = 
+                serviceScope.ServiceProvider.GetRequiredService<IIngestionConfigurationService>();
+            
             while (!cancellationToken.IsCancellationRequested)
             {
                 try
                 {
-                    var ingestionConfigurations = ingestionConfigurationService.GetAllActiveConfigurations()?.ToList() ?? []; 
+                    var ingestionConfigurations = configService.GetAllActiveConfigurations()?.ToList() ?? []; 
                     for (int i = 0; i < ingestionConfigurations.Count; i++)
                     {
                         var config = ingestionConfigurations[i];
@@ -45,6 +49,9 @@ namespace DataCollectionService.Services.Workers
                         }
 
                         var data = await _collectorService.CollectRawAsync(config, cancellationToken);
+
+                        
+
                         Console.WriteLine($"[DATA COLLECTOR - WORKER] just collected data for configuration {config.Id}, Tickers={config.Tickers}.");
                         await _kafkaProducerService.SendAsync(data, cancellationToken);
                     }

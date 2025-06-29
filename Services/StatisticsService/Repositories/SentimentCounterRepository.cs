@@ -8,17 +8,15 @@ namespace StatisticsService.Repositories
         : EntityRepository<SentimentCountersBson>(mongoDatabase), 
         ISentimentCounterRepository
     {
-        public static string FEED_COUNTER_KEY_DATE_FORMAT => "yyyy-MM-dd";
-        public static string FEED_COUNTER_KEY_GLOBAL => "global";
 
         public async Task<SentimentCountersBson> GetSentimentCounterGlobalAsync(CancellationToken cancellationToken)
         {
-            return await GetSentimentCounterByIdKeyAsync(FEED_COUNTER_KEY_GLOBAL, cancellationToken);
+            return await GetSentimentCounterByIdKeyAsync(Constants.FEED_COUNTER_KEY_GLOBAL, cancellationToken);
         }
 
         public async Task<SentimentCountersBson> GetSentimentCounterByDateAsync(DateTime date, CancellationToken cancellationToken)
         {
-            var dateStr = date.ToString(FEED_COUNTER_KEY_DATE_FORMAT);
+            var dateStr = date.ToString(Constants.FEED_COUNTER_KEY_DATE_FORMAT);
             return await GetSentimentCounterByIdKeyAsync(dateStr, cancellationToken);
         }
 
@@ -37,7 +35,7 @@ namespace StatisticsService.Repositories
         {
             /* As feeds can be related to past dates, we do not use current date */
             /* Can be date or 'global' */
-            var idKey = newsSentimentFeedResource.TimePublished.Date.ToString(FEED_COUNTER_KEY_DATE_FORMAT);
+            var idKey = newsSentimentFeedResource.TimePublished.Date.ToString(Constants.FEED_COUNTER_KEY_DATE_FORMAT);
             var sentimentLabel = newsSentimentFeedResource.OverallSentimentLabel.ToLowerInvariant();
 
             // Transactions are not supported on standalone MongoDB instances, so we will not use them here.
@@ -55,7 +53,7 @@ namespace StatisticsService.Repositories
             try
             {
                 await UpdatePerSentimentCounterAsync(idKey, sentimentLabel, cancellationToken);
-                await UpdatePerSentimentCounterAsync(FEED_COUNTER_KEY_GLOBAL, sentimentLabel, cancellationToken);
+                await UpdatePerSentimentCounterAsync(Constants.FEED_COUNTER_KEY_GLOBAL, sentimentLabel, cancellationToken);
                 //session.CommitTransaction(cancellationToken);
             }
             catch (Exception)
