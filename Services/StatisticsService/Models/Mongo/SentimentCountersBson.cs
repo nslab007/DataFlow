@@ -1,7 +1,7 @@
 ﻿using MongoDB.Bson.Serialization.Attributes;
 namespace StatisticsService.Models.Mongo
 {
-    public class FeedSentimentCountersBson
+    public class SentimentCountersBson
     {
         [BsonId]
         public string Id { get; set; } /* Global or per date */

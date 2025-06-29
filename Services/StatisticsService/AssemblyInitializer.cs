@@ -16,10 +16,13 @@ namespace StatisticsService
             services.AddKafkaConsumer<List<NewsSentimentFeedResource>, NewsSentimentTrustedFeedsMessageHandler>(configuration, "NewsSentimentTrustedFeed");
             services.AddKafkaProducer<List<FeedsSentimentCounterResource>>(configuration);
 
-            services.AddMongoDbDatabase<FeedSentimentCountersBson>(configuration);
+            services.AddMongoDbDatabase<SentimentCountersBson>(configuration);
 
-            services.AddScoped<IFeedSentimentCounterRepository, FeedSentimentCounterRepository>();
-            services.AddScoped<IEntityResourceMapper<FeedSentimentCountersBson, FeedsSentimentCounterResource>, NewsSentimentFeedBsonToResourceMapper>();
+            services.AddScoped<ISentimentCounterRepository, SentimentCounterRepository>();
+            services.AddScoped<TickerCounterRepository, TickerCounterRepository>();
+
+            
+            services.AddScoped<IEntityResourceMapper<SentimentCountersBson, FeedsSentimentCounterResource>, NewsSentimentFeedBsonToResourceMapper>();
         }
     }
 }

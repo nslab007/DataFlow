@@ -1,23 +1,22 @@
-﻿using Microsoft.Extensions.Options;
-using MonDbManager.Settings;
+﻿using Microsoft.Extensions.DependencyInjection;
 using MongoDB.Driver;
 
 namespace DataCollectedFilteringService.Mongo.Initializer
 {
     public class MongoDbCollectionInitializer<TCollectionName>         
     {
-        private readonly IOptions<MongoDbDatabaseSettings> options;
+        private readonly IServiceScopeFactory serviceScopeFactory;
 
-        public MongoDbCollectionInitializer(IOptions<MongoDbDatabaseSettings> options)
+        public MongoDbCollectionInitializer(IServiceScopeFactory serviceScopeFactory)
         {
-            this.options = options;
+            this.serviceScopeFactory = serviceScopeFactory;
         }
 
         public void InitializeMongoDbCollections()
         {
+            using var serviceScope = serviceScopeFactory.CreateScope();
+            var database = serviceScope.ServiceProvider.GetRequiredService<IMongoDatabase>();
             var collectionName = typeof(TCollectionName).Name;
-            var mongoClient = new MongoClient(options.Value.ConnectionString);
-            var database = mongoClient.GetDatabase(options.Value.DatabaseName);
             var collection = database.GetCollection<TCollectionName>(collectionName);
             if (collection == null)
             {

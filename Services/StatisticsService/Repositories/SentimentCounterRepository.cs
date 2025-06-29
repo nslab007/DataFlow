@@ -1,36 +1,37 @@
-﻿using Microsoft.Extensions.Options;
-using Models.Resources.AlphaVantage;
+﻿using Models.Resources.AlphaVantage;
 using MongoDB.Driver;
 using MongoDbManager.Repository;
 using StatisticsService.Models.Mongo;
 namespace StatisticsService.Repositories
 {
-    public class FeedSentimentCounterRepository : EntityRepository<FeedSentimentCountersBson>, IFeedSentimentCounterRepository
+    public class SentimentCounterRepository(IMongoDatabase mongoDatabase) 
+        : EntityRepository<SentimentCountersBson>(mongoDatabase), 
+        ISentimentCounterRepository
     {
         public static string FEED_COUNTER_KEY_DATE_FORMAT => "yyyy-MM-dd";
         public static string FEED_COUNTER_KEY_GLOBAL => "global";
-        public FeedSentimentCounterRepository(IMongoDatabase mongoDatabase) : base(mongoDatabase) { }
-        public async Task<FeedSentimentCountersBson> GetGlobalAsync(CancellationToken cancellationToken)
+
+        public async Task<SentimentCountersBson> GetSentimentCounterGlobalAsync(CancellationToken cancellationToken)
         {
-            return await GetByIdKeyAsync(FEED_COUNTER_KEY_GLOBAL, cancellationToken);
+            return await GetSentimentCounterByIdKeyAsync(FEED_COUNTER_KEY_GLOBAL, cancellationToken);
         }
 
-        public async Task<FeedSentimentCountersBson> GetByDateAsync(DateTime date, CancellationToken cancellationToken)
+        public async Task<SentimentCountersBson> GetSentimentCounterByDateAsync(DateTime date, CancellationToken cancellationToken)
         {
             var dateStr = date.ToString(FEED_COUNTER_KEY_DATE_FORMAT);
-            return await GetByIdKeyAsync(dateStr, cancellationToken);
+            return await GetSentimentCounterByIdKeyAsync(dateStr, cancellationToken);
         }
 
-        public async Task<FeedSentimentCountersBson> GetByIdKeyAsync(string idKey, CancellationToken cancellationToken)
+        public async Task<SentimentCountersBson> GetSentimentCounterByIdKeyAsync(string idKey, CancellationToken cancellationToken)
         {
-            var filter = Builders<FeedSentimentCountersBson>.Filter.Eq(x => x.Id, idKey);
+            var filter = Builders<SentimentCountersBson>.Filter.Eq(x => x.Id, idKey);
             var sentimentCounter = await collection
                 .Find(filter)
                 .FirstOrDefaultAsync(cancellationToken);
             return sentimentCounter;
         }
 
-        public async Task UpdateByFeedAsync(
+        public async Task UpdatePerSentimentByFeedAsync(
             NewsSentimentFeedResource newsSentimentFeedResource,
             CancellationToken cancellationToken)
         {
@@ -53,8 +54,8 @@ namespace StatisticsService.Repositories
             */
             try
             {
-                await UpdateCounterAsync(idKey, sentimentLabel, cancellationToken);
-                await UpdateCounterAsync(FEED_COUNTER_KEY_GLOBAL, sentimentLabel, cancellationToken);
+                await UpdatePerSentimentCounterAsync(idKey, sentimentLabel, cancellationToken);
+                await UpdatePerSentimentCounterAsync(FEED_COUNTER_KEY_GLOBAL, sentimentLabel, cancellationToken);
                 //session.CommitTransaction(cancellationToken);
             }
             catch (Exception)
@@ -64,10 +65,10 @@ namespace StatisticsService.Repositories
             }
         }
 
-        private async Task UpdateCounterAsync(string idKey, string sentimentLabel, CancellationToken cancellationToken)
+        private async Task UpdatePerSentimentCounterAsync(string idKey, string sentimentLabel, CancellationToken cancellationToken)
         {
-            var filterDefinition = Builders<FeedSentimentCountersBson>.Filter.Eq(x => x.Id, idKey);
-            var updateDefinition = Builders<FeedSentimentCountersBson>.Update.Inc<long>(sentimentLabel, 1);
+            var filterDefinition = Builders<SentimentCountersBson>.Filter.Eq(x => x.Id, idKey);
+            var updateDefinition = Builders<SentimentCountersBson>.Update.Inc<long>(sentimentLabel, 1);
 
             var updateResult = await collection.UpdateOneAsync(
                 filterDefinition,

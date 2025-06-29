@@ -7,7 +7,7 @@ namespace Kafka.Shared.Settings
         public const string KafkaConsumer = "KafkaConsumers";
         public string GroupId { get; set; }
         public bool EnableAutoCommit { get; set; }
-        public int CollectionRate { get; set; } /* in seconds */
+        public int CollectionRateInMilliseconds { get; set; } /* in milliseconds */
         public AutoOffsetReset AutoOffsetReset { get; set; } = AutoOffsetReset.Latest;
     }
 }

@@ -20,19 +20,19 @@ namespace StatisticsService.MessageHandlers.AlphaVantage
         public async Task HandleMessageAsync(List<NewsSentimentFeedResource> message, CancellationToken cancellationToken)
         {
             using var scope = serviceScopeFactory.CreateScope();
-            var feedsCounterRepository = scope.ServiceProvider.GetRequiredService<IFeedSentimentCounterRepository>();
+            var feedsCounterRepository = scope.ServiceProvider.GetRequiredService<ISentimentCounterRepository>();
 
             var mapper = scope.ServiceProvider.GetRequiredService<
-                IEntityResourceMapper<FeedSentimentCountersBson, FeedsSentimentCounterResource>>();
+                IEntityResourceMapper<SentimentCountersBson, FeedsSentimentCounterResource>>();
 
             foreach (var feed in message)
             {
                 Console.WriteLine($"[STATISTICS] Received feed={feed.Title} Lable={feed.OverallSentimentLabel}");
 
-                await feedsCounterRepository.UpdateByFeedAsync(feed, cancellationToken);
+                await feedsCounterRepository.UpdatePerSentimentByFeedAsync(feed, cancellationToken);
 
-                var globalCounter = await feedsCounterRepository.GetGlobalAsync(cancellationToken);
-                var currentFeedDatedCounter = await feedsCounterRepository.GetByDateAsync(feed.TimePublished, cancellationToken);
+                var globalCounter = await feedsCounterRepository.GetSentimentCounterGlobalAsync(cancellationToken);
+                var currentFeedDatedCounter = await feedsCounterRepository.GetSentimentCounterByDateAsync(feed.TimePublished, cancellationToken);
                 Console.WriteLine($"[STATISTICS] upserted -> {globalCounter}, {currentFeedDatedCounter}");
 
                 var globalResource = mapper.MapToResource(globalCounter);

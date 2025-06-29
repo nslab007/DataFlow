@@ -9,16 +9,16 @@ namespace StatisticsService.Controllers
     public class StatisticsController : ControllerBase
     {
         private const string DateFormat = "yyyy-MM-dd";
-        private readonly IFeedSentimentCounterRepository feedSentimentCounterRepository;
+        private readonly ISentimentCounterRepository feedSentimentCounterRepository;
 
-        public StatisticsController(IFeedSentimentCounterRepository feedSentimentCounterRepository)
+        public StatisticsController(ISentimentCounterRepository feedSentimentCounterRepository)
         {
             this.feedSentimentCounterRepository = feedSentimentCounterRepository;
         }
         [HttpGet("sentiments-counter/global")]
         public async Task<ActionResult<FeedsSentimentCounterResource>> GetGlobalSentimentsCounterAsync(CancellationToken cancellationToken)
         {
-            var globalCounter = await feedSentimentCounterRepository.GetGlobalAsync(cancellationToken);
+            var globalCounter = await feedSentimentCounterRepository.GetSentimentCounterGlobalAsync(cancellationToken);
             return Ok(globalCounter);
         }
 
@@ -38,7 +38,7 @@ namespace StatisticsService.Controllers
             {
                 return BadRequest($"The idKeyDate={idKeyDate} parameter is not a valid date format {DateFormat}.");
             }
-            var counterByKeyDate = await feedSentimentCounterRepository.GetByIdKeyAsync(idKeyDate, cancellationToken);
+            var counterByKeyDate = await feedSentimentCounterRepository.GetSentimentCounterByIdKeyAsync(idKeyDate, cancellationToken);
             return Ok(counterByKeyDate);
         }
     }

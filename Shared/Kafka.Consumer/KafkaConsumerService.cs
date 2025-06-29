@@ -69,7 +69,7 @@ namespace Kafka.Consumer
                     }
 
                     _consumer.Commit(consumeResult);
-                    await Task.Delay(TimeSpan.FromSeconds(_kafkaConsumerSettings.CollectionRate), stoppingToken);
+                    await Task.Delay(TimeSpan.FromMilliseconds(_kafkaConsumerSettings.CollectionRateInMilliseconds), stoppingToken);
                 }
                 catch (ConsumeException e)
                 {

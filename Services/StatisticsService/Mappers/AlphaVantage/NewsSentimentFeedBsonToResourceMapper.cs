@@ -4,9 +4,9 @@ using StatisticsService.Models.Mongo;
 namespace StatisticsService.Mappers.AlphaVantage
 {
     public class NewsSentimentFeedBsonToResourceMapper : 
-        IEntityResourceMapper<FeedSentimentCountersBson, FeedsSentimentCounterResource>
+        IEntityResourceMapper<SentimentCountersBson, FeedsSentimentCounterResource>
     {
-        public FeedSentimentCountersBson MapToEntity(FeedsSentimentCounterResource resource)
+        public SentimentCountersBson MapToEntity(FeedsSentimentCounterResource resource)
         {
             return new ()
             {
@@ -19,7 +19,7 @@ namespace StatisticsService.Mappers.AlphaVantage
             };
         }
 
-        public FeedsSentimentCounterResource MapToResource(FeedSentimentCountersBson entity)
+        public FeedsSentimentCounterResource MapToResource(SentimentCountersBson entity)
         {
             return new ()
             {
