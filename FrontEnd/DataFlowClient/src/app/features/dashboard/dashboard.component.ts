@@ -89,7 +89,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
         this.updateGlobalPie(x);
       });
     this.notificationService
-      .onCounterUpdateReceived()
+      .onSentimentCounterUpdateReceived()
       .pipe(takeUntil(this.destroyed$))
       .subscribe((x) => {
         this.updateGlobalPie(x);

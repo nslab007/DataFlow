@@ -4,6 +4,7 @@ using DataCollectionService.Services.DataAccessServices;
 using DataCollectionService.Services.Operations.Bases;
 using Kafka.Producer;
 using Microsoft.Extensions.Options;
+using Models.DataCollection;
 
 namespace DataCollectionService.Services.Workers
 {
@@ -48,12 +49,7 @@ namespace DataCollectionService.Services.Workers
                             continue;
                         }
 
-                        var data = await _collectorService.CollectRawAsync(config, cancellationToken);
-
-                        
-
-                        Console.WriteLine($"[DATA COLLECTOR - WORKER] just collected data for configuration {config.Id}, Tickers={config.Tickers}.");
-                        await _kafkaProducerService.SendAsync(data, cancellationToken);
+                        await CollectAndPublishAsync(config, cancellationToken);
                     }
                 }
                 catch (Exception e)
@@ -65,6 +61,21 @@ namespace DataCollectionService.Services.Workers
                     await Task.Delay(TimeSpan.FromSeconds(_options.Value.RefreshRate), cancellationToken);
                 }
             }
+        }
+
+        private async Task CollectAndPublishAsync(IngestionConfigurationResource config, CancellationToken cancellationToken)
+        {
+            var currentTickerChunks = await _collectorService.CollectRawChunkedAsync(config, cancellationToken: cancellationToken);
+            foreach (var chunk in currentTickerChunks)
+            {
+                Console.WriteLine($"[DATA COLLECTOR - WORKER] just collected data for configuration {config.Id}, Tickers={config.Tickers}.");
+                await _kafkaProducerService.SendAsync(chunk, cancellationToken);
+            }
+        }
+
+        private void PublishDataAsync()
+        {
+
         }
     }
 }

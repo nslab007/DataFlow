@@ -1,23 +1,23 @@
 ﻿using FrontalService.Communication.SignalR;
 using Kafka.Consumer.Handler;
 using Models.Resources.AlphaVantage;
-namespace FrontalService.MessageHandlers.AlphaVantage
+namespace FrontalService.MessageHandlers.AlphaVantage.Statistics
 {
-    public class StatisticsUpdateMessageHandler : IMessageHandler<List<FeedsSentimentCounterResource>>
+    public class SentimentCounterMessageHandler : IMessageHandler<List<FeedsSentimentCounterResource>>
     {
         private readonly IServiceScopeFactory serviceScopeFactory;
-        public StatisticsUpdateMessageHandler(IServiceScopeFactory serviceScopeFactory)
+        public SentimentCounterMessageHandler(IServiceScopeFactory serviceScopeFactory)
         {
             this.serviceScopeFactory = serviceScopeFactory;
         }
         public async Task HandleMessageAsync(List<FeedsSentimentCounterResource> message, CancellationToken cancellationToken)
         {
-            using var scope = serviceScopeFactory.CreateScope();
+            await using var scope = serviceScopeFactory.CreateAsyncScope();
             var notificationService = scope.ServiceProvider.GetRequiredService<IClientNotificationService>();
             foreach (var counterUdpate in message)
             {
                 Console.WriteLine($"[FRONTAL] <-> STAT Received STAT {message}");
-                await notificationService.NotifyForFeedsCounterUpdateAsync(counterUdpate);
+                await notificationService.NotifyForSentimentCounterUpdateAsync(counterUdpate);
                 Console.WriteLine($"[FRONTAL] <-> STAT sent to websocket.");
             }
             await Task.CompletedTask;

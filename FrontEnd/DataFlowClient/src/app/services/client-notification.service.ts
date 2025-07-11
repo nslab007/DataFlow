@@ -5,6 +5,7 @@ import { Subject } from 'rxjs';
 import { ConfigurationService } from '../configuration/configuration.service';
 import { AuthenticationService } from './authentication.service';
 import { FeedsSentimentCounterResource } from '../models/feeds-sentiment-counter.resource';
+import { CounterPerTickerResource } from '../models/ticker-counter.resource';
 
 @Injectable({
   providedIn: 'root',
@@ -50,7 +51,7 @@ export class ClientNotificationService {
     }
     this.hub.off(this.configService.getConfiguration().newsFeedMethod);
     this.hub.off(
-      this.configService.getConfiguration().statisticsCounterUpdateMethod
+      this.configService.getConfiguration().statisticsSentimentCounterUpdateMethod
     );
     this.hub.stop();
   }
@@ -68,7 +69,8 @@ export class ClientNotificationService {
     }
 
     this.listenToSentimentFeedUpdates(this.hub);
-    this.listenToCounterUpdates(this.hub);
+    this.listenToSentimentCounterUpdates(this.hub);
+    this.listenToTickerCounterUpdates(this.hub);
   }
 
   private listenToSentimentFeedUpdates(hub: signalr.HubConnection) {
@@ -81,33 +83,52 @@ export class ClientNotificationService {
     );
   }
 
-  private listenToCounterUpdates(hub: signalr.HubConnection): void {
+  private listenToSentimentCounterUpdates(hub: signalr.HubConnection): void {
     hub.on(
-      this.configService.getConfiguration().statisticsCounterUpdateMethod,
+      this.configService.getConfiguration().statisticsSentimentCounterUpdateMethod,
       (newCounterUpdate: FeedsSentimentCounterResource) => {
-        console.log('New counter = ', newCounterUpdate);
-        this.receivedCounterUpdate(newCounterUpdate);
+        console.log('New sentiment counter = ', newCounterUpdate);
+        this.receivedSentimentCounterUpdate(newCounterUpdate);
       }
     );
   }
 
+  private listenToTickerCounterUpdates(hub: signalr.HubConnection): void {
+    hub.on(
+      this.configService.getConfiguration().statisticsTickerCounterUpdateMethod,
+      (newCounterUpdate: CounterPerTickerResource) => {
+        console.log('New ticker counter = ', newCounterUpdate);
+        this.receivedTickerCounterUpdate(newCounterUpdate);
+      }
+    );
+  }
+  
+  
   private newFeedObs$ = new Subject<NewsSentimentFeedResource>();
   private receivedNewFeed(newFeed: NewsSentimentFeedResource): void {
     this.newFeedObs$.next(newFeed);
   }
-
   public onNewFeedReceived() {
     return this.newFeedObs$;
   }
 
   private newCounerObs$ = new Subject<FeedsSentimentCounterResource>();
-  private receivedCounterUpdate(
+  private receivedSentimentCounterUpdate(
     newCounterUpdate: FeedsSentimentCounterResource
   ): void {
     this.newCounerObs$.next(newCounterUpdate);
   }
-
-  public onCounterUpdateReceived() {
+  public onSentimentCounterUpdateReceived() {
     return this.newCounerObs$;
+  }
+
+  private newTickerCounterObs$ = new Subject<CounterPerTickerResource>();
+  private receivedTickerCounterUpdate(
+    newTickerCounter: CounterPerTickerResource
+  ): void {
+    this.newTickerCounterObs$.next(newTickerCounter);
+  }
+  public onCounterTickerUpdateReceived() {
+    return this.newTickerCounterObs$;
   }
 }

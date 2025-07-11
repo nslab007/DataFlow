@@ -6,17 +6,15 @@ using StatisticsService.Models.Mongo;
 using StatisticsService.Repositories;
 namespace StatisticsService.MessageHandlers.AlphaVantage
 {
-    public class NewsSentimentTrustedFeedsMessageHandler : IMessageHandler<List<NewsSentimentFeedResource>>
+    public class NewsSentimentTrustedFeedsMessageHandler(
+        IServiceScopeFactory serviceScopeFactory,
+        IKafkaProducerService<List<FeedsSentimentCounterResource>> sentimentCounterProducer,
+        IKafkaProducerService<List<CounterPerTickerResource>> tickerCounterProducer) 
+        : IMessageHandler<List<NewsSentimentFeedResource>>
     {
-        private readonly IServiceScopeFactory serviceScopeFactory;
-        private readonly IKafkaProducerService<List<FeedsSentimentCounterResource>> kafkaProducer;
-        public NewsSentimentTrustedFeedsMessageHandler(
-            IServiceScopeFactory serviceScopeFactory,
-            IKafkaProducerService<List<FeedsSentimentCounterResource>> kafkaProducer)
-        {
-            this.serviceScopeFactory = serviceScopeFactory;
-            this.kafkaProducer = kafkaProducer;
-        }
+        private readonly IServiceScopeFactory serviceScopeFactory = serviceScopeFactory;
+        private readonly IKafkaProducerService<List<FeedsSentimentCounterResource>> kafkaProducer = sentimentCounterProducer;
+
         public async Task HandleMessageAsync(List<NewsSentimentFeedResource> message, CancellationToken cancellationToken)
         {
             using var scope = serviceScopeFactory.CreateScope();
@@ -24,24 +22,24 @@ namespace StatisticsService.MessageHandlers.AlphaVantage
             var sentimentCounterRepository = provider.GetRequiredService<ISentimentCounterRepository>();
             var tickerCounterRepository = provider.GetRequiredService<ITickerCounterRepository>();
 
-            var mapper = provider
-                .GetRequiredService<
-                    IEntityResourceMapper<
-                        SentimentCountersBson,
-                        FeedsSentimentCounterResource>>();
+            var sentimentCounterMapper = provider.GetRequiredService<
+                IEntityResourceMapper<SentimentCountersBson,FeedsSentimentCounterResource>>();
+
+            var tickerCounterMapper = provider.GetRequiredService<
+                    IEntityResourceMapper<CounterPerTickerBson, CounterPerTickerResource>>();
 
             foreach (var feed in message)
             {
                 Console.WriteLine($"[STATISTICS] Received feed={feed.Title} Lable={feed.OverallSentimentLabel}");
                 await UpdateSentimentCounterAndPublish(
                     sentimentCounterRepository,
-                    mapper, 
+                    sentimentCounterMapper, 
                     feed,
                     cancellationToken);
 
                 await UpdateTickerCounterAndPublish(
                     tickerCounterRepository,
-                    mapper, 
+                    tickerCounterMapper, 
                     feed,
                     cancellationToken);
             }
@@ -75,7 +73,7 @@ namespace StatisticsService.MessageHandlers.AlphaVantage
 
         private async Task UpdateTickerCounterAndPublish(
             ITickerCounterRepository tickerCounterRepo, 
-            IEntityResourceMapper<SentimentCountersBson, FeedsSentimentCounterResource> mapper, 
+            IEntityResourceMapper<CounterPerTickerBson, CounterPerTickerResource> mapper, 
             NewsSentimentFeedResource feed,
             CancellationToken cancellationToken)
         {         
@@ -87,8 +85,11 @@ namespace StatisticsService.MessageHandlers.AlphaVantage
             var globalCounter = 
                 await tickerCounterRepo.GetTickerCounterGlobalAsync(cancellationToken);
 
+            var resource = mapper.MapToResource(globalCounter);
             Console.WriteLine($"[STATISTICS] upserted ticker counter -> {globalCounter}");
-
+            await tickerCounterProducer.SendAsync(
+                new List<CounterPerTickerResource> { resource },
+                cancellationToken);
             Console.WriteLine($"[STATISTICS] ticker counter sent.");
         }
     }

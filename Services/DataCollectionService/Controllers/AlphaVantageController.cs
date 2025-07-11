@@ -40,7 +40,7 @@ namespace DataCollectionService.Controllers
             return Ok(response);
         }
 
-        [HttpGet("news-feed/trigger-publish")]
+        [HttpGet("news-feed/trigger-publish-default-AAPL")]
         public async Task<IActionResult> TriggerNewsSentimentRawAsync(CancellationToken cancellationToken)
         {
             var configuration = new IngestionConfigurationResource()

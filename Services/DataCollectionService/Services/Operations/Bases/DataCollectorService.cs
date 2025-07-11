@@ -75,12 +75,77 @@ namespace DataCollectionService.Services.Operations.Bases
             return enrichedDataStr;
         }
 
+        public async Task<IEnumerable<string>> CollectRawChunkedAsync(
+            IngestionConfigurationResource ingestionConfigurationResource,
+            short chunkSize = 300,
+            CancellationToken cancellationToken = default)
+        {
+            var result = await httpClient.GetAsync(GetUrl(ingestionConfigurationResource), cancellationToken);
+            result.EnsureSuccessStatusCode();
+
+            var dataStr = await result.Content.ReadAsStringAsync(cancellationToken);
+            if (string.IsNullOrWhiteSpace(dataStr))
+            {
+                throw new InvalidOperationException($"Failed to deserialize response to {typeof(T).Name}");
+            }
+
+            /* Add enveloppe, timestamp and messageId field in the received json for audit trail */
+
+            var fullJsonNode = 
+                (JsonNode.Parse(dataStr)?.AsObject()) ??
+                throw new InvalidOperationException($"Failed to deserialize response to {typeof(T).Name}");
+
+            var feeds = fullJsonNode.ContainsKey("feed") ? fullJsonNode["feed"]?.AsArray() : new JsonArray();
+            var lenght = feeds?.Count ?? 0;
+
+            var chunksStr = new List<string>();
+            var i = 0;
+
+            while (i < lenght - 1)
+            {
+                var messageId = Guid.NewGuid().ToString();
+                var chunk = feeds?.Skip(i)?.Take(chunkSize)?.ToList() ?? new List<JsonNode?>();
+
+                var currentChunkArr = new JsonArray();
+                foreach (var item in chunk)
+                {
+                    var currentFeed = item?.ToJsonString();
+                    if (string.IsNullOrWhiteSpace(currentFeed))
+                    {
+                        continue;
+                    }
+                    var clone = JsonNode.Parse(currentFeed);
+                    currentChunkArr.Add(clone);
+                }
+
+                var part = JsonNode.Parse(fullJsonNode.ToJsonString())?.AsObject() ?? new JsonObject() ;
+                part["feed"] = currentChunkArr;
+
+                var enrichedJsonObject = new JsonObject
+                {
+                    ["messageId"] = messageId,
+                    ["timestamp"] = DateTime.UtcNow.ToString("o"),
+                    ["data"] = part,
+                    ["tickers"] = ingestionConfigurationResource.Tickers
+                };
+
+                var enrichedDataStr = enrichedJsonObject.ToJsonString();
+                chunksStr.Add(enrichedDataStr);
+                i += chunkSize;
+            }
+
+            return chunksStr;
+        }
+
         public async Task CollectAndPublishAsync(
             IngestionConfigurationResource ingestionConfigurationResource,
             CancellationToken cancellationToken)
         {
-            var data = await CollectRawAsync(ingestionConfigurationResource, cancellationToken);
-            await kafkaProducerService.SendAsync(data, cancellationToken);
+            var chunks = await CollectRawChunkedAsync(ingestionConfigurationResource, cancellationToken: cancellationToken);
+            foreach (var data in chunks)
+            {
+                await kafkaProducerService.SendAsync(data, cancellationToken);
+            }
         }
 
         public async Task CollectAndPublishFakeDataAsync(CancellationToken cancellationToken)
