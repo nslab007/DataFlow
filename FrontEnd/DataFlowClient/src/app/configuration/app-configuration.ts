@@ -5,5 +5,6 @@ export interface AppConfiguration {
     authenticationApi: string;
     notificationHubUrl: string;
     newsFeedMethod: string,
-    statisticsCounterUpdateMethod: string
+    statisticsSentimentCounterUpdateMethod: string;
+    statisticsTickerCounterUpdateMethod: string
 }

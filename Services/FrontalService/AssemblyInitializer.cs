@@ -5,7 +5,8 @@ using FrontalService.Communication.ApiServiceToService.DataCollection;
 using FrontalService.Communication.ApiServiceToService.Feeds;
 using FrontalService.Communication.ApiServiceToService.Statistics;
 using FrontalService.Communication.SignalR;
-using FrontalService.MessageHandlers.AlphaVantage;
+using FrontalService.MessageHandlers.AlphaVantage.Feeds;
+using FrontalService.MessageHandlers.AlphaVantage.Statistics;
 using FrontalService.Settings;
 using Kafka.Producer;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -26,7 +27,7 @@ namespace FrontalService
             services.Configure<DataProviderSettings>(configuration.GetSection(DataProviderSettings.DataProvider));
 
             services.AddKafkaConsumer<List<NewsSentimentFeedResource>, NewsSentimentTrustedFeedsMessageHandler>(configuration, "NewsSentimentTrustedFeed");
-            services.AddKafkaConsumer<List<FeedsSentimentCounterResource>, StatisticsUpdateMessageHandler>(configuration, "StatisticsUpdate");
+            services.AddKafkaConsumer<List<FeedsSentimentCounterResource>, SentimentCounterMessageHandler>(configuration, "StatisticsUpdate");
             InitServiceHttpClients(services);
 
             services.AddSignalR();

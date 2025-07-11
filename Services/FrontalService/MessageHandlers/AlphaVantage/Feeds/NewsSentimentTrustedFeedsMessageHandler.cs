@@ -2,7 +2,7 @@
 using Kafka.Consumer.Handler;
 using Models.Resources.AlphaVantage;
 
-namespace FrontalService.MessageHandlers.AlphaVantage
+namespace FrontalService.MessageHandlers.AlphaVantage.Feeds
 {
     /* 
      Use List<Feed> instead of IEnumerable<Feed> because confluent.kafka don't understande abstract types 

@@ -6,8 +6,8 @@
 
   "notificationHubUrl": "http://localhost:5217/notification-hub",
   "newsFeedMethod": "ReceiveNewsFeedUpdate",
-  "statisticsCounterUpdateMethod": "ReceiveStatisticsCounterUpdate",
-
+  "statisticsSentimentCounterUpdateMethod": "ReceiveStatisticsCounterUpdate",
+  "statisticsTickerCounterUpdateMethod": "ReceiveTickerCounterUpdate",
   "Placeholder_For_Comments": {
     "http://localhost:5217/": "localhost:5217 is the YARP Gateway"
   }

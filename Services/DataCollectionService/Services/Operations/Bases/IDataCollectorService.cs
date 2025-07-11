@@ -11,6 +11,10 @@ namespace DataCollectionService.Services.Operations.Bases
         Task<string> CollectRawAsync(
             IngestionConfigurationResource ingestionConfigurationResource, 
             CancellationToken cancellationToken);
+        Task<IEnumerable<string>> CollectRawChunkedAsync(
+            IngestionConfigurationResource ingestionConfigurationResource,
+            short chunkSize = 300,
+            CancellationToken cancellationToken = default);
         Task CollectAndPublishAsync(
             IngestionConfigurationResource ingestionConfigurationResource,
             CancellationToken cancellationToken);
