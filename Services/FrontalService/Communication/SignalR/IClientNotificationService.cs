@@ -1,11 +1,6 @@
 ﻿
-namespace FrontalService.Communication.SignalR
+namespace FrontalService.Communication.SignalR;
+public interface IClientNotificationService
 {
-
-    public interface IClientNotificationService
-    {
-        Task NotifyForNewsSentimentNewFeedAsync<TMessage>(TMessage message);
-        Task NotifyForSentimentCounterUpdateAsync<TMessage>(TMessage message);
-        Task NotifyForTickerCounterUpdateAsync<TMessage>(TMessage message);
-    }
+    Task NotifyClientAsync<TMessage>(TMessage message);
 }

@@ -11,7 +11,7 @@ namespace DataTransformationService
         {
             // Register the data transformation service
             services.AddKafkaConsumer<string, AlphaVantageNewSentimentFilteredRawMessageHandler>(configuration, "NewsSentimentFiltered");
-            services.AddKafkaProducer<RawDataEnveloppe<AlphaVantageNewSentimentResult>>(configuration);
+            services.AddKafkaProducer<RawDataEnveloppe<AlphaVantageNewSentimentResult>>(configuration, "TransformedFeeds");
         }
     }
 }

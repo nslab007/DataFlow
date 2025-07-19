@@ -31,15 +31,13 @@ namespace Kafka.Shared
                 return default;
             try
             {
-                var k = JsonSerializer.Deserialize<T>(json);
+                return JsonSerializer.Deserialize<T>(json);
             }
             catch (Exception e)
             {
                 Console.WriteLine(json);
                 throw;
             }
-
-            return JsonSerializer.Deserialize<T>(json);
         }
     }
 }
