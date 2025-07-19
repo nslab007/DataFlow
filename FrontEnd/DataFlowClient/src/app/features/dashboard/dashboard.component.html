@@ -4,7 +4,7 @@
   <div class="global-charts-container">
     <div
       echarts
-      [options]="globalPieChartOptions"
+      [options]="globalSentimentPieChartOptions"
       [initOpts]="{ renderer: 'canvas' }"
       class="charts-size"
     ></div>
@@ -24,14 +24,14 @@
   <div class="global-charts-container">
     <div
       echarts
-      [options]="globalPieChartOptions"
+      [options]="globalCounterPieChartOptions"
       [initOpts]="{ renderer: 'canvas' }"
       class="charts-size"
     ></div>
 
     <div
       echarts
-      [options]="barGlobalOptions"
+      [options]="globalCounterBarChartOptions"
       [initOpts]="{ renderer: 'canvas' }"
       class="charts-size"
     ></div>
@@ -44,7 +44,7 @@
   <div class="global-charts-container">
     <div
       echarts
-      [options]="globalPieChartOptions"
+      [options]="globalSentimentPieChartOptions"
       [initOpts]="{ renderer: 'canvas' }"
       class="charts-size"
     ></div>

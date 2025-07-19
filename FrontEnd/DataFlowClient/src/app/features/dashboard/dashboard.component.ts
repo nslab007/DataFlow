@@ -6,6 +6,7 @@ import { FeedsSentimentCounterResource } from '../../models/feeds-sentiment-coun
 import { StatisticsService } from '../../services/features/statistics.service';
 import { Subject, takeUntil } from 'rxjs';
 import { Router } from '@angular/router';
+import { CounterPerTickerResource } from '../../models/ticker-counter.resource';
 @Component({
   selector: 'app-dashboard',
   standalone: true,
@@ -18,7 +19,21 @@ export class DashboardComponent implements OnInit, OnDestroy {
   onClick() {
     this.router.navigateByUrl('login');
   }
-  globalPieChartOptions: EChartsOption = {
+  globalSentimentPieChartOptions: EChartsOption = {
+    series: [
+      {
+        type: 'pie',
+        data: [],
+      },
+    ],
+    animation: true,
+    
+    tooltip: {
+      trigger: 'item',
+    },
+  };
+
+  globalCounterPieChartOptions: EChartsOption = {
     series: [
       {
         type: 'pie',
@@ -69,12 +84,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
       },
     },
   };
-
+  globalCounterBarChartOptions: EChartsOption;
   constructor(
     private notificationService: ClientNotificationService,
     private statisticsService: StatisticsService,
     private router: Router
-  ) {}
+  ) {
+      this.globalCounterBarChartOptions =  {...this.barGlobalOptions};
+  }
 
   ngOnDestroy(): void {
     this.destroyed$.next();
@@ -82,26 +99,35 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    // Api call
     this.statisticsService
       .getGlobalSentimentCounterAsync()
       .pipe(takeUntil(this.destroyed$))
       .subscribe((x) => {
-        this.updateGlobalPie(x);
+        this.updateSentimentCounterGlobalPie(x);
       });
+
+    // SignalR messages
     this.notificationService
       .onSentimentCounterUpdateReceived()
       .pipe(takeUntil(this.destroyed$))
       .subscribe((x) => {
-        this.updateGlobalPie(x);
+        this.updateSentimentCounterGlobalPie(x);
+      });
+    this.notificationService
+      .onCounterTickerUpdateReceived()
+      .pipe(takeUntil(this.destroyed$))
+      .subscribe((x) => {
+        this.updateTickerCounterGlobalPie(x);
       });
   }
 
-  private updateGlobalPie(newCounter: FeedsSentimentCounterResource): void {
+  private updateSentimentCounterGlobalPie(newCounter: FeedsSentimentCounterResource): void {
     if (newCounter.id != 'global') {
       return;
     }
-    this.globalPieChartOptions = {
-      ...this.globalPieChartOptions,
+    this.globalSentimentPieChartOptions = {
+      ...this.globalSentimentPieChartOptions,
       series: [
         {
           type: 'pie',
@@ -111,9 +137,27 @@ export class DashboardComponent implements OnInit, OnDestroy {
     };
 
     // Updates the bar
-    (this.barGlobalOptions.dataset as any)[0].source =
-      this.getCounterBar(newCounter);
+    (this.barGlobalOptions.dataset as any)[0].source = this.getCounterBar(newCounter);
     this.barGlobalOptions = { ...this.barGlobalOptions };
+  }
+
+  private updateTickerCounterGlobalPie(newCounter: CounterPerTickerResource) {
+    if (newCounter.id != 'global') {
+      return;
+    }
+    this.globalCounterPieChartOptions = {
+      ...this.globalCounterPieChartOptions,
+      series: [
+        {
+          type: 'pie',
+          data: this.getTickerCounterPie(newCounter),
+        },
+      ],
+    };
+
+    // Updates the bar
+    (this.globalCounterBarChartOptions.dataset as any)[0].source = this.getTickerCounterBar(newCounter);
+    this.globalCounterBarChartOptions = { ...this.globalCounterBarChartOptions };
   }
 
   private getCounterPie(newCounter: FeedsSentimentCounterResource) {
@@ -124,6 +168,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
       { name: 'somewhat-bearish', value: newCounter.somewhatBearish },
       { name: 'bearish', value: newCounter.bearish },
     ];
+  }
+
+  private getTickerCounterPie(newCounter: CounterPerTickerResource) {
+    return newCounter.tickers.map(x => ({ name: x.ticker, value: x.count }));
+  }
+
+  private getTickerCounterBar(newCounter: CounterPerTickerResource) {
+    return newCounter.tickers.map(x => ([x.ticker, x.count]));
   }
 
   private getCounterBar(newCounter: FeedsSentimentCounterResource) {

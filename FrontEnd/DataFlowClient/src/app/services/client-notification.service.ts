@@ -103,7 +103,7 @@ export class ClientNotificationService {
     );
   }
   
-  
+  /* When new feed available */
   private newFeedObs$ = new Subject<NewsSentimentFeedResource>();
   private receivedNewFeed(newFeed: NewsSentimentFeedResource): void {
     this.newFeedObs$.next(newFeed);
@@ -112,6 +112,8 @@ export class ClientNotificationService {
     return this.newFeedObs$;
   }
 
+
+  /* When Sentiment counter Server notifies */
   private newCounerObs$ = new Subject<FeedsSentimentCounterResource>();
   private receivedSentimentCounterUpdate(
     newCounterUpdate: FeedsSentimentCounterResource
@@ -122,6 +124,8 @@ export class ClientNotificationService {
     return this.newCounerObs$;
   }
 
+
+  /* When Ticker counter Server notifies */
   private newTickerCounterObs$ = new Subject<CounterPerTickerResource>();
   private receivedTickerCounterUpdate(
     newTickerCounter: CounterPerTickerResource
