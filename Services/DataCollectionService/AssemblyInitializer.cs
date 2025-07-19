@@ -24,7 +24,7 @@ namespace DataCollectionService
                 var options = provider.GetService<IOptions<AlphaVantageOptions>>();
                 httpClient.BaseAddress = new Uri(options.Value.BaseUrl);
             });
-            services.AddKafkaProducer<string>(configuration); // raw json
+            services.AddKafkaProducer<string>(configuration, "RawFeeds"); // raw json
             services.AddDataCollectionServiceDependencies(configuration);
         }
 

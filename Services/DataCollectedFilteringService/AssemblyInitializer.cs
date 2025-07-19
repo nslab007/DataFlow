@@ -11,7 +11,7 @@ namespace DataCollectedFilteringService
         public static void AddDataRawFilteringService(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddKafkaConsumer<string, AlphaVantageNewSentimentRawMessageHandler>(configuration, "NewsSentimentRaw");
-            services.AddKafkaProducer<string>(configuration);
+            services.AddKafkaProducer<string>(configuration, "RawFilteredFeeds");
 
 
             services.AddMongoDbDatabase<AlphaVantageDeduplicationBson>(configuration);

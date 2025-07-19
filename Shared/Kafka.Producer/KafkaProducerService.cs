@@ -1,7 +1,5 @@
 ﻿using Confluent.Kafka;
 using Kafka.Shared;
-using Kafka.Shared.Settings;
-using Microsoft.Extensions.Options;
 
 namespace Kafka.Producer
 {
@@ -29,11 +27,6 @@ namespace Kafka.Producer
 
             _producer = producerBuilder.Build();
         }        
-
-        public KafkaProducerService(
-            IOptions<KafkaProducerSettings> options) : this(
-                options.Value.BootstrapServers, 
-                options.Value.TopicName) { }
 
         public async Task SendAsync(TMessage message, CancellationToken cancellationToken)
         {

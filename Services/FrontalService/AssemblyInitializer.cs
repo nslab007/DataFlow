@@ -16,7 +16,6 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Models.Resources.AlphaVantage;
 using System.Text;
-using System.Text.Unicode;
 
 namespace FrontalService
 {
@@ -28,11 +27,14 @@ namespace FrontalService
 
             services.AddKafkaConsumer<List<NewsSentimentFeedResource>, NewsSentimentTrustedFeedsMessageHandler>(configuration, "NewsSentimentTrustedFeed");
             services.AddKafkaConsumer<List<FeedsSentimentCounterResource>, SentimentCounterMessageHandler>(configuration, "StatisticsUpdate");
+            services.AddKafkaConsumer<List<CounterPerTickerResource>, TickerCounterMessageHandler>(configuration, "StatisticsPerTickerUpdate");
+
             InitServiceHttpClients(services);
 
             services.AddSignalR();
 
-            services.AddScoped<IClientNotificationService, ClientNotificationService<NotificationHub>>();
+            services.AddSingleton<IClientNotificationsHolder, ClientNotificationsHolder>();
+            services.AddSingleton<IClientNotificationService, ClientNotificationService<NotificationHub>>();
         }
 
         private static void InitServiceHttpClients(IServiceCollection services)

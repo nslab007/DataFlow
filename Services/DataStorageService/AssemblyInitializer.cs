@@ -18,7 +18,7 @@ namespace DataStorageService
             services.AddKafkaConsumer<RawDataEnveloppe<AlphaVantageNewSentimentResult>, AlphaVantageNewsSentimentProcessedMessageHandler>(
                 configuration,
                 "NewsSentimentTransformed");
-            services.AddKafkaProducer<List<NewsSentimentFeedResource>>(configuration);
+            services.AddKafkaProducer<List<NewsSentimentFeedResource>>(configuration, "TrustedFeeds");
 
             services.AddScoped<INewSentimentPersitenceRepository, NewSentimentPersitenceRepository>();
             services.AddScoped<IEntityResourceMapper<FeedEntity, NewsSentimentFeedResource>, NewsSentimentFeedEntityResourceMapper>();

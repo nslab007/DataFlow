@@ -2,9 +2,9 @@
 
 namespace Kafka.Shared.Settings
 {
-    public class KafkaConsumerSettings : KafkaSettings
+    public class KafkaConsumerSettings
     {
-        public const string KafkaConsumer = "KafkaConsumers";
+        public string TopicName { get; set; }
         public string GroupId { get; set; }
         public bool EnableAutoCommit { get; set; }
         public int CollectionRateInMilliseconds { get; set; } /* in milliseconds */

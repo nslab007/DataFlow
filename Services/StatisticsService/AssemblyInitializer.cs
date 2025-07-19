@@ -1,5 +1,4 @@
 ﻿using Kafka.Producer;
-using Microsoft.Extensions.Configuration;
 using Models.Mapping;
 using Models.Resources.AlphaVantage;
 using MongoDbManager;
@@ -17,32 +16,20 @@ namespace StatisticsService
             services.AddScoped<ISentimentCounterRepository, SentimentCounterRepository>();
             services.AddScoped<ITickerCounterRepository, TickerCounterRepository>();
 
-            services.AddKafkaConsumer<List<NewsSentimentFeedResource>, NewsSentimentTrustedFeedsMessageHandler>(configuration, "NewsSentimentTrustedFeed");
-            
-            //services.AddKafkaProducer<List<FeedsSentimentCounterResource>>(configuration);
-            //services.AddKafkaProducer<List<CounterPerTickerResource>>(configuration);
+            services.AddKafkaConsumer<List<NewsSentimentFeedResource>, NewsSentimentTrustedFeedsMessageHandler>(configuration, "NewsSentimentTrustedFeed");            
 
-            //services.AddMongoDbDatabase<SentimentCountersBson>(configuration);
-            //services.AddMongoDbDatabase<CounterPerTickerBson>(configuration);
-
-            services.RegisterTypeDependencies<CounterPerTickerBson, CounterPerTickerResource, TickerCounterBsonToResourceMapper>(
-                configuration);
-            services.RegisterTypeDependencies<SentimentCountersBson, FeedsSentimentCounterResource, NewsSentimentFeedBsonToResourceMapper>(
-                configuration);
-
-            //services.AddScoped<IEntityResourceMapper<SentimentCountersBson, FeedsSentimentCounterResource>, NewsSentimentFeedBsonToResourceMapper>();
-            //services.AddScoped<IEntityResourceMapper<CounterPerTickerBson, CounterPerTickerResource>, TickerCounterBsonToResourceMapper>();
+            services.RegisterTypeDependencies<SentimentCountersBson, FeedsSentimentCounterResource, NewsSentimentFeedBsonToResourceMapper>(configuration, "StatPerSentimentUpdated");
+            services.RegisterTypeDependencies<CounterPerTickerBson, CounterPerTickerResource, TickerCounterBsonToResourceMapper>(configuration, "StatPerTickerUpdated");
         }
 
-        private static void RegisterTypeDependencies<TBson, TResource, TMapper>(
-            this IServiceCollection services,
-            IConfiguration configuration) where TMapper : class, IEntityResourceMapper<TBson, TResource>
+        private static void RegisterTypeDependencies<TBson, TResource, TMapper>(this IServiceCollection services, IConfiguration configuration, string settingsEntry) 
+            where TMapper : class, IEntityResourceMapper<TBson, TResource>
             where TBson : class
             where TResource : class
         {
             services.AddMongoDbDatabase<TBson>(configuration);
 
-            services.AddKafkaProducer<List<TResource>>(configuration);
+            services.AddKafkaProducer<List<TResource>>(configuration, settingsEntry);
             services.AddScoped<IEntityResourceMapper<TBson, TResource>, TMapper>();
         }
     }

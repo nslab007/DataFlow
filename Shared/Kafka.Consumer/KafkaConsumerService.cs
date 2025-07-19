@@ -4,38 +4,39 @@ using Kafka.Consumer.Handler;
 using Kafka.Shared.Settings;
 using Microsoft.Extensions.Hosting;
 using Kafka.Shared;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Kafka.Consumer
 {
     public class KafkaConsumerService<TMessage> : BackgroundService, IDisposable
     {
-        private KafkaConsumerSettings _kafkaConsumerSettings;
+        private readonly KafkaSettings kafkaBootstrapServers;
+        private KafkaConsumerSettings kafkaConsumerSettings;
+        private readonly IServiceScopeFactory serviceScopeFactory;
         private IConsumer<string, TMessage> _consumer;
-        private IEnumerable<IMessageHandler<TMessage>> _handlers;
-        public KafkaConsumerService(KafkaConsumerSettings kafkaConsumerSettings, IEnumerable<IMessageHandler<TMessage>> handlers)
+        public KafkaConsumerService(
+            KafkaSettings kafkaBootstrapServers,
+            KafkaConsumerSettings kafkaConsumerSettings, 
+            IServiceScopeFactory serviceScopeFactory)
         {
             if (kafkaConsumerSettings == null)
             {
                 throw new ArgumentNullException(nameof(kafkaConsumerSettings), "KafkaConsumerSettings cannot be null.");
             }
 
-            if (handlers == null || !handlers.Any())
-            {
-                Console.Error.WriteLine($"No message handlers registered for {typeof(TMessage).Name}.");
-            }
-
-            _kafkaConsumerSettings = kafkaConsumerSettings;
-            _handlers = handlers ?? new List<IMessageHandler<TMessage>>();
+            this.kafkaBootstrapServers = kafkaBootstrapServers;
+            this.kafkaConsumerSettings = kafkaConsumerSettings;
+            this.serviceScopeFactory = serviceScopeFactory;
         }
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
-        {
+        {           
             var consumerSettings = new ConsumerConfig
             {
-                BootstrapServers = _kafkaConsumerSettings.BootstrapServers,
-                GroupId = _kafkaConsumerSettings.GroupId,
-                EnableAutoCommit = _kafkaConsumerSettings.EnableAutoCommit,
-                AutoOffsetReset = _kafkaConsumerSettings.AutoOffsetReset
+                BootstrapServers = kafkaBootstrapServers.BootstrapServers,
+                GroupId = kafkaConsumerSettings.GroupId,
+                EnableAutoCommit = kafkaConsumerSettings.EnableAutoCommit,
+                AutoOffsetReset = kafkaConsumerSettings.AutoOffsetReset
             };
 
             var consumerBuilder = new ConsumerBuilder<string, TMessage>(consumerSettings);
@@ -51,25 +52,36 @@ namespace Kafka.Consumer
                 })
                 .Build();
 
-            _consumer.Subscribe(_kafkaConsumerSettings.TopicName);
+            _consumer.Subscribe(kafkaConsumerSettings.TopicName);
             await Task.Run(() => ConsumeMessagesAsync(stoppingToken), stoppingToken);
         }
 
         private async Task ConsumeMessagesAsync(CancellationToken stoppingToken)
         {
+
             while (!stoppingToken.IsCancellationRequested)
             {
                 try
                 {
                     var consumeResult = _consumer.Consume(stoppingToken);
 
-                    foreach (var handler in _handlers)
+                    var scope = serviceScopeFactory.CreateAsyncScope();
+                    var handlers = scope.ServiceProvider
+                        .GetRequiredService<IEnumerable<IMessageHandler<TMessage>>>()?.ToList() 
+                        ?? [];
+
+                    if (!handlers.Any())
+                    {
+                        Console.Error.WriteLine($"No message handlers registered for {typeof(TMessage).Name}.");
+                    }
+
+                    foreach (var handler in handlers)
                     {
                         await handler.HandleMessageAsync(consumeResult.Message.Value, stoppingToken);
                     }
 
                     _consumer.Commit(consumeResult);
-                    await Task.Delay(TimeSpan.FromMilliseconds(_kafkaConsumerSettings.CollectionRateInMilliseconds), stoppingToken);
+                    await Task.Delay(TimeSpan.FromMilliseconds(kafkaConsumerSettings.CollectionRateInMilliseconds), stoppingToken);
                 }
                 catch (ConsumeException e)
                 {
