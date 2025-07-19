@@ -4,7 +4,6 @@ using DataCollectedFilteringService.Repositories;
 using DataCollectionService.Models.Vantage;
 using Kafka.Consumer.Handler;
 using Kafka.Producer;
-using Microsoft.Extensions.DependencyInjection;
 using Models;
 using System.Text.Json;
 namespace DataCollectedFilteringService.MessageHandlers
@@ -42,7 +41,11 @@ namespace DataCollectedFilteringService.MessageHandlers
             var filteredFeeds = new List<Feed>();
             foreach (var feed in data.Data.Feeds)
             {
-                var hash = feedHashGenerator.GenerateHash(feed.Title, feed.TimePublished.ToLongDateString());
+                var hash = await feedHashGenerator.GenerateHashAsync(
+                    feed.Title,
+                    feed.TimePublished.ToLongDateString(), 
+                    cancellationToken);
+
                 var existingKey = await deduplicationRepository.GetAsync(hash, cancellationToken);
                 if (existingKey == null)
                 {
