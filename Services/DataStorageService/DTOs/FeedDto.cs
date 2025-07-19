@@ -8,7 +8,7 @@
         public DateTime TimePublished { get; set; }
         public List<string> Authors { get; set; }
         public string Summary { get; set; }
-        public string BannerImageUrl { get; set; }
+        public string? BannerImageUrl { get; set; }
         public string Source { get; set; }
         public string CategoryWithinSource { get; set; }
         public string SourceDomain { get; set; }

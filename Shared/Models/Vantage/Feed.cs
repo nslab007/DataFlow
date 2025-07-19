@@ -19,7 +19,7 @@ namespace DataCollectionService.Models.Vantage
         public string Summary { get; set; }
 
         [JsonPropertyName("banner_image")]
-        public string BannerImageUrl { get; set; }
+        public string? BannerImageUrl { get; set; }
         [JsonPropertyName("source")]
         public string Source { get; set; }
         [JsonPropertyName("category_within_source")]
