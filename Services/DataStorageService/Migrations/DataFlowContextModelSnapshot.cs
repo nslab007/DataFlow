@@ -70,7 +70,6 @@ namespace DataStorageService.Migrations
                         .HasColumnType("text[]");
 
                     b.Property<string>("BannerImageUrl")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("CategoryWithinSource")
