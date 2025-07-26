@@ -2,6 +2,7 @@
 using DataCollectionService.Models.Vantage;
 using DataCollectionService.Services.DataAccessServices;
 using DataCollectionService.Services.Operations.Bases;
+using DataCollectionService.Services.Workers.FakeWorker;
 using Kafka.Producer;
 using Microsoft.Extensions.Options;
 using Models.DataCollection;
@@ -16,17 +17,20 @@ namespace DataCollectionService.Services.Workers
         protected readonly IOptions<TOptions> _options;
         private readonly IKafkaProducerService<string> _kafkaProducerService;
         private readonly IServiceScopeFactory serviceScopeFactory;
+        private readonly ILogger<WorkerBackgroundService<TMessage, TOptions>> logger;
 
         public WorkerBackgroundService(
             IDataCollectorService<AlphaVantageNewSentimentResult> collectorService, 
             IOptions<TOptions> options, 
             IKafkaProducerService<string> kafkaProducerService,
-            IServiceScopeFactory serviceScopeFactory)
+            IServiceScopeFactory serviceScopeFactory,
+            ILogger<WorkerBackgroundService<TMessage, TOptions>> logger)
         {
             this._collectorService = collectorService;
             this._options = options;
             this._kafkaProducerService = kafkaProducerService;
             this.serviceScopeFactory = serviceScopeFactory;
+            this.logger = logger;
         }
 
         protected override async Task ExecuteAsync(CancellationToken cancellationToken)
@@ -45,7 +49,7 @@ namespace DataCollectionService.Services.Workers
                         var config = ingestionConfigurations[i];
                         if (config == null)
                         {
-                            Console.WriteLine($"[DATA COLLECTOR - WORKER] : ERROR : Configuration at index {i} is null.");
+                            logger.LogError($"[DATA COLLECTOR - WORKER] : ERROR : Configuration at index {i} is null.");
                             continue;
                         }
 
@@ -54,7 +58,7 @@ namespace DataCollectionService.Services.Workers
                 }
                 catch (Exception e)
                 {
-                    Console.WriteLine($"[DATA COLLECTOR - WORKER] : ERROR : {e.Message}");
+                    logger.LogError(e, "[DATA COLLECTOR - WORKER] : ERROR : {ErrorMessage}", e.Message);
                 }
                 finally 
                 {
@@ -68,7 +72,7 @@ namespace DataCollectionService.Services.Workers
             var currentTickerChunks = await _collectorService.CollectRawChunkedAsync(config, cancellationToken: cancellationToken);
             foreach (var chunk in currentTickerChunks)
             {
-                Console.WriteLine($"[DATA COLLECTOR - WORKER] just collected data for configuration {config.Id}, Tickers={config.Tickers}.");
+                logger.LogDebug("[DATA COLLECTOR - WORKER] just collected data for configuration {ConfigurationId}, Tickers={Tickers}.", config.Id, config.Tickers);
                 await _kafkaProducerService.SendAsync(chunk, cancellationToken);
             }
         }

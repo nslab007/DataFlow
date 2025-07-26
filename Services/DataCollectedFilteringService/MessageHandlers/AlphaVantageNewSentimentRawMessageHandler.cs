@@ -13,21 +13,25 @@ namespace DataCollectedFilteringService.MessageHandlers
         private readonly IKafkaProducerService<string> _kafkaProducer;
         private readonly IFeedHashGenerator feedHashGenerator;
         private readonly IServiceScopeFactory serviceScopeFactory;
+        private readonly ILogger<AlphaVantageNewSentimentRawMessageHandler> logger;
 
         public AlphaVantageNewSentimentRawMessageHandler(
             IKafkaProducerService<string> kafkaProducer,
             IFeedHashGenerator feedHashGenerator,
-            IServiceScopeFactory serviceScopeFactory)
+            IServiceScopeFactory serviceScopeFactory,
+            ILogger<AlphaVantageNewSentimentRawMessageHandler> logger)
         {
             _kafkaProducer = kafkaProducer;
             this.feedHashGenerator = feedHashGenerator;
             this.serviceScopeFactory = serviceScopeFactory;
+            this.logger = logger;
         }
         public async Task HandleMessageAsync(string message, CancellationToken cancellationToken)
         {
             var data = JsonSerializer.Deserialize<RawDataEnveloppe<AlphaVantageNewSentimentResult>>(message);
             if (data == null)
             {
+                logger.LogError("Failed to deserialize message to RawDataEnveloppe<AlphaVantageNewSentimentResult>.");
                 throw new InvalidOperationException(
                     $"Failed to deserialize response to {typeof(AlphaVantageNewSentimentResult).Name}");
             }
@@ -49,6 +53,7 @@ namespace DataCollectedFilteringService.MessageHandlers
                 var existingKey = await deduplicationRepository.GetAsync(hash, cancellationToken);
                 if (existingKey == null)
                 {
+                    logger.LogDebug($"New feed {existingKey} will be created.");
                     filteredFeeds.Add(feed);
                     await deduplicationRepository.CreateAsync(new AlphaVantageDeduplicationBson
                     {
@@ -62,10 +67,11 @@ namespace DataCollectedFilteringService.MessageHandlers
             data.Data.Feeds = filteredFeeds;
             if (data.Data.Feeds.Count == 0)
             {
-                Console.WriteLine("[DATA FILTERING] >>>>> No new feeds to process. Theres only duplicates.");
+                logger.LogInformation("No new feeds to process. There are only duplicates.");
                 return;
             }
-            Console.WriteLine($"[DATA FILTERING] >>>>> There is {filteredFeeds.Count} new items.");
+
+            logger.LogInformation($"[DATA FILTERING] >>>>> There is {filteredFeeds.Count} new items.");
                         
             var filteredDataStr = JsonSerializer.Serialize(data);
             await _kafkaProducer.SendAsync(filteredDataStr, cancellationToken);

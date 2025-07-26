@@ -10,5 +10,10 @@ namespace DataCollectedFilteringService.Models.Mongo
         public string PublishDateString { get; set; }
         [BsonElement("title")]
         public string Title { get; set; }
+
+        public override string ToString()
+        {
+            return $"{nameof(Hash)}={Hash} ; {nameof(PublishDateString)}={PublishDateString} ; {nameof(Title)}={Title}";
+        }
     }
 }
