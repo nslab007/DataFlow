@@ -10,8 +10,8 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{627D8944-192C-412E-ABA5-870113D95C72}"
 	ProjectSection(SolutionItems) = preProject
 		DataFlow.drawio = DataFlow.drawio
-		docker-compose-dataflow.yml = docker-compose-dataflow.yml
 		docker-compose-elk.yml = docker-compose-elk.yml
+		docker-compose-db.yml = docker-compose-db.yml
 		docker-compose-kafka.yml = docker-compose-kafka.yml
 		README.md = README.md
 	EndProjectSection
