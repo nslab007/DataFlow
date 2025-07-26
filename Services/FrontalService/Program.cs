@@ -1,3 +1,4 @@
+using Common.Logging;
 using FrontalService;
 using FrontalService.Communication.SignalR;
 
@@ -11,6 +12,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerAndDependencies();
 
 builder.Services.AddFrontalServiceDependencies(builder.Configuration);
+
+builder.UseSerilogKafkaLogging("FrontalService");
 
 // 1. Add CORS services to the container
 builder.Services.ConfigureCors(builder.Configuration, builder.Environment.IsDevelopment());

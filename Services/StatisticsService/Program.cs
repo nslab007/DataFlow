@@ -1,3 +1,4 @@
+using Common.Logging;
 using StatisticsService;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,6 +11,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddStatisticsDependencies(builder.Configuration);
+
+builder.UseSerilogKafkaLogging("StatisticsService");
 
 var app = builder.Build();
 

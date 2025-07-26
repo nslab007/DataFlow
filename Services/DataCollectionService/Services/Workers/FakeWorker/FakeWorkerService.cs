@@ -12,24 +12,29 @@ namespace DataCollectionService.Services.Workers.FakeWorker
         private readonly IOptions<AlphaVantageOptions> options;
         private readonly IKafkaProducerService<string> kafkaProducerService;
         private readonly IDataCollectorService<AlphaVantageNewSentimentResult> dataCollectorService;
+        private readonly ILogger<FakeWorkerService> logger;
 
         public FakeWorkerService(
             IOptions<AlphaVantageOptions> options,
             IKafkaProducerService<string> kafkaProducerService,
-            IDataCollectorService<AlphaVantageNewSentimentResult> dataCollectorService)
+            IDataCollectorService<AlphaVantageNewSentimentResult> dataCollectorService,
+            ILogger<FakeWorkerService> logger
+            )
         {
             this.options = options;
             this.kafkaProducerService = kafkaProducerService;
             this.dataCollectorService = dataCollectorService;
+            this.logger = logger;
         }
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
+            logger.LogInformation("[DATA COLLECTOR (__FAKE__) - WORKER] started.");
             var serializerOptions = new JsonSerializerOptions
             {
                 PropertyNameCaseInsensitive = true
             };
 
-            var fakeData = JsonResourceLoader.LoadSampleJson();            
+            var fakeData = JsonResourceLoader.LoadSampleJson();
 
             while (!stoppingToken.IsCancellationRequested)
             {
@@ -37,17 +42,19 @@ namespace DataCollectionService.Services.Workers.FakeWorker
                 {
                     var alteredData = dataCollectorService.AlterFakeData(fakeData, serializerOptions);
                     await kafkaProducerService.SendAsync(alteredData, stoppingToken);
-                    Console.WriteLine($"[DATA COLLECTOR (__FAKE__) - WORKER] just sent a new message.");
+
+                    logger.LogInformation("[DATA COLLECTOR (__FAKE__) - WORKER] just sent a new message.");
+                    logger.LogDebug("[DATA COLLECTOR (__FAKE__) - WORKER] Message content: {MessageContent}", alteredData);
                 }
                 catch (Exception e)
                 {
-                    Console.WriteLine($"[DATA COLLECTOR (__FAKE__) - WORKER] : ERROR : {e.Message}");
+                    logger.LogError(e, "[DATA COLLECTOR (__FAKE__) - WORKER] : ERROR : {ErrorMessage}", e.Message); 
                 }
                 finally
                 {
                     await Task.Delay(TimeSpan.FromSeconds(options.Value.RefreshRate / 60), stoppingToken);
                 }
             }
-        }       
+        }
     }
 }

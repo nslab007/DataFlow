@@ -1,3 +1,4 @@
+using Common.Logging;
 using DataCollectedFilteringService;
 using DataCollectedFilteringService.Models.Mongo;
 using MongoDbManager;
@@ -12,6 +13,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddDataRawFilteringService(builder.Configuration);
+
+builder.UseSerilogKafkaLogging("DataCollectedFilteringService");
 
 var app = builder.Build();
 

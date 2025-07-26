@@ -1,3 +1,4 @@
+using Common.Logging;
 using DataCollectionService.Models.Vantage;
 using DataTransformationService;
 using Kafka.Producer;
@@ -12,6 +13,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddDataTransformationService(builder.Configuration); // raw json sentiment result
+
+builder.UseSerilogKafkaLogging("DataTransformationService");
 
 var app = builder.Build();
 

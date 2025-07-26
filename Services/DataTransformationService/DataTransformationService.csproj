@@ -7,10 +7,17 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Include="..\..\SharedConfig\appsettings.kafka.log.json" Link="appsettings.kafka.log.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\Common.Logging\Common.Logging.csproj" />
     <ProjectReference Include="..\..\Shared\Kafka.Consumer\Kafka.Consumer.csproj" />
     <ProjectReference Include="..\..\Shared\Kafka.Producer\Kafka.Producer.csproj" />
     <ProjectReference Include="..\..\Shared\Models\Models.csproj" />

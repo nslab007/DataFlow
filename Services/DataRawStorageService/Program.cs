@@ -2,6 +2,7 @@ using DataCollectionService.Models.Vantage;
 using DataRawStorageService;
 using DataRawStorageService.Models.Mongo.AlphaVantage;
 using MongoDbManager;
+using Common.Logging;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +14,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.InitializeRawStorageServices(builder.Configuration);
+
+builder.UseSerilogKafkaLogging("DataRawStorageService");
 
 var app = builder.Build();
 

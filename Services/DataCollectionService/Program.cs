@@ -1,3 +1,4 @@
+using Common.Logging;
 using DataCollectionService;
 using DataCollectionService.Configurations.AlphaVantage;
 using DataCollectionService.DbContexts;
@@ -14,6 +15,8 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.UseSerilogKafkaLogging("DataCollectionService");
 
 builder.Services
     .AddPooledDbContextFactory<DataCollectionDbContext>((serviceProvider, dbContextOptionBuilder) =>

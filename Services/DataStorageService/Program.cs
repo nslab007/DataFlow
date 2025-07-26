@@ -1,3 +1,4 @@
+using Common.Logging;
 using DataStorageService;
 using DataStorageService.StorageDbContext;
 using Microsoft.EntityFrameworkCore;
@@ -10,6 +11,8 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.UseSerilogKafkaLogging("DataStorageService");
 
 /*
  Allow the usage of DbContext even in a singleton service
