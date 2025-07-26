@@ -53,7 +53,7 @@ namespace DataCollectedFilteringService.MessageHandlers
                 var existingKey = await deduplicationRepository.GetAsync(hash, cancellationToken);
                 if (existingKey == null)
                 {
-                    logger.LogDebug($"New feed {existingKey} will be created.");
+                    logger.LogDebug($"New feed {existingKey} needs to be created.");
                     filteredFeeds.Add(feed);
                     await deduplicationRepository.CreateAsync(new AlphaVantageDeduplicationBson
                     {
