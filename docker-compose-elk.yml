@@ -11,6 +11,9 @@ services:
       - "9200:9200"
     networks:
       - shared-network-1
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+
 
 
 
@@ -24,6 +27,9 @@ services:
       - elasticsearch
     networks:
       - shared-network-1
+    volumes:
+      - kibana_data:/usr/share/kibana/data
+
 
 
 
@@ -32,11 +38,24 @@ services:
     # image: cr.fluentbit.io/fluent/fluent-bit:2.2 # this version lacks the in_kafka for kafka communication'
     volumes:
       - ./fluentbit/fluent-bit.conf:/fluent-bit/etc/fluent-bit.conf:ro
+      - ./fluentbit/parsers.conf:/fluent-bit/etc/parsers.conf:ro
+
     depends_on:
       - elasticsearch
+   
     networks:
       - shared-network-1
+
+
+
 
 networks:
   shared-network-1:
     external: true
+
+
+
+volumes:
+  esdata:
+  kibana_data:
+  fluentbit_data:
