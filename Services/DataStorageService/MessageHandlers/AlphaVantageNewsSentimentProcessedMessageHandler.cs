@@ -12,22 +12,26 @@ namespace DataStorageService.MessageHandlers
     {
         private readonly IServiceScopeFactory _serviceScopeFactory;
         private readonly IKafkaProducerService<List<NewsSentimentFeedResource>> _kafkaProducerService;
+        private readonly ILogger<AlphaVantageNewsSentimentProcessedMessageHandler> logger;
+
         public AlphaVantageNewsSentimentProcessedMessageHandler(
             IServiceScopeFactory serviceScopeFactory,
-            IKafkaProducerService<List<NewsSentimentFeedResource>> kafkaProducerService)
-        {
+            IKafkaProducerService<List<NewsSentimentFeedResource>> kafkaProducerService,
+            ILogger<AlphaVantageNewsSentimentProcessedMessageHandler> logger)
+        { 
             _serviceScopeFactory = serviceScopeFactory;
             _kafkaProducerService = kafkaProducerService;
+            this.logger = logger;
         }
         public async Task HandleMessageAsync(RawDataEnveloppe<AlphaVantageNewSentimentResult> message, CancellationToken cancellationToken)
         {
             if ((message?.Data?.Feeds?.Count ?? 0) == 0)
             {
-                Console.WriteLine($"[DATA STORAGE] Received null or empty feeds.");
+                logger.LogWarning($"Received message with no feeds. MessageId={message?.MessageId}, Timestamp={message?.Timestamp}");
                 return;
             }
 
-            Console.WriteLine($"[DATA STORAGE] Received message Id={message.MessageId}, Timestamp={message.Timestamp}");
+            logger.LogInformation($"Processing message with Id={message.MessageId}, Timestamp={message.Timestamp}");
             var entity = new AlphaVantageNewSentimentResultEntity
             {
                 MessageId = message.MessageId,
@@ -59,7 +63,10 @@ namespace DataStorageService.MessageHandlers
             var persistenceRepository = scope.ServiceProvider.GetRequiredService<INewSentimentPersitenceRepository> ();
 
             await persistenceRepository.CreateAsync(entity, cancellationToken);
-            Console.WriteLine($"[DATA STORAGE] stored {message.Data.Feeds.Count}");
+            logger.LogInformation(
+                $"Stored {message.Data.Feeds.Count}" +
+                $" feeds for message Id={message.MessageId}, " +
+                $"Timestamp={message.Timestamp}");
 
             /* map to resources then publish */
             var entityToResourceMapper = scope.ServiceProvider.GetRequiredService<IEntityResourceMapper<FeedEntity, NewsSentimentFeedResource>>();
@@ -73,12 +80,12 @@ namespace DataStorageService.MessageHandlers
 
             if (feedResources.Count == 0)
             {
-                Console.WriteLine($"[DATA STORAGE] No feeds to send after mapping. Skipping Kafka publish.");
+                logger.LogWarning($"No feeds to send after mapping. MessageId={message.MessageId}, Timestamp={message.Timestamp}");
                 return;
             }
 
             await _kafkaProducerService.SendAsync(feedResources, cancellationToken);
-            Console.WriteLine($"[DATA STORAGE] sent {message.Data.Feeds.Count}");
+            logger.LogInformation($"Sent {feedResources.Count} feeds for message Id={message.MessageId}, Timestamp={message.Timestamp}");
         }
     }
 }

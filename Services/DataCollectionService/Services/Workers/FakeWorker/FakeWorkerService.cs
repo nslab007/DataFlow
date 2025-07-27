@@ -52,7 +52,8 @@ namespace DataCollectionService.Services.Workers.FakeWorker
                 }
                 finally
                 {
-                    await Task.Delay(TimeSpan.FromSeconds(options.Value.RefreshRate / 60), stoppingToken);
+                    /* / 100 just to reduce the waiting time */
+                    await Task.Delay(TimeSpan.FromSeconds(options.Value.RefreshRate / 100), stoppingToken);
                 }
             }
         }

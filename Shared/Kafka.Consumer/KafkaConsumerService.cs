@@ -5,6 +5,8 @@ using Kafka.Shared.Settings;
 using Microsoft.Extensions.Hosting;
 using Kafka.Shared;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Serilog;
 
 namespace Kafka.Consumer
 {
@@ -48,7 +50,7 @@ namespace Kafka.Consumer
             _consumer = consumerBuilder
                 .SetErrorHandler((_, error) =>
                 {
-                    Console.WriteLine(error.Reason);
+                    Log.Logger.Error($"Error occurred: {error.Reason}");
                 })
                 .Build();
 
@@ -72,7 +74,7 @@ namespace Kafka.Consumer
 
                     if (!handlers.Any())
                     {
-                        Console.Error.WriteLine($"No message handlers registered for {typeof(TMessage).Name}.");
+                        Log.Logger.Error($"No message handlers registered for {typeof(TMessage).Name}.");
                     }
 
                     foreach (var handler in handlers)
@@ -85,7 +87,7 @@ namespace Kafka.Consumer
                 }
                 catch (ConsumeException e)
                 {
-                    Console.WriteLine(e.Message);
+                    Log.Logger.Error(e, $"Error consuming message: {e.Error.Reason}");
                 }
             }
         }

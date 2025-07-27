@@ -3,16 +3,17 @@ using Kafka.Consumer.Handler;
 using Models.Resources.AlphaVantage;
 namespace FrontalService.MessageHandlers.AlphaVantage.Statistics;
 public class TickerCounterMessageHandler(
-    IClientNotificationService clientNotificationService)
+    IClientNotificationService clientNotificationService,
+    ILogger<TickerCounterMessageHandler> logger)
     : IMessageHandler<List<CounterPerTickerResource>>
 {
     public async Task HandleMessageAsync(List<CounterPerTickerResource> message, CancellationToken cancellationToken)
     {
         foreach (var counterUpdate in message)
         {
-            Console.WriteLine($"[FRONTAL] <-> STAT Ticker counter Received STAT {counterUpdate}");
+            logger.LogDebug($"Ticker counter Received STAT {message}");
             await clientNotificationService.NotifyClientAsync(counterUpdate);
-            Console.WriteLine($"[FRONTAL] <-> STAT Ticker counter sent to websocket.");
+            logger.LogDebug($"STAT Ticker counter sent to websocket : {message}");
         }
     }
 }

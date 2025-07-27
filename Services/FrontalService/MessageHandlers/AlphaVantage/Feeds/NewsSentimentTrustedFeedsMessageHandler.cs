@@ -8,7 +8,8 @@ namespace FrontalService.MessageHandlers.AlphaVantage.Feeds
      If an abstract type is used, the deserialization will fail, and a custom deserializer will be needed.
      */
     public class NewsSentimentTrustedFeedsMessageHandler(
-        IClientNotificationService clientNotificationService) 
+        IClientNotificationService clientNotificationService,
+        ILogger<NewsSentimentTrustedFeedsMessageHandler> logger) 
         : IMessageHandler<List<NewsSentimentFeedResource>>
     {
       
@@ -17,20 +18,20 @@ namespace FrontalService.MessageHandlers.AlphaVantage.Feeds
             var feeds = message?.ToList();
             if (feeds == null)
             {
-                Console.WriteLine($"[FRONTAL] Received null message.");
+                logger.LogInformation($"Received null message.");
                 return;
             }
 
             if (!feeds.Any())
             {
-                Console.WriteLine($"[FRONTAL] Received empty message.");
+                logger.LogInformation($"Received empty message.");
                 return;
             }
 
-            Console.WriteLine($"[FRONTAL] Received message with {feeds.Count} items.");
+            logger.LogInformation($"Received message with {feeds.Count} items.");
             foreach (var feed in feeds)
             {
-                Console.WriteLine($"[FRONTAL] Publish one message to the client.");
+                logger.LogDebug($"Feed Title: {feed.Title}, TimePublished: {feed.TimePublished}");
                 await clientNotificationService.NotifyClientAsync(feed);
             }
         }

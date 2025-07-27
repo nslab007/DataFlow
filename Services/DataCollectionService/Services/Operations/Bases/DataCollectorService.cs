@@ -77,7 +77,7 @@ namespace DataCollectionService.Services.Operations.Bases
 
         public async Task<IEnumerable<string>> CollectRawChunkedAsync(
             IngestionConfigurationResource ingestionConfigurationResource,
-            short chunkSize = 300,
+            short chunkSize = 50,
             CancellationToken cancellationToken = default)
         {
             var result = await httpClient.GetAsync(GetUrl(ingestionConfigurationResource), cancellationToken);

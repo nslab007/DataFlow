@@ -1,3 +1,5 @@
+using Common.Logging;
+using Serilog;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -6,6 +8,8 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.UseSerilogKafkaLogging("YarpApiGateway");
 
 // Add Yarp reverse proxy
 builder.Services.AddReverseProxy()
@@ -32,7 +36,10 @@ if (!app.Environment.IsDevelopment())
 /* Console log middleware */
 app.Use(async (context, next) =>
 {
-    Console.WriteLine($"Request: {context.Request.Method} {context.Request.Path}");
+    Log.Logger.Information(
+        "Processing request: {Method} {Path}", 
+        context.Request.Method,
+        context.Request.Path);
     await next();
 });
 

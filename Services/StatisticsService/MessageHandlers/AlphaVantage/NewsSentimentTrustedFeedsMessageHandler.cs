@@ -9,7 +9,8 @@ namespace StatisticsService.MessageHandlers.AlphaVantage
     public class NewsSentimentTrustedFeedsMessageHandler(
         IServiceScopeFactory serviceScopeFactory,
         IKafkaProducerService<List<FeedsSentimentCounterResource>> sentimentCounterProducer,
-        IKafkaProducerService<List<CounterPerTickerResource>> tickerCounterProducer) 
+        IKafkaProducerService<List<CounterPerTickerResource>> tickerCounterProducer,
+        ILogger<NewsSentimentTrustedFeedsMessageHandler> logger) 
         : IMessageHandler<List<NewsSentimentFeedResource>>
     {
         private readonly IServiceScopeFactory serviceScopeFactory = serviceScopeFactory;
@@ -30,7 +31,9 @@ namespace StatisticsService.MessageHandlers.AlphaVantage
 
             foreach (var feed in message)
             {
-                Console.WriteLine($"[STATISTICS] Received feed={feed.Title} Lable={feed.OverallSentimentLabel}");
+                logger.LogDebug(
+                    $"[STATISTICS] Received feed={feed.Title}" +
+                    $" Lable={feed.OverallSentimentLabel}");
                 await UpdateSentimentCounterAndPublish(
                     sentimentCounterRepository,
                     sentimentCounterMapper, 
@@ -61,14 +64,20 @@ namespace StatisticsService.MessageHandlers.AlphaVantage
             var currentFeedDatedCounter = await sentimentCounterRepository
                 .GetSentimentCounterByDateAsync(feed.TimePublished, cancellationToken);
 
-            Console.WriteLine($"[STATISTICS] upserted sentiment -> {globalCounter}, {currentFeedDatedCounter}");
+            logger.LogDebug(
+                $"Received feed={feed.Title}, " +
+                $"Label={feed.OverallSentimentLabel}, " +
+                $"GlobalCounter={globalCounter}, " +
+                $"CurrentFeedDatedCounter={currentFeedDatedCounter}");
 
             var globalResource = mapper.MapToResource(globalCounter);
             var currentFeedDatedCounterResource = mapper.MapToResource(currentFeedDatedCounter);
 
             var counterUpdates = new List<FeedsSentimentCounterResource> { globalResource, currentFeedDatedCounterResource };
             await kafkaProducer.SendAsync(counterUpdates, cancellationToken);
-            Console.WriteLine($"[STATISTICS] sentiment sent.");
+            logger.LogDebug(
+                $"sent upserted sentiment counter -> {globalCounter}, " +
+                $"current feed dated counter -> {currentFeedDatedCounter}");
         }
 
         private async Task UpdateTickerCounterAndPublish(
@@ -86,11 +95,15 @@ namespace StatisticsService.MessageHandlers.AlphaVantage
                 await tickerCounterRepo.GetTickerCounterGlobalAsync(cancellationToken);
 
             var resource = mapper.MapToResource(globalCounter);
-            Console.WriteLine($"[STATISTICS] upserted ticker counter -> {globalCounter}");
+            logger.LogDebug(
+                $"Received feed={feed.Title}, " +
+                $"Ticker={string.Join(", ", feed.Tickers)}, " +
+                $"GlobalCounter={globalCounter}");
+
             await tickerCounterProducer.SendAsync(
                 new List<CounterPerTickerResource> { resource },
                 cancellationToken);
-            Console.WriteLine($"[STATISTICS] ticker counter sent.");
+            logger.LogDebug($"sent ticker counter updated for feed={feed.Title} with tickers={string.Join(", ", feed.Tickers)}");
         }
     }
 }

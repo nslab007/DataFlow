@@ -8,9 +8,14 @@ namespace DataStorageService.Services
     public class NewSentimentPersitenceRepository : INewSentimentPersitenceRepository
     {
         private readonly IDbContextFactory<DataFlowDbContext> _dbContextFactory;
-        public NewSentimentPersitenceRepository(IDbContextFactory<DataFlowDbContext> dbContextFactory)
+        private readonly ILogger<NewSentimentPersitenceRepository> logger;
+
+        public NewSentimentPersitenceRepository(
+            IDbContextFactory<DataFlowDbContext> dbContextFactory,
+            ILogger<NewSentimentPersitenceRepository> logger)
         {
             _dbContextFactory = dbContextFactory;
+            this.logger = logger;
         }
 
         public async Task CreateAsync(AlphaVantageNewSentimentResultEntity entity, CancellationToken cancellationToken)
@@ -31,7 +36,7 @@ namespace DataStorageService.Services
             }
             catch (Exception e)
             {
-                Console.WriteLine($"[DATA STORAGE] : ERROR : {e.Message}");
+                logger.LogError(e, "Failed to create new sentiment result entity.");
                 await transation.RollbackAsync(cancellationToken);
             }
         }
@@ -90,7 +95,7 @@ namespace DataStorageService.Services
         {
             if (count <= 0)
             {
-                Console.WriteLine($"[DATA STORAGE] : Get latest count is invalid, set it = 20.");
+                logger.LogWarning($"[DATA STORAGE] : Get latest count is invalid, set it = 20.");
             }
             using var dbContext = _dbContextFactory.CreateDbContext();
             var feeds = await dbContext

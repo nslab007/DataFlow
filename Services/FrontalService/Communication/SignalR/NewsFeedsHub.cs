@@ -5,15 +5,21 @@ namespace FrontalService.Communication.SignalR
 {
     public class NotificationHub : Hub
     {
+        private readonly ILogger<NotificationHub> logger;
+
+        public NotificationHub(ILogger<NotificationHub> logger)
+        {
+            this.logger = logger;
+        }
         public override Task OnConnectedAsync()
         {
-            Console.WriteLine($"Client connected: {Context.ConnectionId}");
+            logger.LogInformation($"Client connected: {Context.ConnectionId}");
             return base.OnConnectedAsync();
         }
 
         public override Task OnDisconnectedAsync(Exception? exception)
         {
-            Console.WriteLine($"Client disconnected: {Context.ConnectionId}");
+            logger.LogWarning(exception, $"Client disconnected: {Context.ConnectionId}");
             return base.OnDisconnectedAsync(exception);
         }
     }

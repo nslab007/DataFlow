@@ -1,4 +1,6 @@
 ﻿using Confluent.Kafka;
+using Microsoft.Extensions.Logging;
+using Serilog;
 using System.Text;
 using System.Text.Json;
 
@@ -19,23 +21,30 @@ namespace Kafka.Shared
         }
     }
 
-    public class JsonDeserializer<T> : IDeserializer<T>
-    {
+    public class JsonDeserializer<T>() : IDeserializer<T>
+    {    
         public T Deserialize(ReadOnlySpan<byte> data, bool isNull, SerializationContext context)
         {
             if (isNull || data == null)
+            {
+                Log.Logger.Information("Received null data for deserialization.");
                 return default;
+            }
 
             var json = Encoding.UTF8.GetString(data);
             if (string.IsNullOrWhiteSpace(json))
-                return default;
+            {
+                Log.Logger.Information("Received empty JSON string for deserialization.");
+                return default; 
+            }
+
             try
             {
                 return JsonSerializer.Deserialize<T>(json);
             }
             catch (Exception e)
             {
-                Console.WriteLine(json);
+                Log.Logger.Error(e, $"Failed to deserialize JSON: {e.Message}");
                 throw;
             }
         }

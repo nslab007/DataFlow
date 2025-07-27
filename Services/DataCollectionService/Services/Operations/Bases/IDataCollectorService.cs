@@ -13,7 +13,7 @@ namespace DataCollectionService.Services.Operations.Bases
             CancellationToken cancellationToken);
         Task<IEnumerable<string>> CollectRawChunkedAsync(
             IngestionConfigurationResource ingestionConfigurationResource,
-            short chunkSize = 300,
+            short chunkSize = 50,
             CancellationToken cancellationToken = default);
         Task CollectAndPublishAsync(
             IngestionConfigurationResource ingestionConfigurationResource,

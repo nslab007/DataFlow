@@ -9,20 +9,25 @@ namespace DataRawStorageService.MessageHandlers.AlphaVantage
     public class NewSentimentFilteredRawMessageHandler : IMessageHandler<string>
     {
         private readonly IServiceScopeFactory serviceScopeFactory;
-        public NewSentimentFilteredRawMessageHandler(IServiceScopeFactory serviceScopeFactory)
+        private readonly ILogger<NewSentimentFilteredRawMessageHandler> logger;
+
+        public NewSentimentFilteredRawMessageHandler(
+            IServiceScopeFactory serviceScopeFactory,
+            ILogger<NewSentimentFilteredRawMessageHandler> logger)
         {
             this.serviceScopeFactory = serviceScopeFactory;
+            this.logger = logger;
         }
 
         public async Task HandleMessageAsync(string message, CancellationToken cancellationToken)
         {
-            Console.WriteLine($"[DATA RAW STORE] Received message.");
-
+            logger.LogDebug($"Received message: {message.Length} characters long.");
             var data = JsonSerializer.Deserialize<RawDataEnveloppe<AlphaVantageNewSentimentResult>>(message) ?? 
                 throw new InvalidOperationException(
                     $"Failed to deserialize response to {typeof(AlphaVantageNewSentimentResult).Name}");
             if (data?.Data?.Feeds == null)
             {
+                logger.LogError("The received feed is null or empty.");
                 throw new InvalidOperationException("The received feed is null.");
             }
 
@@ -33,7 +38,7 @@ namespace DataRawStorageService.MessageHandlers.AlphaVantage
             var feedRepository = serviceScope.ServiceProvider
                 .GetRequiredService<IFeedRepository>();
 
-            Console.WriteLine($"[DATA RAW STORE] Received message Id={data.MessageId}, Timestamp={data.Timestamp}");
+            logger.LogInformation($"Received message Id={data.MessageId}, Timestamp={data.Timestamp}");
 
             var bsonNewSentimentEnveloppe = new NewSentimentResultBson()
             {
@@ -68,14 +73,14 @@ namespace DataRawStorageService.MessageHandlers.AlphaVantage
             var existingKey = await newsSentimentResultRepository.GetByMessageIdAsync(data.MessageId, cancellationToken);
             if (existingKey != null)
             {
-                Console.WriteLine($"[DATA RAW STORE] >>>>> Message Id={data.MessageId} already exists. Skipping storage.");
+                logger.LogInformation($"[Message Id={data.MessageId} already exists. Skipping storage.");
             }
             else
             {
                 await newsSentimentResultRepository.CreateAsync(bsonNewSentimentEnveloppe, cancellationToken);
             }
             await feedRepository.CreateManyAsync(bsonFeeds, cancellationToken);
-            Console.WriteLine($"[DATA RAW STORE] Stored message Id={data.MessageId}, Timestamp={data.Timestamp}");
+            logger.LogInformation($"[DATA RAW STORE] Stored {bsonFeeds.Count} feeds for message Id={data.MessageId}.");
         }
     }
 }

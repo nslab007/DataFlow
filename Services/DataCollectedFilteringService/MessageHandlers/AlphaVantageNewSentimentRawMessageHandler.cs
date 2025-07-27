@@ -35,7 +35,7 @@ namespace DataCollectedFilteringService.MessageHandlers
                 throw new InvalidOperationException(
                     $"Failed to deserialize response to {typeof(AlphaVantageNewSentimentResult).Name}");
             }
-            Console.WriteLine($"[DATA FILTERING] Received message.");
+            logger.LogDebug($"Received message Id={data.MessageId}, Timestamp={data.Timestamp}");
 
             await using var serviceScope = serviceScopeFactory.CreateAsyncScope();
             
@@ -71,7 +71,7 @@ namespace DataCollectedFilteringService.MessageHandlers
                 return;
             }
 
-            logger.LogInformation($"[DATA FILTERING] >>>>> There is {filteredFeeds.Count} new items.");
+            logger.LogInformation($"There is {filteredFeeds.Count} new items.");
                         
             var filteredDataStr = JsonSerializer.Serialize(data);
             await _kafkaProducer.SendAsync(filteredDataStr, cancellationToken);
