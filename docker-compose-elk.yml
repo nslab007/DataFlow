@@ -5,57 +5,53 @@ services:
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.13.4
     environment:
-      - discovery.type=single-node
-      - xpack.security.enabled=false
+      - discovery.type=single-node                 # Run in single-node mode
+      - xpack.security.enabled=false               # Disable built-in security (no auth)
+      - ES_JAVA_OPTS=-Xms4g -Xmx4g                 # ✅ Set JVM heap size to 4 GB
     ports:
-      - "9200:9200"
+      - "9200:9200"                                # Expose Elasticsearch HTTP API
     networks:
-      - shared-network-1
+      - shared-network-1                           # Shared network with Kibana and Fluent Bit
     volumes:
-      - esdata:/usr/share/elasticsearch/data
-
-
+      - esdata:/usr/share/elasticsearch/data       # Persistent volume for indices
+    mem_limit: 5g                                  # ✅ Limit the container to 5 GB total RAM
 
 
   kibana:
     image: docker.elastic.co/kibana/kibana:8.13.4
     ports:
-      - "5601:5601"
+      - "5601:5601"                                # Web UI port for Kibana
     environment:
-      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200  # Connection URL for Elasticsearch
+      - NODE_OPTIONS=--max-old-space-size=1024     # ✅ Limit Node.js memory to 1 GB
     depends_on:
       - elasticsearch
     networks:
       - shared-network-1
     volumes:
-      - kibana_data:/usr/share/kibana/data
-
-
+      - kibana_data:/usr/share/kibana/data         # Persistent volume for Kibana data
+    mem_limit: 2g                                  # ✅ Limit the container to 2 GB RAM
 
 
   fluentbit:
-    image: fluent/fluent-bit:2.2.2-debug
-    # image: cr.fluentbit.io/fluent/fluent-bit:2.2 # this version lacks the in_kafka for kafka communication'
+    image: fluent/fluent-bit:2.2.2                 # ✅ Standard version (no debug mode)
+    # image: cr.fluentbit.io/fluent/fluent-bit:2.2 # Alternative build without Kafka input plugin
     volumes:
-      - ./fluentbit/fluent-bit.conf:/fluent-bit/etc/fluent-bit.conf:ro
-      - ./fluentbit/parsers.conf:/fluent-bit/etc/parsers.conf:ro
-
+      - ./fluentbit/fluent-bit.conf:/fluent-bit/etc/fluent-bit.conf:ro  # Main configuration file
+      - ./fluentbit/parsers.conf:/fluent-bit/etc/parsers.conf:ro        # Custom parsers definition
     depends_on:
       - elasticsearch
-   
     networks:
       - shared-network-1
-
-
+    mem_limit: 2g                                  # ✅ Limit the container to 2 GB RAM
 
 
 networks:
   shared-network-1:
-    external: true
-
+    external: true                                 # Use existing shared Docker network
 
 
 volumes:
-  esdata:
-  kibana_data:
-  fluentbit_data:
+  esdata:                                          # Volume for Elasticsearch data
+  kibana_data:                                    # Volume for Kibana data
+  fluentbit_data:                                 # Optional volume for Fluent Bit if needed
