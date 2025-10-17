@@ -1,0 +1,64 @@
+version: "3.9"
+
+services:
+  # SQL Server 2022 (nécessite un mot de passe conforme)
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+    restart: always
+    environment:
+      ACCEPT_EULA: "Y"
+      # SQL Server refuse un mot de passe trop simple => on utilise une valeur compatible
+      MSSQL_SA_PASSWORD: "saSa@2025!"   # begins with "sa" but meets complexity (change ASAP)
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+
+  # SQLPad (admin password = "sa")
+  sqlpad:
+    image: sqlpad/sqlpad:latest
+    container_name: sqlpad
+    restart: always
+    environment:
+      SQLPAD_ADMIN: "admin@local"
+      SQLPAD_ADMIN_PASSWORD: "sa"
+    ports:
+      - "5051:3000"
+    depends_on:
+      - sqlserver
+    volumes:
+      - sqlpad_data:/var/lib/sqlpad
+
+  # KeyDB (set requirepass to "sa")
+  keydb:
+    image: eqalpha/keydb:latest
+    container_name: keydb
+    restart: always
+    command: keydb-server /data --server-threads 2 --requirepass sa
+    ports:
+      - "6379:6379"
+    volumes:
+      - keydb_data:/data
+
+  # RedisInsight (no builtin password on container, UI will connect to KeyDB using "sa")
+  redisinsight:
+    image: redislabs/redisinsight:latest
+    container_name: redisinsight
+    restart: always
+    ports:
+      - "5540:5540"
+    depends_on:
+      - keydb
+    volumes:
+      - redisinsight_data:/db
+
+volumes:
+  sql_data:
+    name: sql_data
+  sqlpad_data:
+    name: sqlpad_data
+  keydb_data:
+    name: keydb_data
+  redisinsight_data:
+    name: redisinsight_data
