@@ -71,6 +71,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "fluentbit", "fluentbit", "{
 		fluentbit\parsers.conf = fluentbit\parsers.conf
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Services.Tests", "Services.Tests", "{CF4CB366-3890-4CA3-88F0-C8FD3D8491E1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataCollectionService.Tests", "Services.Tests\DataCollectionService.Tests\DataCollectionService.Tests.csproj", "{846F57EC-1C5C-45B9-B450-7297C50E614C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -149,6 +153,10 @@ Global
 		{96FD1B0F-ADFC-4950-8B1B-F2D6C9D8D624}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{96FD1B0F-ADFC-4950-8B1B-F2D6C9D8D624}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{96FD1B0F-ADFC-4950-8B1B-F2D6C9D8D624}.Release|Any CPU.Build.0 = Release|Any CPU
+		{846F57EC-1C5C-45B9-B450-7297C50E614C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{846F57EC-1C5C-45B9-B450-7297C50E614C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{846F57EC-1C5C-45B9-B450-7297C50E614C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{846F57EC-1C5C-45B9-B450-7297C50E614C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -172,6 +180,7 @@ Global
 		{98777D4F-7BDD-4D38-844F-91C59D999359} = {0AA37AE8-4E30-4CF3-8A9C-82D681AE6E81}
 		{FC02B386-7EC7-46B3-98A7-D43BB2071706} = {B4EB3A9F-1334-471D-8B9A-8C39857CCC3C}
 		{96FD1B0F-ADFC-4950-8B1B-F2D6C9D8D624} = {0AA37AE8-4E30-4CF3-8A9C-82D681AE6E81}
+		{846F57EC-1C5C-45B9-B450-7297C50E614C} = {CF4CB366-3890-4CA3-88F0-C8FD3D8491E1}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {1FE6A05B-A6B5-4596-B4F1-B81CDB0A63C0}
