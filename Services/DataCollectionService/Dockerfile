@@ -3,7 +3,8 @@
 # build
 FROM mcr.microsoft.com/dotnet/sdk:8.0 as buildproj
 WORKDIR /app # define the workdir
-COPY . . # copy all
+#copy all
+COPY . .
 RUN dotnet restore
 RUN dotnet publish -c Release -o output
 
