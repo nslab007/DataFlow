@@ -27,7 +27,7 @@ jobs:
             - name: Build and push to docker hub
               uses: docker/build-push-action@v4
               with:
-                context: Services/DataCollectionService
+                context: .
                 push: true
                 file: Services/DataCollectionService/Dockerfile
                 tags: naso/datacollectionservice:latest
