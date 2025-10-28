@@ -20,14 +20,22 @@ jobs:
               with:
                 username: ${{ secrets.DOCKER_HUB_USERNAME }}
                 password: ${{ secrets.DOCKER_HUB_TOKEN }}
-            - name: Debug Folder
-              run: 
+
+            - name: Debug runner paths
+              run: |
+                echo "PWD:"
                 pwd
-                ls -R
+                echo "--- Level 1 ---"
+                ls -l
+                echo "--- Level 2 ---"
+                ls -l DataFlow || echo "No nested DataFlow folder"
+                echo "--- Dockerfile check ---"
+                find . -name Dockerfile
+                
             - name: Build and push to docker hub
               uses: docker/build-push-action@v4
               with:
-                context: .
+                context: Services/DataCollectionService
                 push: true
                 file: Services/DataCollectionService/Dockerfile
                 tags: naso/datacollectionservice:latest
