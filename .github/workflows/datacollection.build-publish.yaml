@@ -1,5 +1,5 @@
 
-
+name:  DataCollectionService Build x Push Hub
 on:
     workflow_run: 
         workflows: ["DataCollectionService Tests"]
@@ -20,7 +20,10 @@ jobs:
               with:
                 username: ${{ secrets.DOCKER_HUB_USERNAME }}
                 password: ${{ secrets.DOCKER_HUB_TOKEN }}
-
+            - name: Debug Folder
+              run: 
+                pwd
+                ls -R
             - name: Build and push to docker hub
               uses: docker/build-push-action@v4
               with:
