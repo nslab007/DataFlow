@@ -1,4 +1,5 @@
 
+name: DataCollectionService Tests
 on:
     push:
         branches:

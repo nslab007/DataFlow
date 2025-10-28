@@ -2,7 +2,7 @@
 
 on:
     workflow_run: 
-        workflows: ["datacollection.tests.yaml"]
+        workflows: ["DataCollectionService Tests"]
         types:
           - completed
 
