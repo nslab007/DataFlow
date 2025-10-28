@@ -40,7 +40,7 @@ jobs:
                 context: .
                 push: true
                 file: Services/DataCollectionService/Dockerfile
-                tags: repo-n07/datacollectionservice:latest
+                tags: dimbimahonona/repo-n07:datacollection-latest
                 
 
 
