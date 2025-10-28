@@ -31,11 +31,13 @@ jobs:
                 ls -l DataFlow || echo "No nested DataFlow folder"
                 echo "--- Dockerfile check ---"
                 find . -name Dockerfile
-                
+
             - name: Build and push to docker hub
               uses: docker/build-push-action@v4
               with:
-                context: Services/DataCollectionService
+                # context: Services/DataCollectionService
+                # Extend the context : use the parent lv2
+                context: .
                 push: true
                 file: Services/DataCollectionService/Dockerfile
                 tags: naso/datacollectionservice:latest
